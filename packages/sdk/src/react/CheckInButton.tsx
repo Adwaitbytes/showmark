@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import {
   ShowmarkError,
+  ShowmarkRelayError,
   buildDoorPassCheckIn,
   relayCheckIn,
   waitForTx,
@@ -56,7 +57,7 @@ const DEFAULT_LABELS: Record<CheckInPhase, string> = {
 const STATUS_COPY: Record<Exclude<CheckInPhase, "failed">, string> = {
   idle: "",
   signing: "Signing your check-in on this device.",
-  relaying: "Sending your check-in. Showmark pays the gas.",
+  relaying: "Sending your check-in. Showmark pays the gas. This can take a few seconds when the door is busy.",
   confirming: "Sent. Waiting for the QIE chain to confirm.",
   confirmed: "You are checked in.",
 };
@@ -124,20 +125,24 @@ export function CheckInButton(props: CheckInButtonProps): ReactNode {
       const data = await buildDoorPassCheckIn({ doorPass, signer: account, chainId, registry });
       if (controller.signal.aborted) return;
       update({ phase: "relaying", txHash: null, error: null });
-      txHash = (await relayCheckIn(relay, data)).txHash;
+      txHash = (await relayCheckIn(relay, data, { signal: controller.signal })).txHash;
       if (controller.signal.aborted) return;
       if (!waitForConfirmation) {
         update({ phase: "confirmed", txHash, error: null });
         return;
       }
       update({ phase: "confirming", txHash, error: null });
-      const receipt = await waitForTx(relay, txHash, { signal: controller.signal });
+      // Scoped to this attendee: a batch can succeed while this one item is rejected.
+      const receipt = await waitForTx(relay, txHash, { signal: controller.signal, checkIn: { eventId: data.eventId, attendee: data.attendee } });
       if (controller.signal.aborted) return;
       if (receipt.status === "reverted") {
+        const copy = receipt.checkIn?.error;
         update({
           phase: "failed",
           txHash,
-          error: new ShowmarkError("CONTRACT", "The check-in transaction was reverted on chain."),
+          error: copy
+            ? new ShowmarkRelayError({ status: 200, apiCode: copy.code, message: copy.message, action: copy.action })
+            : new ShowmarkError("CONTRACT", "The check-in transaction was reverted on chain."),
         });
         return;
       }

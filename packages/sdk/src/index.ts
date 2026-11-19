@@ -73,6 +73,9 @@ export {
   type RelayTx,
   type TxState,
   type TxStatus,
+  type CheckInOutcome,
+  type CheckInItem,
+  type QueueWaitOptions,
   type WaitForTxOptions,
 } from "./relay";
 export {

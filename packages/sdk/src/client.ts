@@ -28,7 +28,9 @@ import {
   relayWithdraw,
   waitForTx,
   type CheckInData,
+  type CheckInItem,
   type FetchLike,
+  type QueueWaitOptions,
   type LinkWalletRequest,
   type RelayBatchSubmitted,
   type RelayOptions,
@@ -343,8 +345,8 @@ export class ShowmarkClient {
     );
   }
 
-  async relayCheckIn(data: CheckInData): Promise<RelaySubmitted> {
-    return relayCheckIn(this.relayOptions(), data);
+  async relayCheckIn(data: CheckInData, wait?: QueueWaitOptions): Promise<RelaySubmitted> {
+    return relayCheckIn(this.relayOptions(), data, wait);
   }
 
   async relayCheckInBatch(items: readonly CheckInData[]): Promise<RelayBatchSubmitted> {
@@ -359,8 +361,8 @@ export class ShowmarkClient {
     return relayWithdraw(this.relayOptions(), request);
   }
 
-  async txStatus(hash: Hex): Promise<TxStatus> {
-    return getTxStatus(this.relayOptions(), hash);
+  async txStatus(hash: Hex, item?: CheckInItem): Promise<TxStatus> {
+    return getTxStatus(this.relayOptions(), hash, item);
   }
 
   async waitForTx(hash: Hex, options?: WaitForTxOptions): Promise<TxStatus> {

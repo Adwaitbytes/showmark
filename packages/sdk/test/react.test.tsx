@@ -104,6 +104,26 @@ describe("CheckInButton", () => {
     await waitFor(() => expect(screen.getByRole("button").getAttribute("data-state")).toBe("failed"), { timeout: 5_000 });
   });
 
+  it("waits through a queued relay and shows this attendee's own rejection from a mined batch", async () => {
+    const fetch = relayFetch({
+      "/api/relay/check-in/": () => Response.json({ txHash, status: "submitted" }),
+      "/api/relay/check-in": () => Response.json({ id: "0123456789abcdef01234567", status: "queued" }, { status: 202 }),
+      "/api/tx/": () =>
+        Response.json({
+          status: "reverted",
+          blockNumber: "80",
+          checkIn: { recorded: false, status: 8, error: { code: "AtCapacity", message: "This event is full.", action: "Ask the organizer at the door." } },
+        }),
+    });
+    render(
+      <CheckInButton doorPass={await freshPass()} account={pass} relayUrl="https://showmark.example" chainId={1983} registry={registry} fetch={fetch} />,
+    );
+    fireEvent.click(screen.getByRole("button"));
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("This event is full. Ask the organizer at the door."), { timeout: 5_000 });
+    const txCall = fetch.mock.calls.find(([url]) => url.includes("/api/tx/"));
+    expect(txCall?.[0]).toContain(`?event=42&attendee=${pass.address}`);
+  });
+
   it("can skip waiting for confirmation and accepts custom labels", async () => {
     const fetch = relayFetch({ "/api/relay/check-in": () => Response.json({ txHash, status: "submitted" }) });
     render(

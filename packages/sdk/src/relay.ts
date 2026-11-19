@@ -76,9 +76,35 @@ export interface RelayTx {
 
 export type TxState = "pending" | "success" | "reverted";
 
+/** One attendee's own result inside a mined checkInBatch, when the status was asked for that attendee. */
+export interface CheckInOutcome {
+  recorded: boolean;
+  /** On-chain check-in status code, 0 when recorded. */
+  status: number;
+  /** Copy for a rejected item: what happened and what to do next. */
+  error: { code: string; message: string; action: string } | null;
+}
+
 export interface TxStatus {
   status: TxState;
   blockNumber: bigint | null;
+  /** Set when asked with `checkIn: { eventId, attendee }` and the transaction is mined. */
+  checkIn: CheckInOutcome | null;
+}
+
+/** Scopes a transaction status to one attendee's item, so a batch that rejected them reads "reverted". */
+export interface CheckInItem {
+  eventId: bigint;
+  attendee: Address;
+}
+
+/** The relayer may queue a check-in under load; these bound the wait for it to be broadcast. */
+export interface QueueWaitOptions {
+  /** Poll interval for a queued check-in. Defaults to 700 ms. */
+  intervalMs?: number;
+  /** Give up after this long. Defaults to 60 seconds; the relayer keeps results for 10 minutes. */
+  timeoutMs?: number;
+  signal?: AbortSignal;
 }
 
 const DEFAULT_TIMEOUT_MS = 20_000;
@@ -182,11 +208,37 @@ function parseSubmitted(body: unknown, path: string): RelayTx {
   throw malformed(path);
 }
 
-/** POST /api/relay/check-in. Resolves once the relayer has simulated and sent the transaction. */
-export async function relayCheckIn(options: RelayOptions, data: CheckInData): Promise<RelaySubmitted> {
+const QUEUE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+
+function queuedId(body: unknown): string | null {
+  return isRecord(body) && body.status === "queued" && typeof body.id === "string" ? body.id : null;
+}
+
+/**
+ * POST /api/relay/check-in. Resolves once the relayer has simulated and sent the transaction. Under load the
+ * relayer answers 202 queued with an id; this then polls GET /api/relay/check-in/{id} until it is broadcast,
+ * rejected (ShowmarkRelayError with the API's copy) or the deadline passes (ShowmarkNetworkError).
+ */
+export async function relayCheckIn(options: RelayOptions, data: CheckInData, wait: QueueWaitOptions = {}): Promise<RelaySubmitted> {
   const path = "/api/relay/check-in";
   const body = await request(options, path, { method: "POST", body: serializeCheckIn(data) });
-  return { txHash: parseSubmitted(body, path).txHash, status: "submitted" };
+  const id = queuedId(body);
+  if (id === null) return { txHash: parseSubmitted(body, path).txHash, status: "submitted" };
+  if (!QUEUE_ID.test(id)) throw malformed(path);
+
+  const interval = wait.intervalMs ?? 700;
+  const timeoutMs = wait.timeoutMs ?? 60_000;
+  const deadline = Date.now() + timeoutMs;
+  const statusPath = `${path}/${id}`;
+  for (;;) {
+    if (Date.now() + interval > deadline) {
+      throw new ShowmarkNetworkError(`The check-in was still queued at the relayer after ${timeoutMs} ms`);
+    }
+    await delay(interval, wait.signal);
+    const result = await request(options, statusPath, { method: "GET" });
+    if (queuedId(result) !== null || (isRecord(result) && result.status === "queued")) continue;
+    return { txHash: parseSubmitted(result, statusPath).txHash, status: "submitted" };
+  }
 }
 
 /** POST /api/relay/check-in/batch, for the door-scans-you offline queue. At most 50 items per call. */
@@ -238,20 +290,36 @@ export async function relayWithdraw(options: RelayOptions, req: WithdrawRequest)
   return parseSubmitted(body, path);
 }
 
-/** GET /api/tx/{hash}. */
-export async function getTxStatus(options: RelayOptions, hash: Hex): Promise<TxStatus> {
+function parseOutcome(raw: unknown, path: string): CheckInOutcome | null {
+  if (raw === undefined || raw === null) return null;
+  if (!isRecord(raw) || typeof raw.recorded !== "boolean" || typeof raw.status !== "number") throw malformed(path);
+  let error: CheckInOutcome["error"] = null;
+  if (raw.error !== undefined) {
+    const e = raw.error;
+    if (!isRecord(e) || typeof e.code !== "string" || typeof e.message !== "string" || typeof e.action !== "string") throw malformed(path);
+    error = { code: e.code, message: e.message, action: e.action };
+  }
+  return { recorded: raw.recorded, status: raw.status, error };
+}
+
+/** GET /api/tx/{hash}, optionally scoped to one attendee's item in a batch. */
+export async function getTxStatus(options: RelayOptions, hash: Hex, item?: CheckInItem): Promise<TxStatus> {
   if (!isTxHash(hash)) throw new ShowmarkInputError(`Not a transaction hash: ${hash}`);
-  const path = `/api/tx/${hash}`;
+  if (item && !isAddress(item.attendee)) throw new ShowmarkInputError(`attendee is not a valid address: ${item.attendee}`);
+  const query = item ? `?event=${item.eventId.toString()}&attendee=${item.attendee}` : "";
+  const path = `/api/tx/${hash}${query}`;
   const body = await request(options, path, { method: "GET" });
   if (isRecord(body) && (body.status === "pending" || body.status === "success" || body.status === "reverted")) {
     const raw = body.blockNumber;
     const blockNumber = typeof raw === "string" && /^[0-9]+$/.test(raw) ? BigInt(raw) : null;
-    return { status: body.status, blockNumber };
+    return { status: body.status, blockNumber, checkIn: parseOutcome(body.checkIn, path) };
   }
   throw malformed(path);
 }
 
 export interface WaitForTxOptions {
+  /** Ask about one attendee's item, so a mined batch that rejected them resolves "reverted" with copy. */
+  checkIn?: CheckInItem;
   /** Poll interval. Defaults to 1.5 seconds. */
   intervalMs?: number;
   /** Give up after this long. Defaults to 60 seconds. */
@@ -282,7 +350,7 @@ export async function waitForTx(options: RelayOptions, hash: Hex, wait: WaitForT
   const interval = wait.intervalMs ?? 1_500;
   const deadline = Date.now() + (wait.timeoutMs ?? 60_000);
   for (;;) {
-    const status = await getTxStatus(options, hash);
+    const status = await getTxStatus(options, hash, wait.checkIn);
     if (status.status !== "pending") return status;
     if (Date.now() + interval > deadline) {
       throw new ShowmarkNetworkError(`Transaction ${hash} was still pending after ${wait.timeoutMs ?? 60_000} ms`);

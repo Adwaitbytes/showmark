@@ -128,6 +128,52 @@ describe("relay requests", () => {
   });
 });
 
+describe("queued check-ins", () => {
+  const queuedId = "0123456789abcdef01234567";
+
+  it("polls a queued check-in every 700 ms by default until it is broadcast", async () => {
+    const fetch = fetchReturning(
+      Response.json({ id: queuedId, status: "queued" }, { status: 202 }),
+      Response.json({ id: queuedId, status: "queued" }, { status: 202 }),
+      Response.json({ txHash, status: "submitted" }),
+    );
+    const started = Date.now();
+    expect(await relayCheckIn({ baseUrl: "https://showmark.example", fetch }, data, { intervalMs: 5 })).toEqual({ txHash, status: "submitted" });
+    expect(Date.now() - started).toBeLessThan(2_000);
+    expect(fetch.mock.calls.map(([url, init]) => [url, init?.method])).toEqual([
+      ["https://showmark.example/api/relay/check-in", "POST"],
+      [`https://showmark.example/api/relay/check-in/${queuedId}`, "GET"],
+      [`https://showmark.example/api/relay/check-in/${queuedId}`, "GET"],
+    ]);
+  });
+
+  it("surfaces a rejection of a queued check-in as ShowmarkRelayError with the API copy", async () => {
+    const fetch = fetchReturning(
+      Response.json({ id: queuedId, status: "queued" }, { status: 202 }),
+      Response.json({ error: { code: "AlreadyPresent", message: "You are already checked in here.", action: "Open your passport." } }, { status: 422 }),
+    );
+    await expect(relayCheckIn({ baseUrl: "https://showmark.example", fetch }, data, { intervalMs: 1 })).rejects.toMatchObject({
+      code: "RELAY",
+      status: 422,
+      apiCode: "AlreadyPresent",
+      action: "Open your passport.",
+    });
+  });
+
+  it("gives up at the deadline, stops when aborted, and rejects a malformed id", async () => {
+    const stuck = vi.fn(async () => Response.json({ id: queuedId, status: "queued" }, { status: 202 }));
+    await expect(relayCheckIn({ baseUrl: "https://showmark.example", fetch: stuck }, data, { intervalMs: 5, timeoutMs: 30 })).rejects.toBeInstanceOf(
+      ShowmarkNetworkError,
+    );
+    const controller = new AbortController();
+    const waiting = relayCheckIn({ baseUrl: "https://showmark.example", fetch: stuck }, data, { intervalMs: 1_000, signal: controller.signal });
+    controller.abort(new Error("unmounted"));
+    await expect(waiting).rejects.toThrow("unmounted");
+    const weird = fetchReturning(Response.json({ id: "../../etc", status: "queued" }, { status: 202 }));
+    await expect(relayCheckIn({ baseUrl: "https://showmark.example", fetch: weird }, data)).rejects.toBeInstanceOf(ShowmarkNetworkError);
+  });
+});
+
 describe("transaction status", () => {
   it("parses the block number and polls until the transaction is mined", async () => {
     const fetch = fetchReturning(
@@ -136,9 +182,17 @@ describe("transaction status", () => {
       Response.json({ status: "success", blockNumber: "123456" }),
     );
     const status = await waitForTx({ baseUrl: "https://showmark.example", fetch }, txHash, { intervalMs: 1 });
-    expect(status).toEqual({ status: "success", blockNumber: 123456n });
+    expect(status).toEqual({ status: "success", blockNumber: 123456n, checkIn: null });
     expect(fetch).toHaveBeenCalledTimes(3);
     expect(fetch.mock.calls[0]?.[0]).toBe(`https://showmark.example/api/tx/${txHash}`);
+  });
+
+  it("scopes the status to one attendee and parses their own result", async () => {
+    const copy = { code: "Stale", message: "This door code expired.", action: "Scan the code on the door screen again." };
+    const fetch = fetchReturning(Response.json({ status: "reverted", blockNumber: "9", checkIn: { recorded: false, status: 6, error: copy } }));
+    const status = await waitForTx({ baseUrl: "https://showmark.example", fetch }, txHash, { checkIn: { eventId: 42n, attendee: alice } });
+    expect(status).toEqual({ status: "reverted", blockNumber: 9n, checkIn: { recorded: false, status: 6, error: copy } });
+    expect(fetch.mock.calls[0]?.[0]).toBe(`https://showmark.example/api/tx/${txHash}?event=42&attendee=${alice}`);
   });
 
   it("gives up after the timeout", async () => {

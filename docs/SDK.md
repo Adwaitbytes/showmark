@@ -95,11 +95,15 @@ Relay calls go to the Showmark API (`/api/relay/*`, `/api/tx/*`). Bigints travel
 | Call | Sends |
 |---|---|
 | `checkIn({ doorPass, signer })` | signs `CheckIn` for a scanned door pass and relays it |
-| `relayCheckIn(data)` | one `CheckInData`, after you built it yourself |
+| `relayCheckIn(data, wait?)` | one `CheckInData`, after you built it yourself |
 | `relayCheckInBatch(items)` | up to 50 check-ins, for the door-scans-you offline queue; items the registry would reject come back in `rejected` with copy and are not sent |
 | `relayLinkWallet({ pass, wallet, deadline, passSig, walletSig, relocateEventIds })` | links a pass to a wallet |
 | `relayWithdraw({ token, account })` | pays out claimable rewards to the linked wallet |
-| `txStatus(hash)` and `waitForTx(hash)` | `{ status, blockNumber }` |
+| `txStatus(hash, item?)` and `waitForTx(hash, { checkIn })` | `{ status, blockNumber, checkIn }`; pass `{ eventId, attendee }` to get that attendee's own result |
+
+Under load the relayer may answer a check-in with 202 `{ status: "queued", id }`. `relayCheckIn` and `checkIn` handle that for you: they poll `GET /api/relay/check-in/{id}` every 700 ms until the check-in is broadcast and resolve with its `txHash`, throw `ShowmarkRelayError` with the relayer's copy if it was rejected, or throw `ShowmarkNetworkError` after the deadline (60 seconds by default; set `intervalMs`, `timeoutMs` or `signal` in the second argument). The relayer keeps queued results for 10 minutes.
+
+The relayer also packs check-ins into `checkInBatch`, where the transaction can succeed while one item is rejected. Ask `waitForTx(hash, { checkIn: { eventId, attendee } })` and the status reads `reverted` for that attendee, with the reason in `checkIn.error`. `CheckInButton` does this, so it never shows a rejected attendee as checked in.
 
 The same functions exist standalone (`relayCheckIn(options, data)` and so on) for code that has no client.
 
@@ -224,7 +228,7 @@ The components ship no styles. Each takes `className` and the usual HTML attribu
 | `PresenceBadge` | `loading`, `attended`, `absent`, `error` | `aria-busy` while loading; text labels by default, override with `labels` or a render function |
 | `DoorQR` | `loading`, `ready`, `error` | a `figure` with an `img` whose `alt` says what the code is and how often it changes |
 
-`CheckInButton` accepts the bare token or the full `/c/` URL, starts over when a new door pass arrives, and stops polling when it unmounts. `DoorQR` generates a fresh ticket key and re-signs every 15 seconds by default (`intervalMs`), and never lets a slow signature replace a newer code. The React entry carries a `"use client"` directive, so it drops into the Next.js App Router. All three are in `examples/react-components.tsx`.
+`CheckInButton` accepts the full `/c/` URL or the bare token with its `#key`, waits through a queued relay, checks this attendee's own result inside a batch, starts over when a new door pass arrives, and stops polling when it unmounts. `DoorQR` generates a fresh ticket key and re-signs every 15 seconds by default (`intervalMs`), and never lets a slow signature replace a newer code. The React entry carries a `"use client"` directive, so it drops into the Next.js App Router. All three are in `examples/react-components.tsx`.
 
 ## Gate a contract on real-world presence
 
