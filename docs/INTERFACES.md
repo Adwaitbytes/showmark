@@ -262,7 +262,8 @@ All bodies validated with zod. Errors return `{ error: { code: string, message: 
 
 | Route | Method | Body / query | Returns |
 |---|---|---|---|
-| `/api/relay/check-in` | POST | `CheckInData` (hex strings, bigint as decimal string) | `{ txHash, status: "submitted" }` after simulation passes; `422` with status code mapped to copy if simulation fails |
+| `/api/relay/check-in` | POST | `CheckInData` (hex strings, bigint as decimal string) | `200 { txHash, status: "submitted" }` once broadcast, or `202 { status: "queued", id }` if not broadcast within 3 s; `422` with copy if rejected |
+| `/api/relay/check-in/[id]` | GET | | `202` while queued, `200 { txHash, status: "submitted" }` once broadcast, `422` with copy if rejected; kept 10 minutes |
 | `/api/relay/check-in/batch` | POST | `{ items: CheckInData[] }` max 50 (door-scans-you offline queue) | `{ txHash: Hex \| null, accepted: number, rejected: {index, code, message, action}[] }` (txHash null when nothing new needed sending) |
 | `/api/relay/link-wallet` | POST | `{ pass, wallet, deadline, passSig, walletSig, relocateEventIds }` | `{ txHash }` |
 | `/api/relay/withdraw` | POST | `{ token, account }` | `{ txHash }` |
