@@ -370,7 +370,9 @@ async function TractionFigures() {
           <dt className="sr-only">Verified attendees</dt>
           <dd className={figure}>{formatCount(t.verifiedAttendees)}</dd>
           <dd className={caption}>
-            verified {t.verifiedAttendees === 1 ? "attendee" : "attendees"} across {plural(t.eventsWithCheckIns, "real event")}
+            {activeChain.testnet
+              ? `test check-ins across ${plural(t.eventsWithCheckIns, "event")} on testnet, not users`
+              : `verified ${t.verifiedAttendees === 1 ? "attendee" : "attendees"} across ${plural(t.eventsWithCheckIns, "real event")}`}
           </dd>
         </div>
         <div>

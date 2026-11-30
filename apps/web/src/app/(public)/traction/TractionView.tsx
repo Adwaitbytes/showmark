@@ -135,9 +135,18 @@ export function TractionView({ traction }: { traction: Traction }) {
           {formatCount(traction.verifiedAttendees)}
         </p>
         <p className="max-w-xl pb-1 text-lg text-ink-soft">
-          {traction.verifiedAttendees === 1 ? "person has" : "people have"} checked in at{" "}
-          {plural(traction.eventsWithCheckIns, "real event")} run by {plural(traction.organizers, "organizer")}, each
-          one recorded on {activeChain.name}.
+          {activeChain.testnet ? (
+            <>
+              test check-ins on {activeChain.name} across {plural(traction.eventsWithCheckIns, "event")}, from our own
+              journey tests and a 500 pass load test. These are not users; real events start on mainnet.
+            </>
+          ) : (
+            <>
+              {traction.verifiedAttendees === 1 ? "person has" : "people have"} checked in at{" "}
+              {plural(traction.eventsWithCheckIns, "real event")} run by {plural(traction.organizers, "organizer")}, each
+              one recorded on {activeChain.name}.
+            </>
+          )}
         </p>
       </div>
       <ExplorerLinks />
