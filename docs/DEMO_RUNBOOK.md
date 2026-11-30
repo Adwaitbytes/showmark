@@ -1,141 +1,135 @@
 # Live demo runbook
 
-Five minutes, live on QIE Mainnet, for demo week (1 to 5 Dec). Every step has a fallback, so nothing that breaks on stage costs more than ten seconds. First draft, 19 Nov 2026.
+Five minutes, live on QIE Mainnet, for demo week (1 to 5 Dec). Every step has a fallback, so nothing that breaks costs more than ten seconds. Refreshed on 30 Nov 2026.
 
-Production is frozen after Mon 30 Nov, 20:00 IST. Nothing in this runbook involves deploying, migrating or changing configuration. If something is broken in production during demo week, we demo around it and say so.
+Production is frozen once the submission is in. Nothing here involves deploying or changing configuration, except topping up the relayer, which is a plain transfer. If something is broken during demo week, we demo around it and say so.
 
-Demo slot and format: `[[FILL: date, time (with time zone) and whether it is in person or a video call]]`
+Demo slot and format: `[[FILL: date, time with time zone, and whether it is in person or a video call]]`
+
+## What is live
+
+| Thing | Where | Facts |
+|---|---|---|
+| Deck | https://showmark.vercel.app/deck | Ten slides, arrow keys and a clicker move between them, slide 3 shows the live Judges' desk code |
+| Judges' desk | https://showmark.vercel.app/judges | Mainnet event `[[FILL AFTER MAINNET: Judges' desk event id from scripts/judges-desk.sh 1990]]`, open until 13 Dec, capacity 500, pass age 120 s, door key held on the server, so no laptop has to stay open |
+| Judges' desk pool | Sponsor console `/sponsor/[[FILL AFTER MAINNET: campaign id]]` | Team-funded, 0.05 QIE per check-in, 80 percent of the amount after the 1 percent fee to the attendee, fixed token pricing, no QIE ID needed, mode 1 (D-017) |
+| Traction | https://showmark.vercel.app/traction | Read from the chain; shows zeros honestly where there is nothing yet |
+| Relayer | `0xAaca310b66413Ebbf240b59dFE75Fb873d903660` | Pays every attendee's gas |
 
 ## Roles
 
 | Role | Who | Job |
 |---|---|---|
-| Presenter | `[[FILL: name]]` | Talks, drives laptop A and the deck |
-| Operator | `[[FILL: name]]` | Does the live check-in on phone A, mirrored to the screen, and watches the door screen |
-| Backup | `[[FILL: name]]` | Holds phone B and the hotspot, keeps the fallback tabs ready, watches the clock and the chat if remote |
+| Presenter | `[[FILL: name]]` | Talks and drives laptop A with the deck |
+| Operator | `[[FILL: name]]` | Checks in live on phone A, mirrored to the screen |
+| Backup | `[[FILL: name]]` | Holds the fallback tabs, the hotspot and the clock, and watches the chat if remote |
 
 ## Kit
 
-- Laptop A: the live deck (from `docs/DECK.md`), with these tabs already open and signed in: the Judges' desk door screen, the sponsor console for the Judges' desk campaign, `/traction`, and a settlement transaction from a real event on mainnet.qie.digital.
-- Laptop B or a tablet: a second copy of the Judges' desk door screen, using its own authorized door key, as the spare door.
-- Phone A (operator): mid-range Android, fresh browser profile with no Showmark pass, so the audience sees the guest flow from zero. Screen mirroring set up (USB mirroring for Android or a webcam pointed at the phone, `[[FILL: chosen method]]`).
-- Phone B (backup): a pass already linked to QIE Wallet with a `.qie` name, a few stamps and a small claimable balance, ready to show the passport and a withdrawal.
-- A phone hotspot with mobile data, separate from the venue Wi-Fi.
-- HDMI and USB-C adapters, chargers for everything.
-- Offline fallbacks on laptop A and on a USB stick: the deck as a PDF, the demo video, clips S4b (check-in), S6b (settlement on the explorer) and S7 (passport) from `docs/DEMO_SCRIPT.md`, and screenshots of `/traction` and key transactions from `docs/EVIDENCE.md`.
-- A printed card with the Judges' desk URL, to hand to judges in the room.
+- Laptop A: the deck, plus tabs already open: `/judges`, the sponsor console for the Judges' desk pool (signed in), `/traction`, a mainnet settlement from the Judges' desk on mainnet.qie.digital, and the QIE Wallet extension with a pass that is already linked and has a small claimable balance (linking on a phone needs WalletConnect, which is not built yet, so withdrawal is shown on the laptop).
+- Laptop B or a tablet: a second tab of `/judges` as the spare door. Because the door key is on the server, any browser can show it.
+- Phone A (operator): mid-range Android, fresh browser profile, camera permission already granted, screen mirroring set up (`[[FILL: chosen method, for example USB mirroring or a webcam on the phone]]`).
+- Phone B (backup): a second phone that has checked in at the Judges' desk before, to show a passport if phone A fails.
+- A phone hotspot on mobile data, separate from the venue Wi-Fi.
+- Adapters and chargers for everything.
+- Offline on laptop A and a USB stick: the deck as a PDF, the demo video, its check-in and settlement clips, and screenshots of `/traction` and key transactions from `docs/EVIDENCE.md`.
+- A printed card with `showmark.vercel.app/judges` to hand to judges in the room.
 
 ## Checks
 
 ### The day before
 
-- [ ] The Judges' desk event window covers the whole demo week (check-in only works from one hour before its start to one hour after its end). Event id `[[FILL: Judges' desk event id]]`, ends `[[FILL: Judges' desk end date and time]]`.
-- [ ] Both door keys (laptop A and laptop B) are authorized and valid until after the last demo slot.
-- [ ] Judges' desk capacity has room for every judge plus spare: `[[FILL: capacity]]`, `[[FILL: current count]]`.
-- [ ] The Judges' desk campaign is funded for at least `[[FILL: number]]` more check-ins, ends after demo week, uses token pricing (not USD, so a stale oracle cannot delay judges' payouts), does not require a QIE ID and pays mode 1.
-- [ ] Relayer balance is well above the 5 QIE alert line: `[[FILL: balance]]`.
-- [ ] Phone B can withdraw: its claimable balance is above zero and its wallet is linked.
-- [ ] A full dry run of the five minutes on the production URL, timed, with one fallback rehearsed per step.
+- [ ] `/judges` shows a rotating code and the live count on chain 1990.
+- [ ] The Judges' desk pool has room for every judge plus spare: balance `[[FILL: check on the day]]` QIE, which pays one check-in per 0.05 QIE.
+- [ ] Relayer balance is well above 5 QIE.
+- [ ] Laptop A's linked pass has a claimable balance above zero.
+- [ ] A timed dry run of all five minutes on the production URL, with one fallback rehearsed per step.
 
 ### 60 minutes before
 
-- [ ] Charge everything. Turn off sleep, screen lock, notifications and auto-updates on all devices.
-- [ ] Laptop clocks set to automatic time.
-- [ ] Do one real check-in at the Judges' desk from the backup's own phone if they have not checked in there yet, and confirm the stamp and the payout land.
-- [ ] Confirm `/traction` loads and the numbers match the deck.
+- [ ] Charge everything. Turn off sleep, screen lock, notifications and updates.
+- [ ] The backup checks in once at the Judges' desk from their own phone, if they have not before, and confirms the stamp and the payout.
+- [ ] `/traction` loads and matches the deck.
 
 ### 15 minutes before
 
-- [ ] Sign in to the sponsor console again. Sessions expire after 15 minutes without activity, so refresh it again 2 minutes before going on.
-- [ ] Phone A: fresh browser profile, camera permission already granted to the browser, brightness up, mirroring on.
-- [ ] Projector at its native resolution, door screen readable from the back row.
-- [ ] Hotspot on and tested on phone A.
+- [ ] Sign in to the sponsor console again. Sessions end after 15 minutes without activity, so refresh it 2 minutes before going on.
+- [ ] Phone A: fresh profile, brightness up, mirroring on, hotspot tested.
+- [ ] Projector at native resolution; the code is readable from the back row.
 
 ## Run of show
 
 | Time | Step | Show | Say (in your own words) | Success looks like | If it fails |
 |---|---|---|---|---|---|
-| 0:00 to 0:30 | 1. Problem and primitive | Slides 1 and 2 | Sponsors pay for headcounts nobody can check. Showmark pays only for people at the door, and refunds the rest. | Judges nodding, not reading | Projector dead: see "Projector" below and keep talking. No live dependency here. |
-| 0:30 to 1:45 | 2. Live check-in | Slide 3 with the live door screen. Operator scans with phone A, mirrored | Scan it now with your own phone. Watch the count. Each tick is a mainnet transaction. | Stamp press on phone A within about 10 seconds, count goes up, judges' phones show stamps | Embed blank: open the door screen tab. Phone A fails: phone B or a judge's phone. Slow: keep talking while the pending stamp confirms. All else fails: play clip S4b, then open a real check-in on the explorer. |
-| 1:45 to 2:30 | 3. Follow the money | Tap the transaction link on phone A's stamp, then the sponsor console tab | Here is the payout from escrow, split between organizer and attendee, and here is what is left for the sponsor to take back. | Explorer shows the `Settled` log with both amounts | Explorer slow: switch to the pre-opened settlement tab. Explorer down: screenshot from `docs/EVIDENCE.md`. Console asks to sign in: use the campaign report at `/api/campaigns/[[FILL: id]]/report`. |
-| 2:30 to 3:15 | 4. Passport and wallet | Phone A's new passport, then phone B: linked QIE Wallet, `.qie` name, withdraw | Guests start with no wallet. When they want their money they connect QIE Wallet once, and the passport takes their name. | Withdrawal transaction submitted, then confirmed | Wallet fails: see "Wallet fails" below. Skip the live withdrawal and open phone B's last `Withdrawn` transaction on the explorer. |
-| 3:15 to 3:50 | 5. Traction and integrations | `/traction` tab, then slide 5 | Every number here is read from the chain, and our own pools are labelled apart from outside sponsors. | Numbers load and match the deck | Live read fails: slide 6 snapshot with its timestamp, or the `/traction` screenshot. |
-| 3:50 to 4:30 | 6. Business and security | Slides 7 and 8 | We earn a capped fee only when a real person settles. Here is what we protect and what we do not. | Judges ask about limits, which is good | No live dependency. |
-| 4:30 to 5:00 | 7. Roadmap, team, close | Slides 9 and 10, then back to slide 3 for questions | Four milestone types in 90 days, each with an on-chain metric. The Judges' desk stays open. | Door screen back on screen for Q&A | No live dependency. |
+| 0:00 to 0:30 | 1. Problem and primitive | Slides 1 and 2 | Sponsors pay for headcounts nobody can check. Showmark pays only for people at the door and refunds the rest. | Judges listening, not reading | Projector dead: see "Projector". No live dependency here. |
+| 0:30 to 1:45 | 2. Live check-in | Slide 3 with the live code. Operator scans with phone A | Scan it now with your own phone. Each tick of the count is a mainnet transaction. | Stamp on phone A in about 8 seconds, the count goes up, judges' phones show stamps | Code blank on the slide: switch to the `/judges` tab. Phone A fails: phone B, or a judge's phone. Slow: narrate the pending stamp. All else fails: play the check-in clip, then open a real check-in on the explorer. |
+| 1:45 to 2:30 | 3. Follow the money | Tap the transaction link on phone A's stamp, then the sponsor console | Here is the payout from escrow: the attendee's share, the organizer's share and our 1 percent fee, and here is what the sponsor can take back. | The explorer shows the `Settled` log | Explorer slow: the pre-opened settlement tab. Explorer down: screenshot. Console asks to sign in: the report at `/sponsor/[campaignId]/report`. |
+| 2:30 to 3:15 | 4. Passport and wallet | Phone A's new passport, then laptop A: linked QIE Wallet and "Withdraw" | Guests start with no wallet. When they want the money they link QIE Wallet once and withdraw. Linking from a phone through WalletConnect is next. | Withdrawal confirmed | See "Wallet fails". Skip the live withdrawal and open the last `Withdrawn` transaction on the explorer. |
+| 3:15 to 3:50 | 5. Traction and integrations | `/traction`, then slide 5 | Every number here is read from the chain. We have no outside users yet, and the page says so; these check-ins are ours and yours. | Numbers load | Live read fails: the screenshot with its timestamp. |
+| 3:50 to 4:30 | 6. Business and security | Slides 7 and 8 | A 1 percent fee, only on real people. Four audit rounds, 238 tests, and the limits we name ourselves. | Questions about limits, which is good | No live dependency. |
+| 4:30 to 5:00 | 7. Roadmap, team, close | Slides 9 and 10, then back to slide 3 | Four milestones in 90 days, each with an on-chain number. The desk stays open until the 13th. | The code back on screen for questions | No live dependency. |
 
 ## Fallback playbooks
 
 ### Wallet fails
 
-Symptoms: QIE Wallet not detected, popup never opens, wrong network, the wallet is locked, or the connection is rejected.
-
-1. The attendee check-in never needs a wallet, so step 2 is unaffected. Say so: "This is exactly why check-in does not depend on a wallet."
-2. If QIE Wallet is locked, open it and enter its password. If it is on the wrong network, the app asks to switch to QIE Mainnet; accept it.
-3. If the wallet still does not connect within ten seconds, stop trying on stage. Show phone B, which is already linked, and open its last withdrawal on the explorer.
+1. Check-in never needs a wallet, so step 2 is unaffected. Say so.
+2. If QIE Wallet is locked, open it and enter its password. If it is on the wrong network, accept the switch to QIE Mainnet.
+3. If it still does not connect within ten seconds, stop trying on stage and open the last withdrawal from that pass on the explorer.
 4. Never type a seed phrase or import a key on stage or anywhere else.
-
-`[[FILL: the mobile wallet connection path confirmed in Phase 0 (in-app browser, WalletConnect or deep link), and its own fallback]]`
 
 ### Network slow
 
-Symptoms: the stamp stays pending, pages load slowly, the explorer times out.
-
-1. Keep talking. The stamp shows as pending until the transaction is mined, which is the honest state, so narrate it: "It is waiting for the next block. Blocks on QIE come about every 3.6 seconds, but this Wi-Fi is slower than that."
-2. Switch phone A to the hotspot. Switch laptop A to the hotspot if the deck itself is slow.
-3. While it confirms, show the pre-opened settlement tab from a real event.
-4. If nothing has confirmed after 30 seconds, play clip S4b and move on. Come back to the stamp at the end, because it will have landed by then.
+1. Keep talking. A pending stamp is the honest state: "It's waiting for the next block. QIE makes one about every 3.6 seconds; this Wi-Fi is slower than that."
+2. Switch phone A, then laptop A, to the hotspot.
+3. The phone also watches the chain directly, so the stamp appears as soon as the presence is mined, even if the relay's answer is lost.
+4. After 30 seconds with nothing, play the check-in clip and move on. Come back at the end; it will have landed.
 
 ### Projector
 
-Symptoms: no signal, wrong resolution, the QR is too small or washed out.
-
 1. Swap the cable or adapter, then mirror instead of extend.
-2. If the door screen QR is hard to scan from the projector, hold laptop B up to the judges, or hand out the printed card with the Judges' desk URL so judges open the door screen on their own laptop and scan it with their phone.
-3. If there is no projector at all, present from laptop A's screen turned toward the judges, with phone A held up for the check-in.
-4. Never show a screenshot of the door QR as something to scan. It expires within the event's pass age and the check-in will be rejected.
+2. If the code scans badly from the projector, hand out the printed card so judges open `/judges` on their own laptop and scan it with their phone.
+3. With no projector, present from laptop A turned toward the judges.
+4. Never show a screenshot of the code as something to scan; it expires within two minutes.
 
 ### Phone camera
 
-Symptoms: the camera does not react to the QR, opens the wrong app, or the link opens inside another app's browser.
-
-1. Move closer, tilt away from glare, raise the door screen's brightness.
-2. Use Google Lens or the phone's built-in QR scanner, or open `[[FILL: app URL]]/scan` in the browser.
-3. If the link opened inside another app, open it in Chrome.
-4. Switch to phone B, or ask a judge who has already checked in to show their phone.
+1. Move closer, tilt away from glare, raise the brightness.
+2. Use Google Lens or the phone's QR scanner, or open https://showmark.vercel.app/scan.
+3. If the link opened inside another app's browser, open it in Chrome.
+4. Switch to phone B, or ask a judge who has checked in to show their phone.
 
 ### Chain, RPC or explorer down
 
-1. The app reads through a fallback across five public RPC endpoints, so one endpoint failing should not show. Reload once.
-2. If the chain itself is not producing blocks, say so plainly, play the demo video's check-in and settlement clips, and show the evidence screenshots. Do not pretend a live transaction happened.
+1. The app reads through a fallback across the public RPC endpoints, so reload once.
+2. If the chain is not producing blocks, say so, play the video clips and show the evidence screenshots. Never pretend a live transaction happened.
 
-### Relayer out of gas or check-ins rejected
+### Relayer out of gas
 
-1. Check-ins will not be relayed if the relayer cannot pay gas. The day-before check makes this unlikely.
-2. If it happens, the backup sends QIE to the relayer address `0xAaca310b66413Ebbf240b59dFE75Fb873d903660` from the team wallet. This is a transfer, not a production change.
-3. Meanwhile, play clip S4b and continue.
+1. The backup sends QIE to the relayer `0xAaca310b66413Ebbf240b59dFE75Fb873d903660` from the team wallet. This is a transfer, not a production change.
+2. Meanwhile, play the check-in clip and continue.
 
-### Door key expired, event closed or at capacity
+### Judges' desk pool empty or at capacity
 
-1. The door screen shows that its key is not authorized or the event is not open. Switch to laptop B's spare door.
-2. If both fail, the organizer re-authorizes a door key from the console with one wallet signature, which takes under a minute. Do it after the demo, not during it, and play clip S4b instead.
-3. At capacity: raise capacity from the organizer console after the demo, and tell judges the desk will be open again in a few minutes.
+1. Check-ins still record and stamps still land; only the payout waits, and the cron pays it once the pool is topped up.
+2. The team sponsor tops up the pool from the sponsor console after the demo, not during it.
 
 ### Remote demo over a video call
 
-1. Share laptop A's screen with the deck. Paste the Judges' desk URL in the chat so judges can open the door screen on their own laptop, which scans far better than a compressed video stream.
-2. Mirror phone A into the shared screen for the check-in.
-3. Say the honest line from slide 3: a QR scanned through a video call is exactly the relay that mode 1 cannot stop, which is why sponsors can require mode 2.
+1. Share laptop A's screen and paste `https://showmark.vercel.app/judges` in the chat, so judges open the code on their own laptop, which scans far better than a compressed stream.
+2. Mirror phone A into the shared screen.
+3. Say the honest line from slide 3: scanning a code through a video call is exactly the relay that mode 1 cannot stop, which is why sponsors can require mode 2.
 
 ## What to say when something breaks
 
-- "That is the slow path, and it is worth seeing. The stamp is pending because the block has not landed yet. Here is one from [[FILL: real event]] while we wait."
-- "The wallet will not open on this machine, so here is the same step on a phone that is already linked."
-- "Live demos fail sometimes, so here is the recording from a real event last week, and every transaction in it is on the explorer."
+- "That's the slow path, and it's worth seeing. The stamp is pending because the block hasn't landed yet."
+- "The wallet won't open on this machine, so here is the withdrawal it made earlier, on the explorer."
+- "Live demos fail sometimes, so here is the recording, and every transaction in it is on the explorer."
 
 Never claim something worked that the audience did not see working.
 
 ## After the demo
 
-- Note what failed, if anything, and which fallback was used, in `docs/STATUS.md`.
-- Check the Judges' desk budget and capacity before the next slot.
-- Save every judge check-in transaction hash into `docs/EVIDENCE.md`.
+- Note what failed and which fallback was used in `docs/STATUS.md`.
+- Check the pool balance before the next slot.
+- Save the judges' check-in transaction hashes in `docs/EVIDENCE.md`.
