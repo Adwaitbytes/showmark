@@ -158,3 +158,13 @@ A team member scanned the mainnet Judges' desk (event 1) with their own phone. N
 - Presence recorded: [CheckedIn 0xa849a177…be31](https://mainnet.qie.digital/tx/0xa849a17715d83094587e96b529115fb4711dc6342f09beaea0e190944caabe31), block 12286745, attendee pass `0xbbc634a1f45351312dd5a0e1b3203ec27432685c`.
 - Escrow paid in the same block: [Settled 0x2fb2d987…f87c](https://mainnet.qie.digital/tx/0x2fb2d987a359832287fad7f8d9867a805cd661f5b40517d2ea283393fc14f87c). 0.05 QIE from the team-funded Judges' desk pool: 0.0396 QIE to the attendee, 0.0099 QIE to the organizer, 0.0005 QIE (1 percent) protocol fee to the Safe.
 - 30 Nov, 23:13 IST: Judges' desk reward lowered so the pool covers about 200 people. Campaign 1 (0.05 QIE per check-in) closed ([0xdaa4ba83…7c9e](https://mainnet.qie.digital/tx/0xdaa4ba83835cad86f83f36379dc7707b0e220bd008bc6d60f5e5077ab93e7c9e)); its remaining balance refunds to the team three days after closing. New campaign 2 pays 0.001 QIE per check-in from a 0.2 QIE team-funded pool ([create 0x8cbaab98…a842](https://mainnet.qie.digital/tx/0x8cbaab98121b67dc24255520daf9b5e86d9f1b4f98f5569a6f2a5b6201a9a842), [approve 0x2c9a3235…83d1](https://mainnet.qie.digital/tx/0x2c9a3235a7b1693d0e8bbe7d145be9cbd0da3eba60b3c468013f1c77553c83d1)).
+
+### Protocol Safe owns the contracts (1 Dec 2026, about 00:15 IST)
+
+The protocol Safe `0x0807AEdb08DC7c7A998CC7828E161859b7931FdE` (1 of 1, owner `0xb497Cf44f53CCCde9F9007fFD0c33117a732bc12`) accepted ownership of all four ownable contracts. Each call is a Safe `execTransaction` sent by its owner (an approved-hash signature), calling `acceptOwnership()`. QIE's Safe web app has Safe Apps turned off on this network, so the Transaction Builder file could not be used. `owner()` on each now returns the Safe, and `pendingOwner()` returns zero.
+
+- ShowmarkRegistry: [0x69e17a67…6731](https://mainnet.qie.digital/tx/0x69e17a67ea5a8ce2e420bb321323a9a331bf64623214abe20bd4a90b6ca46731)
+- PresenceStamp: [0x546d0e80…5065](https://mainnet.qie.digital/tx/0x546d0e807f82ff30ccae51b2fa5357eb181eb6111a77542f4a6de0f529c25065)
+- CampaignVault: [0x29ffda52…fc3d](https://mainnet.qie.digital/tx/0x29ffda52b2c38942f3d4c32ae0852fc612b7e61976299c87a712defb5678fc3d)
+- OrganizerBond: [0xaeab1564…da69](https://mainnet.qie.digital/tx/0xaeab1564a0114a655fa100102c495b7d74f292466c8ee889546898b453c9da69)
+- Gas for the owner wallet: 0.05 QIE from the deployer, [0x95a54690…6cc7](https://mainnet.qie.digital/tx/0x95a546907d15520c2d9b8a8728782b0d5d2da65e707e7d67aafc9620310e6cc7)

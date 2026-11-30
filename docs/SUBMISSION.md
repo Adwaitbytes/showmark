@@ -88,7 +88,7 @@ CampaignVault 0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86
 OrganizerBond 0x21208fc9c78aE9a7e4395aA4913a2009346A2D87
 PresenceLens 0xDE847ce127531CAe2DFCC91ed320677E8336dFe8
 QieIdCheck 0xa7d998B8fE69A98617E535608A7016Ffc47dF86c
-Protocol Safe 0x0807AEdb08DC7c7A998CC7828E161859b7931FdE (pending owner of the registry, stamp, vault and bond until it signs acceptOwnership; also the fee recipient)
+Protocol Safe 0x0807AEdb08DC7c7A998CC7828E161859b7931FdE (owner of the registry, stamp, vault and bond since 1 Dec; also the fee recipient)
 All six contracts are source-verified on the explorer.
 
 Earlier evidence in docs/EVIDENCE.md was gathered on the same code on QIE testnet (chain 1983):
