@@ -75,7 +75,7 @@ About 340 words of voiceover at a calm 150 words a minute.
 
 - Shot: `packages/contracts/docs/AUDIT.md` verdict line on GitHub, then the coverage table in the contracts README, then a contract's verified source on the explorer.
 - Voiceover: "The contracts are ours, immutable and owned by a Safe. Two hundred thirty-eight tests at full coverage, and four rounds of independent review that found a critical bug we fixed before mainnet."
-- Caption: "238 tests, 100% coverage, 4 audit rounds, verdict: go."
+- Caption: "242 tests, 100% coverage, 4 audit rounds, verdict: go."
 
 ### 2:12 to 2:22. Integrations (SCREEN)
 

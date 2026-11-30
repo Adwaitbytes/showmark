@@ -141,7 +141,7 @@ Each slide's notes take about 30 seconds, which leaves time for the live check-i
 **On the slide:**
 
 - Contracts are original, immutable and owned by a Safe, and pausing never blocks refunds or withdrawals.
-- 238 tests with 100 percent line and branch coverage, invariant tests for all ten invariants, and four rounds of independent review ending in a go for mainnet.
+- 242 tests with 100 percent line and branch coverage, invariant tests for all ten invariants, and four rounds of independent review ending in a go for mainnet.
 - Honest limits: anyone who can see the door screen can share it within the pass window, bond arbitration is our Safe in v1, and a free QIE ID is a weak sybil filter on its own.
 
 **Speaker notes:** "We wrote down ten invariants before writing the contracts, for example that a sponsor can always refund three days after the campaign ends, even while we're paused, and each one is tested. A separate reviewer that did not write the code went four rounds and found one critical bug, door passes readable from the chain, plus four mediums; all are fixed and each exploit is kept as a regression test. Two lows are accepted and documented. And we name our limits: the rotating code stops screenshots and chain reading, not a live stream, so sponsors who care require mode 2."

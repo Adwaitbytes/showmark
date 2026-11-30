@@ -260,7 +260,7 @@ function HowSlide() {
       }
       className="gap-[5vh]"
     >
-      <h1 className={h1}>Two signatures in, one stamp and one payout out</h1>
+      <h1 className={h1}>Three signatures in, one stamp and one payout out</h1>
       <div className="grid grid-cols-1 items-center gap-[2vh] lg:landscape:grid-cols-[auto_auto_auto_auto_auto_auto_auto] lg:landscape:gap-[1.2vw]" aria-label="Check-in flow">
         <div className="flex flex-col gap-[1.5vh]">
           <div className={box}>
@@ -524,7 +524,7 @@ function SecuritySlide() {
           <p className="font-medium text-ink text-[clamp(1.1rem,1.4vw,1.8rem)]">Enforced on chain</p>
           {[
             "Immutable contracts owned by a Safe; pausing never blocks refunds or withdrawals.",
-            "Ten invariants, each with Foundry fuzz and invariant tests: 238 tests, 100% line and branch coverage.",
+            "Ten invariants, each with Foundry fuzz and invariant tests: 242 tests, 100% line and branch coverage.",
             "Independent review in four rounds: 1 critical and 4 medium findings, all fixed, each kept as an exploit test.",
           ].map((line) => (
             <p key={line} className={cn(small, "flex gap-3")}>

@@ -27,7 +27,7 @@ Pending: needs mainnet QIE and the protocol Safe (see NEEDS_FROM_YATHU.md).
 
 | Suite | Result | Run |
 |---|---|---|
-| Foundry (unit, fuzz, invariant, audit regressions) | 238 passed, 0 failed, 1 skipped (opt-in mainnet fork) | 19 Nov, rerun by lead on the final code |
+| Foundry (unit, fuzz, invariant, audit regressions) | 242 passed, 0 failed, 1 skipped (opt-in mainnet fork) | 19 Nov, rerun by lead on the final code |
 | Foundry invariants | 256 runs x 128 calls, 0 handler reverts, also under fail-on-revert | 19 Nov |
 | Coverage of `packages/contracts/src` | 100% lines, statements, branches, functions | 19 Nov |
 | Web (vitest) | 228 passed, 9 skipped (opt-in live network tests) | 19 Nov, lead |

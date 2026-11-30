@@ -62,7 +62,7 @@ A pass never holds funds: rewards sit in the vault and, once the pass is linked,
 Proof: D-006, D-009, D-021, `apps/web/src/lib/wallet/pass.ts`.
 
 **13. Who audited your contracts?**
-Not a paid audit firm, and we say so. A separate reviewer agent that did not write the contracts went four rounds against our invariants and threat model and wrote an exploit test for every finding: one critical (mode 1 door passes readable from calldata), four mediums and a set of lows. Every one is fixed or explicitly accepted (L-01 and L-04), every exploit is kept as a regression test, and the final verdict is go for mainnet. On top of that: 238 Foundry tests with 100 percent line, statement, branch and function coverage, and Slither results each with a written justification.
+Not a paid audit firm, and we say so. A separate reviewer agent that did not write the contracts went four rounds against our invariants and threat model and wrote an exploit test for every finding: one critical (mode 1 door passes readable from calldata), four mediums and a set of lows. Every one is fixed or explicitly accepted (L-01 and L-04), every exploit is kept as a regression test, and the final verdict is go for mainnet. On top of that: 242 Foundry tests with 100 percent line, statement, branch and function coverage, and Slither results each with a written justification.
 Proof: `packages/contracts/docs/AUDIT.md`, `packages/contracts/docs/slither.md`, EVIDENCE.md "Tests".
 
 ## Sybil resistance

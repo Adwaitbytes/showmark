@@ -10,7 +10,7 @@ Gate 2 (mainnet) slipped past 23 Nov: blocked on the Safe and mainnet QIE since 
 
 | Area | State |
 |---|---|
-| Contracts | Final. Four audit rounds, verdict go for mainnet. 238 tests, 100% coverage, verified on testnet |
+| Contracts | Final. Four audit rounds, verdict go for mainnet. 242 tests, 100% coverage, verified on testnet |
 | Mainnet | One command (`scripts/mainnet-launch.sh`) once the Safe and funds exist |
 | Attendee journey | Live on testnet: scan to stamp 7.4 s and 8.9 s measured in Chrome; later production runs measured 11 to 15 s with outliers, latency work in progress |
 | Judges' desk | Live on testnet at /judges with a server-held door key and a team-funded pool |

@@ -65,7 +65,7 @@ Deployment pending. Addresses will be listed here with explorer links.
 
 ## Security
 
-- 238 Foundry tests with 100 percent line and branch coverage, including fuzz tests and a handler-based invariant suite that proves escrow solvency, one presence per person per event, and that refunds and withdrawals always work, even while paused.
+- 242 Foundry tests with 100 percent line and branch coverage, including fuzz tests and a handler-based invariant suite that proves escrow solvency, one presence per person per event, and that refunds and withdrawals always work, even while paused.
 - An independent review by a separate agent that did not write the contracts, over four rounds. Every finding and its fix is in [packages/contracts/docs/AUDIT.md](packages/contracts/docs/AUDIT.md), and each exploit is kept as a regression test.
 - Slither results with a justification for each in [packages/contracts/docs/slither.md](packages/contracts/docs/slither.md).
 
