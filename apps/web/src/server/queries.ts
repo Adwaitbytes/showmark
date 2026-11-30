@@ -243,6 +243,8 @@ async function getEventImpl(id: string | bigint): Promise<EventDetail | null> {
       and(
         campaignEligibleFor(eventId, row.organizer),
         gte(t.campaigns.endsAt, new Date(row.startsAt.getTime() - margin)),
+        // A closed or ended campaign no longer pays new check-ins, so it must not be shown as paying.
+        gte(t.campaigns.endsAt, new Date()),
         sql`${t.campaigns.startsAt} <= ${new Date(row.endsAt.getTime() + margin)}`,
       ),
     )
