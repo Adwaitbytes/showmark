@@ -43,7 +43,7 @@ Sponsors pay for event headcounts nobody can check. We built Showmark on QIE Mai
 ```
 
 ```
-3/ Unspent budget goes back to the sponsor, and sponsors who want stronger proof can have the door scan each attendee instead. Four audit rounds, 238 tests, and the limits we know about written down: https://github.com/Adwaitbytes/showmark/blob/main/docs/SECURITY.md
+3/ Unspent budget goes back to the sponsor, and sponsors who want stronger proof can have the door scan each attendee instead. Four audit rounds, 242 tests, and the limits we know about written down: https://github.com/Adwaitbytes/showmark/blob/main/docs/SECURITY.md
 ```
 
 ```
