@@ -77,7 +77,7 @@ Live app: https://showmark.vercel.app
 Traction, read from the chain: https://showmark.vercel.app/traction
 Team presentation: https://showmark.vercel.app/deck
 Repository: https://github.com/Adwaitbytes/showmark
-Demo video: [[FILL: YouTube URL]]
+Demo video: https://www.youtube.com/watch?v=xfh9AH8fy9g
 MCP server: claude mcp add --transport http showmark https://showmark.vercel.app/api/mcp
 Docs: README, docs/ARCHITECTURE.md, docs/SECURITY.md, docs/JUDGE_QA.md, docs/SDK.md, and an organizer playbook in English and Hindi.
 
@@ -107,7 +107,7 @@ How we built it: Showmark was built during QIE Hackathon 3.0 with AI-assisted de
 Short version (use only if the full one is rejected):
 
 ```
-Showmark is presence-conditional sponsorship on QIE Mainnet: sponsors lock QIE or QUSDC in escrow, attendees check in at real events by scanning a rotating signed door QR with no wallet and no gas, and each verified presence pays the organizer and the attendee from escrow, with unspent budget returned to the sponsor. Uses QIE Wallet, QIE ID, QIE, QUSDC, the QIE/USDT oracle, QIEDEX and a Safe. 242 tests, 100 percent coverage, four audit rounds. No outside users yet; try the Judges' desk at https://showmark.vercel.app/judges. Mainnet registry 0x2046359d5EB76Db1588538D38A0F6451d2e16e37, vault 0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86. Deck https://showmark.vercel.app/deck. Video [[FILL: YouTube URL]].
+Showmark is presence-conditional sponsorship on QIE Mainnet: sponsors lock QIE or QUSDC in escrow, attendees check in at real events by scanning a rotating signed door QR with no wallet and no gas, and each verified presence pays the organizer and the attendee from escrow, with unspent budget returned to the sponsor. Uses QIE Wallet, QIE ID, QIE, QUSDC, the QIE/USDT oracle, QIEDEX and a Safe. 242 tests, 100 percent coverage, four audit rounds. No outside users yet; try the Judges' desk at https://showmark.vercel.app/judges. Mainnet registry 0x2046359d5EB76Db1588538D38A0F6451d2e16e37, vault 0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86. Deck https://showmark.vercel.app/deck. Video https://www.youtube.com/watch?v=xfh9AH8fy9g.
 ```
 
 ### Step 2 of 5: Links
@@ -215,7 +215,7 @@ Showmark was built during QIE Hackathon 3.0 by [[FILL: team name]] with AI-assis
 | Open-source smart contracts (FAQ) | `packages/contracts/` in the public repo, verified source on the explorer | Yes |
 | Live public app (FAQ) | https://showmark.vercel.app | Yes `[[FILL: confirm the production app reads chain 1990 before submitting]]` |
 | Public repository (FAQ) | https://github.com/Adwaitbytes/showmark | Yes |
-| Demo video (FAQ) | `[[FILL: YouTube URL]]` | `[[FILL: yes once uploaded]]` |
+| Demo video (FAQ) | `https://www.youtube.com/watch?v=xfh9AH8fy9g` | `[[FILL: yes once uploaded]]` |
 | Documentation (FAQ, Terms) | README, ARCHITECTURE, SECURITY, JUDGE_QA, SDK, organizer playbooks, contracts README and AUDIT | Yes |
 | Team presentation (FAQ) | https://showmark.vercel.app/deck | Yes, team slide `[[FILL: roster]]` |
 | Deployed contract address (home page) | In the description and the README | Yes |
