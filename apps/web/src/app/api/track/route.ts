@@ -54,7 +54,8 @@ export async function POST(request: NextRequest): Promise<Response> {
       return noContent();
     }
     const ip = clientIp(request);
-    await enforceLimit(rateLimiter("track-ip", 120, "1 m"), ip, TOO_MANY);
+    // A venue puts a whole hall behind one Wi-Fi address: 200 phones with a 15 s heartbeat is about 800 a minute.
+    await enforceLimit(rateLimiter("track-ip", 1_200, "1 m"), ip, TOO_MANY);
     const batch = await readBatch(request);
     const facts = { userAgent: request.headers.get("user-agent") ?? "", ip, geo: geoFrom(request.headers), now: new Date() };
     after(async () => {
