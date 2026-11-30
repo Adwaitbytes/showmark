@@ -85,7 +85,7 @@ export async function headline(db: Db, from: Date, to: Date): Promise<Headline> 
     db,
     sql`
       with s as (
-        select id, visitor_id, started_at, pageviews from analytics_sessions
+        select id, visitor_id, started_at from analytics_sessions
         where not is_bot and started_at >= ${ts(from)} and started_at < ${ts(to)}
       )
       select
@@ -93,7 +93,9 @@ export async function headline(db: Db, from: Date, to: Date): Promise<Headline> 
         (select count(*) from s)::int as sessions,
         (select count(*) from analytics_events e where e.kind = 'pageview' and not e.is_bot and e.at >= ${ts(from)} and e.at < ${ts(to)})::int as pageviews,
         (select coalesce(sum(e.ms), 0) from analytics_events e where e.kind = 'pageview' and e.session_id in (select id from s))::float8 as engaged,
-        (select count(*) from s where pageviews <= 1)::int as bounces,
+        (select count(*) from s where (
+          select count(*) from analytics_events e where e.session_id = s.id and e.kind = 'pageview'
+        ) <= 1)::int as bounces,
         (select count(distinct s.visitor_id) from s where exists (
           select 1 from analytics_sessions p where p.visitor_id = s.visitor_id and p.started_at < s.started_at
         ))::int as returning`,
@@ -476,7 +478,9 @@ export async function sessionTimeline(db: Db, id: string): Promise<TimelineItem[
     sql`
       select id, kind, name, path, props, ms, scroll, ${epoch(sql`at`)} as at
       from analytics_events where session_id = ${id}
-      order by at, received_at, id limit 2000`,
+      order by at, received_at,
+        case kind when 'pageview' then 0 when 'click' then 1 when 'event' then 2 when 'error' then 3 else 4 end, id
+      limit 2000`,
     z.object({
       id: z.string(),
       kind: z.string(),
