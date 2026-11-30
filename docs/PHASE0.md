@@ -192,7 +192,7 @@ apps.apple.com/us/app/qie-wallet/id6445826746: version 2.8.6, no mention of dApp
 
 - Desktop: EIP-6963 with `me.qiewallet`, then `window.qie`, as D-008 already plans.
 - Mobile: WalletConnect v2 with QIE Wallet pinned by its wallet id, deep link `qiemobilewalletconnect://`. This needs a free Reown project id. Load it lazily, off the check-in route, to protect the 170 kB budget. The attendee check-in itself never needs a wallet (D-006 pass key). Only linking and claiming do.
-- Before building on this, Yathu must test on a real phone that a WalletConnect session to chain 1990 opens and that `eth_signTypedData_v4` signs over WalletConnect. Neither is documented.
+- Before building on this, Adwait must test on a real phone that a WalletConnect session to chain 1990 opens and that `eth_signTypedData_v4` signs over WalletConnect. Neither is documented.
 
 ## 4. KYC status and trust score
 
@@ -416,7 +416,7 @@ The gateway is not usable without a key from QIE. It is worth asking for one onl
 
 ### What it means for the build
 
-- **Git connection.** The team-org repo cannot be connected to a Vercel Hobby project through the Git integration. Either deploy from GitHub Actions with the Vercel CLI (`vercel pull`, `vercel build`, `vercel deploy --prebuilt --prod` with a token stored as a repo secret), or host the repo under a personal account. This is Yathu's call because it touches where the public repo lives.
+- **Git connection.** The team-org repo cannot be connected to a Vercel Hobby project through the Git integration. Either deploy from GitHub Actions with the Vercel CLI (`vercel pull`, `vercel build`, `vercel deploy --prebuilt --prod` with a token stored as a repo secret), or host the repo under a personal account. This is Adwait's call because it touches where the public repo lives.
 - **Retries.** Settlement retries cannot ride on Hobby cron, which runs once a day. Settle inline right behind the check-in (D-004). For a sweeper, use one Vercel Schedule every 15 minutes (2,880 runs a month, within 5,000). A second 15-minute schedule would exceed the cap.
 - **Neon compute.** An always-on 0.25 CU uses about 182 CU-hours a month, which is over 100. Scale to zero must stay on, so expect a cold start of a few hundred milliseconds on the first query after 5 idle minutes. Warm the database before doors open at an event. Use the `-pooler` connection string from functions.
 - **Upstash.** 500,000 commands a month is about 16,000 a day. Budget about 10 Redis commands per check-in (rate limit, nonce lock, idempotency) and that is roughly 50,000 check-ins a month. Do not poll Redis in loops.

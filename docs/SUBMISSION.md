@@ -1,6 +1,6 @@
 # Submission pack
 
-Everything needed to fill the QIE Hackathon 3.0 submission form, ready to paste. Refreshed on 30 Nov 2026, deadline day. Yathu submits from the team's registered account; agents only draft. The step-by-step plan for tonight is `docs/SUBMIT_TONIGHT.md`.
+Everything needed to fill the QIE Hackathon 3.0 submission form, ready to paste. Refreshed on 30 Nov 2026, deadline day. Adwait submits from the team's registered account; agents only draft. The step-by-step plan for tonight is `docs/SUBMIT_TONIGHT.md`.
 
 Showmark is deployed on QIE Mainnet (chain 1990) since 30 Nov 2026, 22:00 IST, deploy block 12285534; addresses are from `packages/contracts/deployments/1990.json`. The `[[FILL: ...]]` placeholders left need a person: the team roster, the video link and the handles.
 
@@ -161,7 +161,7 @@ https://github.com/Adwaitbytes/showmark
 **QIE Wallet Address**
 
 ```
-[[FILL: the team's QIE Wallet address for this submission, for example the wallet Yathu controls for prize payouts]]
+[[FILL: the team's QIE Wallet address for this submission, for example the wallet Adwait controls for prize payouts]]
 ```
 
 - Do not use the deployer (`0xA8C849C243BA940102d2deB99971e4c713411926`) or the relayer (`0xAaca310b66413Ebbf240b59dFE75Fb873d903660`). Their keys live only in `.env.local` and never touch a web page.
@@ -221,4 +221,4 @@ Showmark was built during QIE Hackathon 3.0 by [[FILL: team name]] with AI-assis
 | Deployed contract address (home page) | In the description and the README | Yes |
 | Track (home page) | Consumer Apps & Social | Yes |
 | Valid QIE wallet address (Terms) | Step 4 of the form | `[[FILL: yes once verified]]` |
-| Everyone 18 or older, one project per team (Terms) | Confirmed by Yathu | `[[FILL: confirmed]]` |
+| Everyone 18 or older, one project per team (Terms) | Confirmed by Adwait | `[[FILL: confirmed]]` |

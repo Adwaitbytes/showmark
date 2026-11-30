@@ -21,7 +21,7 @@ Note: the testnet explorer does not index contracts created inside another const
 
 ### Mainnet (chain 1990)
 
-Pending: needs mainnet QIE and the protocol Safe (see NEEDS_FROM_YATHU.md).
+Pending: needs mainnet QIE and the protocol Safe (see NEEDS_FROM_ADWAIT.md).
 
 ## Tests
 

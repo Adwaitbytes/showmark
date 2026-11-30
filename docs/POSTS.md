@@ -1,6 +1,6 @@
 # Post drafts
 
-Drafts for Yathu to approve and post. Agents never post anything under his name or the team's name. Refreshed on 30 Nov 2026.
+Drafts for Adwait to approve and post. Agents never post anything under his name or the team's name. Refreshed on 30 Nov 2026.
 
 Before any post goes out:
 

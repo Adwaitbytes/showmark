@@ -80,7 +80,7 @@ Online events are not used for paid campaigns, because a door QR shown on a vide
 
 ## Calendar
 
-Filled from the real calendar Yathu sends (`docs/NEEDS_FROM_YATHU.md` item 10). Add every event as soon as it is confirmed, and never list an event that is not confirmed.
+Filled from the real calendar Adwait sends (`docs/NEEDS_FROM_ADWAIT.md` item 10). Add every event as soon as it is confirmed, and never list an event that is not confirmed.
 
 ### Days 1 to 30 (10 Dec to 8 Jan)
 

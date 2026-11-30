@@ -1,6 +1,6 @@
 # Submit tonight
 
-Ten steps for Yathu, Mon 30 Nov 2026. The official deadline is 23:59 CET, which is **04:29 IST on Tue 1 Dec**. Our own hard stop for pressing "Submit Project" is **03:30 IST**, so a slow page or a failed wallet step still leaves an hour.
+Ten steps for Adwait, Mon 30 Nov 2026. The official deadline is 23:59 CET, which is **04:29 IST on Tue 1 Dec**. Our own hard stop for pressing "Submit Project" is **03:30 IST**, so a slow page or a failed wallet step still leaves an hour.
 
 The form can be edited after it is submitted, so never wait for something perfect. Submit with what is ready and edit later in the night.
 
