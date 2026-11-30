@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background-color: #F3EFE6; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.14'/></svg>"); color: #141311; font-family: "Geist", sans-serif; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.012em; }
+.mono { font-family: "Geist Mono", monospace; }
+.eyebrow { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(20,19,17,0.62); }
+.accent { color: #E4442B; }
+.bf { position: absolute; border-radius: 14px; overflow: hidden; background: #fbf9f4; border: 1px solid rgba(20,19,17,0.14);
+  box-shadow: 0 1px 2px rgba(20,19,17,0.06), 0 12px 28px -8px rgba(20,19,17,0.18), 0 40px 80px -30px rgba(20,19,17,0.28); transform-origin: 0 0; }
+.bf-bar { height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: #ebe6da; border-bottom: 1px solid rgba(20,19,17,0.12); }
+.bf-dots { display: flex; gap: 8px; }
+.bf-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(20,19,17,0.18); display: block; }
+.bf-url { font-family: "Geist Mono", monospace; font-size: 22px; color: rgba(20,19,17,0.72); background: rgba(255,255,255,0.55); border-radius: 7px; padding: 4px 14px; }
+.bf-body { position: relative; overflow: hidden; }
+.bf-body video, .bf-body img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.push { position: absolute; inset: 0; transform-origin: 0 0; }
+.phone { position: absolute; width: 404px; padding: 12px; border-radius: 54px; background: #141311;
+  box-shadow: 0 2px 4px rgba(20,19,17,0.2), 0 30px 60px -20px rgba(20,19,17,0.45); }
+.phone-screen { position: relative; width: 380px; height: 822px; border-radius: 42px; overflow: hidden; background: #F3EFE6; }
+.phone-screen video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tag { position: absolute; font-family: "Geist Mono", monospace; font-size: 24px; color: #fff; background: #E4442B; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.ring { position: absolute; border: 3px solid #E4442B; border-radius: 10px; }
+
+      #security-eyebrow { position: absolute; left: 200px; top: 150px; }
+      #security-head { position: absolute; left: 200px; top: 200px; font-size: 92px; line-height: 1.05; width: 1500px; }
+      .stat { position: absolute; top: 430px; width: 460px; }
+      .stat-n { font-family: "Instrument Serif", serif; font-size: 200px; line-height: 0.9; }
+      .stat-l { font-size: 30px; line-height: 1.35; color: rgba(20,19,17,0.75); margin-top: 22px; border-top: 1px solid rgba(20,19,17,0.2); padding-top: 22px; }
+      #security-foot { position: absolute; left: 200px; top: 810px; }</style>
+  <div id="root" data-composition-id="security" data-width="1920" data-height="1080" data-duration="11">
+    
+    <div class="eyebrow" id="security-eyebrow">Security</div>
+    <div class="serif" id="security-head">Money only moves when the contracts agree.</div>
+    <div class="stat" id="stat-1" style="left:200px;"><div class="stat-n">238</div><div class="stat-l">Foundry tests, with fuzz and invariant suites</div></div>
+    <div class="stat" id="stat-2" style="left:730px;"><div class="stat-n">100<span class="accent">%</span></div><div class="stat-l">line and branch coverage of the contracts</div></div>
+    <div class="stat" id="stat-3" style="left:1260px;"><div class="stat-n">4</div><div class="stat-l">rounds of review by an agent that did not write them</div></div>
+    <div class="eyebrow" id="security-foot">Audit report and Slither notes in the repo</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+    tl.fromTo("#security-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+    tl.fromTo("#security-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.35);
+    tl.fromTo(".stat", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.12 }, 0.9);
+    tl.fromTo("#security-foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.8);
+    tl.to(["#security-eyebrow", "#security-head", ".stat", "#security-foot"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 10.6);
+    window.__timelines["security"] = tl;
+  </script>
+</template>

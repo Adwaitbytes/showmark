@@ -1,0 +1,69 @@
+<template>
+  <style>
+
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background-color: #F3EFE6; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.14'/></svg>"); color: #141311; font-family: "Geist", sans-serif; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.012em; }
+.mono { font-family: "Geist Mono", monospace; }
+.eyebrow { font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(20,19,17,0.62); }
+.accent { color: #E4442B; }
+.bf { position: absolute; border-radius: 14px; overflow: hidden; background: #fbf9f4; border: 1px solid rgba(20,19,17,0.14);
+  box-shadow: 0 1px 2px rgba(20,19,17,0.06), 0 12px 28px -8px rgba(20,19,17,0.18), 0 40px 80px -30px rgba(20,19,17,0.28); transform-origin: 0 0; }
+.bf-bar { height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: #ebe6da; border-bottom: 1px solid rgba(20,19,17,0.12); }
+.bf-dots { display: flex; gap: 8px; }
+.bf-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(20,19,17,0.18); display: block; }
+.bf-url { font-family: "Geist Mono", monospace; font-size: 22px; color: rgba(20,19,17,0.72); background: rgba(255,255,255,0.55); border-radius: 7px; padding: 4px 14px; }
+.bf-body { position: relative; overflow: hidden; }
+.bf-body video, .bf-body img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.push { position: absolute; inset: 0; transform-origin: 0 0; }
+.phone { position: absolute; width: 404px; padding: 12px; border-radius: 54px; background: #141311;
+  box-shadow: 0 2px 4px rgba(20,19,17,0.2), 0 30px 60px -20px rgba(20,19,17,0.45); }
+.phone-screen { position: relative; width: 380px; height: 822px; border-radius: 42px; overflow: hidden; background: #F3EFE6; }
+.phone-screen video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tag { position: absolute; font-family: "Geist Mono", monospace; font-size: 24px; color: #fff; background: #E4442B; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.ring { position: absolute; border: 3px solid #E4442B; border-radius: 10px; }
+
+      #door-phone { left: 1400px; top: 40px; transform-origin: 50% 20%; }
+      #door-watch { position: absolute; left: 110px; top: 790px; width: 1100px; height: 80px; }
+      #door-watch-n { position: absolute; left: 0; bottom: 0; font-family: "Geist Mono", monospace; font-size: 72px; line-height: 1; color: #E4442B; }
+      #door-watch-l, #door-watch-l2 { position: absolute; left: 260px; bottom: 8px; font-size: 30px; color: rgba(20,19,17,0.75); }
+      #door-watch-l2 { opacity: 0; color: #141311; }
+      #door-live { position: absolute; left: 110px; top: 884px; font-size: 24px; }</style>
+  <div id="root" data-composition-id="door" data-width="1920" data-height="1080" data-duration="26">
+    
+    <div class="bf" id="door-frame" style="left:240px;top:50px;width:1440px;">
+      <div class="bf-bar"><span class="bf-dots"><i></i><i></i><i></i></span><span class="bf-url">showmark.vercel.app/judges</span></div>
+      <div class="bf-body" style="height:810px;"><div class="push" id="door-frame-push"><video id="door-desk" class="clip" src="assets/clips/desk.mp4" data-start="0" data-duration="26" data-track-index="1" muted playsinline></video></div></div>
+    </div>
+    <div class="phone" id="door-phone"><div class="phone-screen"><video id="door-phonevid" class="clip" src="assets/clips/phone-checkin.mp4" data-start="8.7" data-duration="17.3" data-track-index="1" muted playsinline></video></div></div>
+    <div id="door-watch"><span id="door-watch-n">0.0 s</span><span id="door-watch-l">since the phone opened the link</span><span id="door-watch-l2">from opening the link to the stamp</span></div>
+    <div id="door-live" class="eyebrow">Live on QIE testnet, 30 Nov 2026, 19:01 IST</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+    tl.fromTo("#door-frame", { opacity: 0, scale: 1.02, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.to("#door-frame", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 25.65);
+    tl.set("#door-frame-push", { scale: 1, x: 0, y: 0 }, 0);
+    tl.to("#door-frame-push", { scale: 1.12, x: -40, y: -60, duration: 3.4, ease: "power2.inOut" }, 0.6);
+    tl.to("#door-frame-push", { scale: 1, x: 0, y: 0, duration: 1.2, ease: "power2.inOut" }, 6.6);
+    tl.to("#door-frame", { x: -144, y: 30, scale: 0.78, duration: 0.8, ease: "power2.inOut" }, 7.799999999999999);
+    tl.fromTo("#door-phone", { opacity: 0, x: 120, scale: 1 }, { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 8.2);
+    tl.to("#door-phone", { scale: 1.08, duration: 0.5, ease: "power3.out" }, 15.75);
+    tl.to("#door-phone", { scale: 1, duration: 0.8, ease: "power2.inOut" }, 20.2);
+    tl.to("#door-phone", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 25.65);
+    tl.fromTo(["#door-watch", "#door-live"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 8.5);
+    tl.to(["#door-watch", "#door-live"], { opacity: 0, duration: 0.3, ease: "power3.in" }, 25.65);
+    const watch = { v: 0 };
+    const watchEl = document.querySelector("#door-watch-n");
+    tl.fromTo(watch, { v: 0 }, { v: 7.3, duration: 7.3, ease: "none", onUpdate: () => { watchEl.textContent = watch.v.toFixed(1) + " s"; } }, 8.7);
+    tl.fromTo("#door-watch-n", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power3.out", transformOrigin: "0% 100%" }, 16);
+    tl.to("#door-watch-n", { scale: 1, duration: 0.4, ease: "power2.out" }, 16.18);
+    tl.fromTo("#door-watch-l2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 16);
+    tl.fromTo("#door-watch-l", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 16);
+    window.__timelines["door"] = tl;
+  </script>
+</template>
