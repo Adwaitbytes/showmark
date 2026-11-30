@@ -2,7 +2,7 @@
 
 Ten slides for demo week (1 to 5 Dec), live at https://showmark.vercel.app/deck. Refreshed on 30 Nov 2026 with what is now known. Slide 3 embeds the real Judges' desk code and slides 6 and 7 read the chain, so the page stays current on its own; this file is the source text and the speaker notes.
 
-`[[FILL AFTER MAINNET: ...]]` comes from `packages/contracts/deployments/1990.json` and the first mainnet transactions. `[[FILL: ...]]` needs a person. We have no outside users yet, and the deck says so.
+Mainnet facts come from `packages/contracts/deployments/1990.json` (deployed 30 Nov 2026, block 12285534). `[[FILL: ...]]` needs a person. We have no outside users yet, and the deck says so.
 
 ## Visual system for every slide
 
@@ -60,7 +60,7 @@ Each slide's notes take about 30 seconds, which leaves time for the live check-i
 
 **Speaker notes:** "This code is live. It is the real door for our Judges' desk, re-signed every fifteen seconds by a door key that lives only on our server. Scan it with your phone camera; you need no app and no wallet. [pause while judges scan] Watch the count on the right go up. Each tick is a check-in transaction and a payout transaction on QIE Mainnet that you can open on the explorer. One honest note: if you are scanning this through a video call, you are doing exactly what our rotating code cannot stop, which is someone relaying the screen. That is why sponsors can require mode 2, where the door scans you instead. This desk is our own team-funded event, so please treat it as a working demo and not as traction."
 
-**Visual:** The live door code (from `/api/judges-desk/pass`) at full height on the right two-thirds, with the live count as the centerpiece. On the left, the three lines above and the event id in mono: `[[FILL AFTER MAINNET: Judges' desk event id from scripts/judges-desk.sh 1990]]`.
+**Visual:** The live door code (from `/api/judges-desk/pass`) at full height on the right two-thirds, with the live count as the centerpiece. On the left, the three lines above and the event id in mono: `event 1 on chain 1990`.
 
 ---
 
@@ -96,7 +96,7 @@ Each slide's notes take about 30 seconds, which leaves time for the live check-i
 | Safe | Owns every contract, arbitrates bonds, and runs the sponsor console as a Safe App |
 | MCP | Agents read verified reach next to the QIE Wallet MCP |
 
-**Speaker notes:** "Every row is here because the product breaks without it. The QIE ID gate reads QIE's own name registry through a small adapter that can never revert a payout; we found in Phase 0 that a Zone balance is not a reliable signal, so we don't use it. The oracle limit is 48 hours because we measured the feed's real gaps, up to 50 hours. And the Safe on safe.qie.digital owns every contract, so no single team member can pause the protocol."
+**Speaker notes:** "Every row is here because the product breaks without it. The QIE ID gate reads QIE's own name registry through a small adapter that can never revert a payout; we found in Phase 0 that a Zone balance is not a reliable signal, so we don't use it. The oracle limit is 48 hours because we measured the feed's real gaps, up to 50 hours. And every contract is handed to a Safe on safe.qie.digital instead of a team member's key. Today that Safe has one owner and a threshold of one, so adding a second owner and raising the threshold is our next step."
 
 **Visual:** The table set like an official form with ruled lines and mono component names, a tiny ink stamp per row.
 

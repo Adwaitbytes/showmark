@@ -2,7 +2,7 @@
 
 Refreshed on 30 Nov 2026 for tonight's submission. This version can be made today with what exists: screen recordings of the production app, a phone checking in at the Judges' desk, the explorer, and one human voice. There has been no public event yet, so the video shows no crowd and claims no users. When the first real event happens, the beats marked LATER get real footage and the video is re-cut.
 
-Placeholders: `[[FILL AFTER MAINNET: ...]]` is filled from `packages/contracts/deployments/1990.json` and the first mainnet transactions; `[[FILL: ...]]` needs a person.
+Showmark is live on QIE Mainnet since 30 Nov 2026, 22:00 IST, and the Judges' desk is mainnet event 1. There is no mainnet check-in yet; the first will be the team's own, filmed for this video. `[[FILL: ...]]` is filled from that first check-in or by a person.
 
 ## The brief for this video
 
@@ -50,7 +50,7 @@ About 340 words of voiceover at a calm 150 words a minute.
 - Shot 4b: the phone's own screen recording, uncut, from the page opening to the stamp press.
 - Shot 4c: tap the transaction link under the stamp; the explorer opens on the `CheckedIn` log.
 - Voiceover: "Point the camera at the door and open the link. You need no app, no wallet and no gas, because our relayer pays. Behind the scenes the phone signs with a key it made for itself, and the code carries a throwaway ticket that only exists on that screen, so a code read from the chain lets nobody in. We measured seven to nine seconds from scan to stamp."
-- Caption: "7.4 to 8.9 s scan to stamp, measured on the production app." Use the time from shot 4b instead if it was measured on mainnet: `[[FILL AFTER MAINNET: measured seconds from shot 4b]]`.
+- Caption: "7.4 to 8.9 s scan to stamp, measured on the production app." Use the time from shot 4b instead if it was measured on mainnet: `[[FILL: seconds measured from shot 4b]]`.
 
 ### 1:10 to 1:25. The door and its limits (SCREEN)
 
@@ -62,8 +62,8 @@ About 340 words of voiceover at a calm 150 words a minute.
 
 - Shot 6a: the explorer page for the settlement transaction right after the check-in, zoomed to the `Settled` log showing gross, attendee share, organizer share and fee.
 - Shot 6b: the sponsor console for the Judges' desk pool, with each payout linked to the explorer and the refund date.
-- Voiceover: "Payment is a separate transaction, so a broken campaign can never block a check-in. This one paid [[FILL AFTER MAINNET: attendee amount, for example 0.0396 QIE]] to the attendee and [[FILL AFTER MAINNET: organizer amount]] to the organizer, and we took a one percent fee. The sponsor can open every line."
-- Caption: "Settled on QIE Mainnet, tx [[FILL AFTER MAINNET: first 6 and last 4 characters of the settlement hash]]"
+- Voiceover: "Payment is a separate transaction, so a broken campaign can never block a check-in. This one moved 0.05 QIE from escrow: 0.0396 to the attendee, 0.0099 to the organizer, and a one percent fee to the protocol Safe. The sponsor can open every line."
+- Caption: "Settled on QIE Mainnet, tx [[FILL: first 6 and last 4 characters of the first mainnet settlement hash]]"
 
 ### 1:45 to 1:57. The passport (SCREEN on the phone)
 
@@ -74,7 +74,7 @@ About 340 words of voiceover at a calm 150 words a minute.
 ### 1:57 to 2:12. Built to be trusted (SCREEN)
 
 - Shot: `packages/contracts/docs/AUDIT.md` verdict line on GitHub, then the coverage table in the contracts README, then a contract's verified source on the explorer.
-- Voiceover: "The contracts are ours, immutable and owned by a Safe. Two hundred thirty-eight tests at full coverage, and four rounds of independent review that found a critical bug we fixed before mainnet."
+- Voiceover: "The contracts are ours, immutable and owned by a Safe. Two hundred forty-two tests at full coverage, and four rounds of independent review that found a critical bug we fixed before mainnet."
 - Caption: "242 tests, 100% coverage, 4 audit rounds, verdict: go."
 
 ### 2:12 to 2:22. Integrations (SCREEN)

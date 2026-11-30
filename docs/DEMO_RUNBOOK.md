@@ -11,8 +11,8 @@ Demo slot and format: `[[FILL: date, time with time zone, and whether it is in p
 | Thing | Where | Facts |
 |---|---|---|
 | Deck | https://showmark.vercel.app/deck | Ten slides, arrow keys and a clicker move between them, slide 3 shows the live Judges' desk code |
-| Judges' desk | https://showmark.vercel.app/judges | Mainnet event `[[FILL AFTER MAINNET: Judges' desk event id from scripts/judges-desk.sh 1990]]`, open until 13 Dec, capacity 500, pass age 120 s, door key held on the server, so no laptop has to stay open |
-| Judges' desk pool | Sponsor console `/sponsor/[[FILL AFTER MAINNET: campaign id]]` | Team-funded, 0.05 QIE per check-in, 80 percent of the amount after the 1 percent fee to the attendee, fixed token pricing, no QIE ID needed, mode 1 (D-017) |
+| Judges' desk | https://showmark.vercel.app/judges | Mainnet event 1, open until 13 Dec, capacity 500, pass age 120 s, door key held on the server, so no laptop has to stay open |
+| Judges' desk pool | Sponsor console `/sponsor/1` | Mainnet campaign 1, team-funded with 2 QIE (40 check-ins), 0.05 QIE per check-in, 80 percent of the amount after the 1 percent fee to the attendee, fixed token pricing, no QIE ID needed, mode 1 (D-017) |
 | Traction | https://showmark.vercel.app/traction | Read from the chain; shows zeros honestly where there is nothing yet |
 | Relayer | `0xAaca310b66413Ebbf240b59dFE75Fb873d903660` | Pays every attendee's gas |
 

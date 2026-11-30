@@ -60,7 +60,7 @@ Targets come from the real calendar, not from ambition. For each milestone, take
 ### 6. Revenue (stretch)
 
 - What we count: protocol fees earned on settled presences from external sponsors. Fees on our own team-funded pools are reported but not counted as revenue, because that would be paying ourselves.
-- On-chain proof: the sum of the `fee` field in `Settled` events, per token, for campaigns whose sponsor is external, paid to the protocol Safe `[[FILL AFTER MAINNET: Safe address, feeRecipient in deployments/1990.json]]` and valued at the oracle price on the day.
+- On-chain proof: the sum of the `fee` field in `Settled` events, per token, for campaigns whose sponsor is external, paid to the protocol Safe `0x0807AEdb08DC7c7A998CC7828E161859b7931FdE` and valued at the oracle price on the day.
 - Where `/traction` shows it: not yet. `/traction` shows value settled per token, split into team-funded and external, but not the fee. A "Protocol revenue (external)" line must be added; the `fee` field is already indexed with every settlement.
 - Baseline on 10 Dec: `[[FILL: baseline from /traction on 10 Dec]]`. Target by 10 Mar: `[[FILL: target set from the calendar]]`.
 - What drives it: external sponsors only. The fee is 1 percent (100 basis points) on mainnet (D-042), fixed per campaign when it is created and capped at 5 percent in the contract.

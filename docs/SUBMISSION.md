@@ -2,10 +2,7 @@
 
 Everything needed to fill the QIE Hackathon 3.0 submission form, ready to paste. Refreshed on 30 Nov 2026, deadline day. Yathu submits from the team's registered account; agents only draft. The step-by-step plan for tonight is `docs/SUBMIT_TONIGHT.md`.
 
-Two kinds of placeholder are left:
-
-- `[[FILL AFTER MAINNET: ...]]` is filled by the lead in one pass from `packages/contracts/deployments/1990.json` once `scripts/mainnet-launch.sh` has run. The key in that file is named in each placeholder.
-- `[[FILL: ...]]` needs a person: the team roster, the video link and the handles.
+Showmark is deployed on QIE Mainnet (chain 1990) since 30 Nov 2026, 22:00 IST, deploy block 12285534; addresses are from `packages/contracts/deployments/1990.json`. The `[[FILL: ...]]` placeholders left need a person: the team roster, the video link and the handles.
 
 Anything we cannot link to the chain or the repo stays out. We have no real users yet, and the text says so.
 
@@ -67,7 +64,7 @@ How presence is proven. Mode 1 is the rotating door QR: every rotation carries a
 
 Measured on the production app: 7.4 to 8.9 seconds from opening the door code to a confirmed stamp, in Chrome, against the audited contracts on QIE testnet. A relayer load test recorded every one of the 359 check-ins that reached the server, with a median of 3.1 seconds to a transaction hash.
 
-Security: original, immutable contracts owned by a Safe. 242 Foundry tests with 100 percent line and branch coverage, fuzz tests and a handler-based invariant suite for all ten invariants (solvency, one presence per person per event, refunds and withdrawals that work even while paused). An independent review over four rounds found one critical, four medium and a set of low issues; every one is fixed or documented with a regression test, and the final verdict is go for mainnet (packages/contracts/docs/AUDIT.md).
+Security: original, immutable contracts whose owner is the protocol Safe. 242 Foundry tests with 100 percent line and branch coverage, fuzz tests and a handler-based invariant suite for all ten invariants (solvency, one presence per person per event, refunds and withdrawals that work even while paused). An independent review over four rounds found one critical, four medium and a set of low issues; every one is fixed or documented with a regression test, and the final verdict is go for mainnet (packages/contracts/docs/AUDIT.md).
 
 QIE integration: QIE Wallet for sign-in, linking a pass and withdrawing (EIP-6963 discovery by me.qiewallet); QIE ID names, read from QIE's name registry, as an optional on-chain gate at settlement and as names across the app; native QIE and QUSDC for escrow; the QIE/USDT oracle for dollar budgets paid in QIE with a 48 hour staleness limit that defers payment instead of mispricing; QIEDEX to fund a QUSDC campaign from QIE through the router; a Safe on safe.qie.digital that owns every contract, with the sponsor console running as a Safe App; every contract source-verified on the QIE explorer; and a read-only MCP server so agents can query verified reach next to the QIE Wallet MCP. The README has the full table with the file for each one.
 
@@ -84,16 +81,17 @@ Demo video: [[FILL: YouTube URL]]
 MCP server: claude mcp add --transport http showmark https://showmark.vercel.app/api/mcp
 Docs: README, docs/ARCHITECTURE.md, docs/SECURITY.md, docs/JUDGE_QA.md, docs/SDK.md, and an organizer playbook in English and Hindi.
 
-QIE Mainnet contracts (chain 1990, source-verified on mainnet.qie.digital):
-ShowmarkRegistry [[FILL AFTER MAINNET: registry]]
-PresenceStamp [[FILL AFTER MAINNET: stamp]]
-CampaignVault [[FILL AFTER MAINNET: vault]]
-OrganizerBond [[FILL AFTER MAINNET: bond]]
-PresenceLens [[FILL AFTER MAINNET: lens]]
-QieIdCheck [[FILL AFTER MAINNET: qieIdCheck]]
-Protocol Safe (owner) [[FILL AFTER MAINNET: Safe address, SAFE_ADDRESS]]
+QIE Mainnet contracts (chain 1990, explorer https://mainnet.qie.digital, deploy block 12285534):
+ShowmarkRegistry 0x2046359d5EB76Db1588538D38A0F6451d2e16e37
+PresenceStamp 0xABfc5B3DDd92aCE863411c765475c07beA6C0CAC
+CampaignVault 0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86
+OrganizerBond 0x21208fc9c78aE9a7e4395aA4913a2009346A2D87
+PresenceLens 0xDE847ce127531CAe2DFCC91ed320677E8336dFe8
+QieIdCheck 0xa7d998B8fE69A98617E535608A7016Ffc47dF86c
+Protocol Safe 0x0807AEdb08DC7c7A998CC7828E161859b7931FdE (pending owner of the registry, stamp, vault and bond until it signs acceptOwnership; also the fee recipient)
+Five contracts are source-verified on the explorer; PresenceStamp verification is submitted and pending.
 
-Same code on QIE testnet (chain 1983), source-verified, used for all testing:
+Earlier evidence in docs/EVIDENCE.md was gathered on the same code on QIE testnet (chain 1983):
 ShowmarkRegistry 0xb97517a6Ab3E097a894949793Cf478c7C2485032
 PresenceStamp 0x5104d466fbeFcA6062672C8Fd61AA45c48635818
 CampaignVault 0xb772A3786AD2b65eB648cE2eEf205Dc4F4Dc18b1
@@ -109,7 +107,7 @@ How we built it: Showmark was built during QIE Hackathon 3.0 with AI-assisted de
 Short version (use only if the full one is rejected):
 
 ```
-Showmark is presence-conditional sponsorship on QIE Mainnet: sponsors lock QIE or QUSDC in escrow, attendees check in at real events by scanning a rotating signed door QR with no wallet and no gas, and each verified presence pays the organizer and the attendee from escrow, with unspent budget returned to the sponsor. Uses QIE Wallet, QIE ID, QIE, QUSDC, the QIE/USDT oracle, QIEDEX and a Safe. 242 tests, 100 percent coverage, four audit rounds. No outside users yet; try the Judges' desk at https://showmark.vercel.app/judges. Registry [[FILL AFTER MAINNET: registry]], vault [[FILL AFTER MAINNET: vault]]. Deck https://showmark.vercel.app/deck. Video [[FILL: YouTube URL]].
+Showmark is presence-conditional sponsorship on QIE Mainnet: sponsors lock QIE or QUSDC in escrow, attendees check in at real events by scanning a rotating signed door QR with no wallet and no gas, and each verified presence pays the organizer and the attendee from escrow, with unspent budget returned to the sponsor. Uses QIE Wallet, QIE ID, QIE, QUSDC, the QIE/USDT oracle, QIEDEX and a Safe. 242 tests, 100 percent coverage, four audit rounds. No outside users yet; try the Judges' desk at https://showmark.vercel.app/judges. Mainnet registry 0x2046359d5EB76Db1588538D38A0F6451d2e16e37, vault 0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86. Deck https://showmark.vercel.app/deck. Video [[FILL: YouTube URL]].
 ```
 
 ### Step 2 of 5: Links
@@ -188,13 +186,13 @@ For the README and for judges. Status is what is true today; "mainnet" rows go l
 
 | QIE component | What it does in Showmark | Where in the code | Status |
 |---|---|---|---|
-| QIE Mainnet and native QIE | All contracts on chain 1990. Native QIE is the default escrow token and the organizer bond; the relayer pays every attendee's gas | `packages/contracts/src/`, `apps/web/src/server/relayer/` | Live on testnet; mainnet `[[FILL AFTER MAINNET: confirm deploy]]` |
+| QIE Mainnet and native QIE | All contracts on chain 1990. Native QIE is the default escrow token and the organizer bond; the relayer pays every attendee's gas | `packages/contracts/src/`, `apps/web/src/server/relayer/` | Live on mainnet since 30 Nov, deploy block 12285534 |
 | QIE Wallet | First-class wallet: EIP-6963 discovery by `me.qiewallet`, fallback `window.qie`, sign-in for organizers and sponsors, linking a pass, withdrawing. Mobile linking through WalletConnect is next (D-021) | `apps/web/src/lib/wallet/` | Live in the browser extension |
 | QIE ID names | Campaigns can pay only attendees whose linked wallet holds a `.qie` name, read from QIE's name registry (`userDomain`) through a never-reverting adapter, not from Zone balances (D-018). Names show across the app | `packages/contracts/src/QieIdCheck.sol`, `apps/web/src/server/qie/` | Live |
 | QUSDC | Stable escrow for sponsors who already hold it; deposits credited by the actual balance change | `packages/contracts/src/CampaignVault.sol`, sponsor console | Live |
 | QIE/USDT oracle | Budgets set in dollars and paid in QIE at the price at settlement; a round older than 48 hours, non-positive or malformed defers payment instead of mispricing | `packages/contracts/src/CampaignVault.sol` | Live |
 | QIEDEX | Fund a QUSDC campaign from QIE through the router, with price impact shown | `apps/web/src/app/(sponsor)/`, `/api/dex/quote` | Live |
-| Safe on safe.qie.digital | Owns every contract (pause, fee within the 5 percent cap, stamp URL, bond arbitration). The deploy script refuses mainnet without a Safe. The sponsor console runs as a Safe App | `packages/contracts/script/Deploy.s.sol`, `apps/web/src/app/(sponsor)/sponsor/manifest.json`, `apps/web/next.config.ts` | Safe address `[[FILL AFTER MAINNET: Safe address]]` |
+| Safe on safe.qie.digital | Owns every contract (pause, fee within the 5 percent cap, stamp URL, bond arbitration). The deploy script refuses mainnet without a Safe. The sponsor console runs as a Safe App | `packages/contracts/script/Deploy.s.sol`, `apps/web/src/app/(sponsor)/sponsor/manifest.json`, `apps/web/next.config.ts` | Safe `0x0807AEdb08DC7c7A998CC7828E161859b7931FdE`, pending owner of all four Ownable contracts until it signs acceptance |
 | QIE explorer (Blockscout) | Every contract source-verified; every stamp and payout links to it; the chain's daily transactions feed the share shown on `/traction` | `packages/contracts/script/verify.sh`, `apps/web/src/server/queries.ts` | Verified on testnet |
 | QIE RPC endpoints | Reads and writes through a viem fallback transport; functions run in Mumbai next to the RPC (D-044) | `apps/web/src/lib/chain/clients.ts` | Live |
 | Showmark MCP next to the QIE Wallet MCP | Read-only MCP server for verified reach, events and campaigns: `claude mcp add --transport http showmark https://showmark.vercel.app/api/mcp` | `packages/mcp/`, `/api/mcp` | Live |
@@ -213,14 +211,14 @@ Showmark was built during QIE Hackathon 3.0 by [[FILL: team name]] with AI-assis
 
 | Requirement (source) | Where it is | Done |
 |---|---|---|
-| Mainnet deployment (FAQ) | Contract addresses above, verified on mainnet.qie.digital, recorded in `docs/EVIDENCE.md` | `[[FILL AFTER MAINNET: yes, with the registry explorer link]]` |
+| Mainnet deployment (FAQ) | Contract addresses above, verified on mainnet.qie.digital, recorded in `docs/EVIDENCE.md` | Yes: https://mainnet.qie.digital/address/0x2046359d5EB76Db1588538D38A0F6451d2e16e37 |
 | Open-source smart contracts (FAQ) | `packages/contracts/` in the public repo, verified source on the explorer | Yes |
-| Live public app (FAQ) | https://showmark.vercel.app | Yes, pointing at mainnet `[[FILL AFTER MAINNET: confirm the app reads chain 1990]]` |
+| Live public app (FAQ) | https://showmark.vercel.app | Yes `[[FILL: confirm the production app reads chain 1990 before submitting]]` |
 | Public repository (FAQ) | https://github.com/Adwaitbytes/showmark | Yes |
 | Demo video (FAQ) | `[[FILL: YouTube URL]]` | `[[FILL: yes once uploaded]]` |
 | Documentation (FAQ, Terms) | README, ARCHITECTURE, SECURITY, JUDGE_QA, SDK, organizer playbooks, contracts README and AUDIT | Yes |
 | Team presentation (FAQ) | https://showmark.vercel.app/deck | Yes, team slide `[[FILL: roster]]` |
-| Deployed contract address (home page) | In the description and the README | `[[FILL AFTER MAINNET: yes]]` |
+| Deployed contract address (home page) | In the description and the README | Yes |
 | Track (home page) | Consumer Apps & Social | Yes |
 | Valid QIE wallet address (Terms) | Step 4 of the form | `[[FILL: yes once verified]]` |
 | Everyone 18 or older, one project per team (Terms) | Confirmed by Yathu | `[[FILL: confirmed]]` |

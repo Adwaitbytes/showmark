@@ -9,9 +9,9 @@ Every text to paste is in `docs/SUBMISSION.md`.
 | # | By (IST) | Step | Done when |
 |---|---|---|---|
 | 1 | 20:00 | **Register.** Go to https://hackathon.qie.digital/register, enter the team email, type the OTP, and set the team name. Skip if already registered; sign in instead. | You can open https://hackathon.qie.digital/submit while signed in |
-| 2 | 20:30 | **Create the Safe.** On https://safe.qie.digital, network QIE Mainnet, two or three team members as owners, threshold 2. Paste the Safe address in chat (it is public). | The lead confirms the Safe has code on chain 1990 |
-| 3 | 20:30 | **Fund the two keys.** From your QIE Wallet on mainnet, send at least 10 QIE to the deployer `0xA8C849C243BA940102d2deB99971e4c713411926` and at least 5 QIE to the relayer `0xAaca310b66413Ebbf240b59dFE75Fb873d903660`. Copy both addresses from this file, never retype them. | Both transfers show on https://mainnet.qie.digital |
-| 4 | 22:00 | **Accept ownership.** The lead runs `scripts/mainnet-launch.sh` and sends you `docs/safe/accept-ownership-1990.json`. In safe.qie.digital open Apps, then Transaction Builder, load the file, and have two owners sign. One batch covers the registry, stamp, vault and bond. | The lead confirms the Safe owns all four contracts and the Judges' desk is open on mainnet |
+| 2 | Done 30 Nov | **Safe created.** The protocol Safe is `0x0807AEdb08DC7c7A998CC7828E161859b7931FdE` on QIE Mainnet, one owner, threshold 1 (creation tx `0x99f715215bd197a2ecf5b49dfabdc8253ed55cbf0927bfaebe885fd5178b2fcf`). | Done |
+| 3 | Done 30 Nov | **Keys funded.** The QIE team sent 4 QIE to the deployer (tx `0xc6a2346cdcf8cf1a238956e9358aee778ea8a1c308d2e08e69d0d3aabce270fc`) and 1 QIE to the relayer (tx `0x88269f8cf92813eff2bdfb6d093b10b0d7e6da399dd9e2c83f15dbdeb37a12db`). Contracts deployed 22:00 IST, block 12285534, and the Judges' desk is open as mainnet event 1. If the relayer runs low tonight, top it up from your QIE Wallet. | Done |
+| 4 | 22:30 | **Accept ownership.** In safe.qie.digital open Apps, then Transaction Builder, load `docs/safe/accept-ownership-1990.json`, and sign once as the Safe's owner. One batch covers the registry, stamp, vault and bond. Until this is signed the Safe is only the pending owner, which is how the description lists it. | The lead confirms the Safe owns all four contracts |
 | 5 | 22:30 | **Upload the video.** Upload the demo video to YouTube as public or unlisted, with the title "Showmark: sponsors pay only for people who actually show up". Open the link signed out to check it plays. | You have a YouTube URL |
 | 6 | 23:00 | **Try the Judges' desk yourself.** Open https://showmark.vercel.app/judges on a laptop and scan it with your phone camera. | Your phone shows "You are checked in" with a stamp |
 | 7 | 23:30 | **Steps 1 and 2 of the form.** Paste Team Name, Project Name ("Showmark"), choose the category labelled **Consumer Apps & Social**, paste the full description. Then Website `https://showmark.vercel.app`, GitHub `https://github.com/Adwaitbytes/showmark`, and the YouTube URL. | The "Next" button moves on from step 2 |
@@ -21,7 +21,7 @@ Every text to paste is in `docs/SUBMISSION.md`.
 
 ## If something slips
 
-- **Mainnet is not live by 02:30 IST.** Submit anyway at step 10 with the testnet addresses, which are clearly labelled testnet in the description, and tell the lead. When mainnet lands before 04:29, edit the submission from the profile page and paste the mainnet addresses. Testnet-only projects are not eligible, so the edit matters.
+- **Ownership is not accepted by 03:00 IST.** Submit anyway, then sign the batch as soon as you can; the description already lists the Safe as pending owner, so nothing in it is untrue either way.
 - **The video is not ready.** The form requires a video link. Upload whatever cut exists, even a plain screen recording of the Judges' desk check-in with voiceover, then upload the better cut as a new video and edit the Product Video URL in the form before 04:29 IST.
 - **The wallet step fails.** Type the address by hand into the field, then press "Verify Wallet".
 - **The category shows wrong after submitting.** Edit it once. If it still shows wrong, email info@qie.digital with the project name before 04:29 IST.

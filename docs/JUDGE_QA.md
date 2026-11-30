@@ -7,7 +7,7 @@ How to use this:
 - Answer in your own words. These are the facts to hit, not lines to recite.
 - Lead with the honest limit when there is one.
 - If you do not know, say so and say where you would look. Never guess a number.
-- `[[FILL AFTER MAINNET: ...]]` is filled from `packages/contracts/deployments/1990.json`. `[[FILL: ...]]` needs a person.
+- Mainnet addresses are in `packages/contracts/deployments/1990.json` (chain 1990, deploy block 12285534). `[[FILL: ...]]` needs a person.
 
 ## Contracts
 
@@ -28,8 +28,8 @@ For every token the vault tracks `totalLiabilities`, campaign balances plus ever
 Proof: EVIDENCE.md "Tests", `packages/contracts/test/invariant/`, contracts README "Trust assumptions".
 
 **5. Can your team take the sponsors' money?**
-No. The contracts are immutable with no proxy and `renounceOwnership` is disabled. The owner, the protocol Safe, can pause new activity, set the fee within a hard 5 percent cap for new campaigns, change the fee recipient and the stamp metadata URL, and resolve bond challenges by slashing bonded stake. None of that touches campaign balances or claimable balances, and refund and withdraw keep working while paused. The deploy script refuses mainnet without a Safe.
-Proof: SECURITY.md "Trust and centralization", audit I-03 and L-06, invariants 4, 7 and 9. Safe: `[[FILL AFTER MAINNET: Safe address with explorer link]]`.
+No. The contracts are immutable with no proxy and `renounceOwnership` is disabled. The owner, the protocol Safe, can pause new activity, set the fee within a hard 5 percent cap for new campaigns, change the fee recipient and the stamp metadata URL, and resolve bond challenges by slashing bonded stake. None of that touches campaign balances or claimable balances, and refund and withdraw keep working while paused. The deploy script refuses mainnet without a Safe. One honest detail: our Safe has one owner with a threshold of one today, so adding owners and raising the threshold comes next.
+Proof: SECURITY.md "Trust and centralization", audit I-03 and L-06, invariants 4, 7 and 9. Safe: https://mainnet.qie.digital/address/0x0807AEdb08DC7c7A998CC7828E161859b7931FdE, pending owner of all four Ownable contracts until its owner signs the acceptance batch.
 
 **6. How does dollar pricing work, and what happens when the oracle goes stale?**
 A campaign can price each presence in dollars and pay it in native QIE at the oracle price at settlement. The mainnet feed is QIE/USDT, so "dollars" are really USDT (audit I-01). A round older than 48 hours, non-positive, incomplete, dated in the future or malformed defers that item with `PriceStale` instead of paying a wrong amount, and a malformed answer can no longer revert a whole batch (audit L-02). We set 48 hours because the feed is pushed by one account with a measured p99 gap of 29.5 hours and a longest gap of 50 hours, and fixed token pricing is the default in the sponsor form.
@@ -88,7 +88,7 @@ The sponsor report flags three soft signals: a burst of 30 or more check-ins ins
 Proof: `apps/web/src/lib/sponsor/anomalies.ts` and its tests, sponsor report at `/sponsor/[campaignId]/report`.
 
 **19. Your Judges' desk code is on a public page. Isn't that farmable?**
-Yes, by design: it is the one event anyone can reach from a screen, so a judge can try it from anywhere, with a door key held on our server. It is capped at 500 check-ins, paid from a team-funded pool of `[[FILL AFTER MAINNET: Judges' desk pool size in QIE]]`, ends on 13 Dec, and the page says it is run by the team. Its payouts are labelled team-funded on `/traction`; its check-ins currently count in the attendee total like any other, so we call them out whenever we quote that number.
+Yes, by design: it is the one event anyone can reach from a screen, so a judge can try it from anywhere, with a door key held on our server. It is capped at 500 check-ins, paid from a team-funded pool of 2 QIE (40 check-ins at 0.05 QIE), ends on 13 Dec, and the page says it is run by the team. Its payouts are labelled team-funded on `/traction`; its check-ins currently count in the attendee total like any other, so we call them out whenever we quote that number.
 Proof: D-040, `scripts/judges-desk.mjs`, https://showmark.vercel.app/judges.
 
 ## Proof modes
