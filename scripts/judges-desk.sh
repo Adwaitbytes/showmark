@@ -8,7 +8,7 @@ CHAIN_ID="${1:?usage: scripts/judges-desk.sh <1990|1983> [poolQie]}"
 JUDGES_DOOR_KEY=$(cast wallet new --json | jq -r '.data[0].private_key')
 export JUDGES_DOOR_KEY
 printf '# Judges desk door key for chain %s\nJUDGES_DOOR_KEY_%s=%s\n' "$CHAIN_ID" "$CHAIN_ID" "$JUDGES_DOOR_KEY" >> .env.local
-out=$(NODE_PATH=apps/web/node_modules node scripts/judges-desk.mjs "$CHAIN_ID" "${2:-2}")
+out=$(node apps/web/scripts/judges-desk.mjs "$CHAIN_ID" "${2:-2}")
 echo "$out"
 EVENT_ID=$(echo "$out" | sed -n 's/^EVENT_ID=//p')
 for env in production preview development; do

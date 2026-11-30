@@ -36,7 +36,7 @@ ORACLE_MAX_AGE=$(field oracleMaxAge)
 FEE_BPS=$(field feeBps)
 FEE_RECIPIENT=$(field feeRecipient)
 BASE_URI=$(jq -r '.stampBaseURI' "$FILE")
-TESTNET_MOCKS=$(field testnetMocks)
+TESTNET_MOCKS=$(jq -r '.testnetMocks // false' "$FILE")
 CHALLENGE_DEPOSIT=$(field challengeDeposit)
 
 verify() {

@@ -12,7 +12,7 @@ const deployerKey = process.env.DEPLOYER_PRIVATE_KEY;
 const doorKey = process.env.JUDGES_DOOR_KEY;
 if (!deployerKey || !doorKey) throw new Error("DEPLOYER_PRIVATE_KEY and JUDGES_DOOR_KEY must be set");
 
-const root = new URL("../", import.meta.url);
+const root = new URL("../../../", import.meta.url);
 const dep = JSON.parse(readFileSync(new URL(`packages/contracts/deployments/${chainId}.json`, root), "utf8"));
 const registryAbi = JSON.parse(readFileSync(new URL("packages/contracts/abi/ShowmarkRegistry.json", root), "utf8"));
 const vaultAbi = JSON.parse(readFileSync(new URL("packages/contracts/abi/CampaignVault.json", root), "utf8"));
