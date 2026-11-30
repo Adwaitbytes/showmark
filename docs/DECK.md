@@ -1,17 +1,19 @@
 # Team presentation
 
-Ten slides for demo week (1 to 5 Dec). First draft, 19 Nov 2026. The lead builds this as a live page in the app later, so slide 3 can embed the real door screen and slide 6 can read `/traction` directly. Every `[[FILL: ...]]` is replaced with a real value before the presentation, and anything we cannot link to the chain or the repo comes off the slide.
+Ten slides for demo week (1 to 5 Dec), live at https://showmark.vercel.app/deck. Refreshed on 30 Nov 2026 with what is now known. Slide 3 embeds the real Judges' desk code and slides 6 and 7 read the chain, so the page stays current on its own; this file is the source text and the speaker notes.
+
+`[[FILL AFTER MAINNET: ...]]` comes from `packages/contracts/deployments/1990.json` and the first mainnet transactions. `[[FILL: ...]]` needs a person. We have no outside users yet, and the deck says so.
 
 ## Visual system for every slide
 
-- Canvas: warm paper (`--paper` #F3EFE6) with a faint paper grain, 16:9. Dark "night desk" variant (`--night` #12110F) only if the room is dark.
-- Ink: all text, rules and diagrams in ink black (`--ink` #141311), secondary text in `--ink-soft` #4A4640.
-- Accent: one vermilion mark per slide at most (`--vermilion` #E4442B), used for the single thing the eye should land on. Stamp blue (`--stamp-blue` #2B4BD9) only for links and data marks. Ledger green (`--ledger-green` #1F6B45) only for "settled".
-- Type: headlines in Instrument Serif, large and in sentence case. Body in Geist. Every number, address, amount and hash in Geist Mono.
-- Furniture: a perforated edge along the bottom of each slide like a ticket stub, a small slide number set in mono in the bottom right like a page in a passport, and the Showmark wordmark bottom left.
-- Never: gradients, glass panels, glow, emoji, stock photos of crowds, 3D shapes, bullet lists longer than four lines.
+- Canvas: warm paper (`--paper` #F3EFE6) with a faint grain, 16:9. Night desk (`--night` #12110F) only in a dark room.
+- Ink black (`--ink` #141311) for text, rules and diagrams, `--ink-soft` #4A4640 for secondary text.
+- One vermilion mark per slide at most (`--vermilion` #E4442B). Stamp blue for links and data marks, ledger green only for "settled".
+- Instrument Serif headlines in sentence case, Geist body, Geist Mono for every number, address, amount and hash.
+- A perforated ticket edge along the bottom, the slide number in mono bottom right, the wordmark bottom left.
+- Never gradients, glass, glow, emoji, stock crowds or long bullet lists.
 
-Speaker notes are written to be spoken in about 30 seconds per slide, which leaves time for the live demo on slide 3.
+Each slide's notes take about 30 seconds, which leaves time for the live check-in on slide 3.
 
 ---
 
@@ -22,11 +24,11 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 **On the slide:**
 
 - A sponsor funds an event and gets back a number, a few photos and a thank-you slide.
-- Nobody can tell how many of those people were really there, so sponsors guess and organizers inflate.
+- Nobody can tell how many of those people were really there, so sponsors guess and organizers round up.
 
-**Speaker notes:** "We run campus sessions and city meetups, and every sponsor conversation ends the same way. They ask how many people came, we give them a number, and they have to take our word for it. Next time they fund less, because they can't tell the good organizers from the ones who round up. [[FILL: one real, specific story from our own events, told with the sponsor's permission or anonymized]]"
+**Speaker notes:** "We run campus sessions and city meetups, and every sponsor conversation ends the same way. They ask how many people came, we give them a number, and they have to take our word for it. Next time they fund less, because they can't tell the organizers who fill rooms from the ones who round up. [[FILL: one real story from our own events, told with permission or anonymized, or drop this sentence]]"
 
-**Visual:** A paper attendance sheet drawn in ink line art, with a handwritten headcount struck through by a single vermilion line. Nothing else on the slide.
+**Visual:** An ink line drawing of a paper attendance sheet, its handwritten headcount struck through with one vermilion line.
 
 ---
 
@@ -40,9 +42,9 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 - Each verified presence pays a fixed amount, split between the organizer and the attendee.
 - Whatever nobody earns goes back to the sponsor.
 
-**Speaker notes:** "Showmark is presence-conditional payment. The sponsor's money sits in a contract, and the only thing that releases it is a person being verified at a real door at a real time. The attendee gets a share, the organizer gets a share, and the sponsor gets back every unit nobody earned. Attendance badges exist and quest platforms exist, but escrowed sponsorship that settles per verified person is new."
+**Speaker notes:** "Showmark is presence-conditional payment. The sponsor's money sits in a contract, and the only thing that releases it is a person verified at a real door at a real time. The attendee gets a share, the organizer gets a share, and the sponsor gets back every unit nobody earned. Attendance badges exist and quest platforms exist, but sponsorship that settles per verified person is new. The closest thing on QIE, Northeside's HostRewards, pays online league hosts from operator-posted Merkle roots; we pay for physical presence, per check-in, on chain."
 
-**Visual:** Three boxes in a horizontal ledger line: "Escrow", "Presence", "Split and refund". A vermilion ink stamp, slightly rotated with a bleed edge, lands on "Presence". Amount labels in mono under the arrows.
+**Visual:** Three boxes in a ledger line, "Escrow", "Presence", "Split and refund", with a slightly rotated vermilion stamp with an ink-bleed edge landing on "Presence".
 
 ---
 
@@ -52,29 +54,29 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **On the slide:**
 
-- Judges' desk, event `#[[FILL: Judges' desk event id]]` on QIE Mainnet.
-- Point your camera at the code, tap once, and the stamp lands in a few seconds.
-- Reward per check-in: `[[FILL: amount and token]]`, from a team-funded pool.
+- The Judges' desk is a real event on QIE Mainnet, open until 13 Dec.
+- Point your camera at the code and open the link. The stamp lands in about 8 seconds.
+- Each check-in pays 0.05 QIE from a team-funded pool: 80 percent of what is left after the 1 percent fee goes to you, the rest to the organizer.
 
-**Speaker notes:** "This code is live. It is the real door screen for our Judges' desk event, and it re-signs itself every fifteen seconds. Scan it with your phone camera, no app and no wallet needed. [pause while judges scan] You can watch the count go up on the right. Each of those is a mainnet transaction you can open on the explorer. One honest note: if you are scanning this through a video call, you are doing exactly what our weaker proof mode cannot stop, which is someone relaying the door screen. That is why sponsors can require mode 2, where the door scans you instead."
+**Speaker notes:** "This code is live. It is the real door for our Judges' desk, re-signed every fifteen seconds by a door key that lives only on our server. Scan it with your phone camera; you need no app and no wallet. [pause while judges scan] Watch the count on the right go up. Each tick is a check-in transaction and a payout transaction on QIE Mainnet that you can open on the explorer. One honest note: if you are scanning this through a video call, you are doing exactly what our rotating code cannot stop, which is someone relaying the screen. That is why sponsors can require mode 2, where the door scans you instead. This desk is our own team-funded event, so please treat it as a working demo and not as traction."
 
-**Visual:** The live door screen embedded at full height on the right two-thirds of the slide (rotating QR and the live count as the centerpiece, readable from the back of the room). On the left, the three lines above and a mono line with the event id. If the embed fails, follow `docs/DEMO_RUNBOOK.md`.
+**Visual:** The live door code (from `/api/judges-desk/pass`) at full height on the right two-thirds, with the live count as the centerpiece. On the left, the three lines above and the event id in mono: `[[FILL AFTER MAINNET: Judges' desk event id from scripts/judges-desk.sh 1990]]`.
 
 ---
 
 ## Slide 4. How it works
 
-**Headline:** Two signatures in, one stamp and one payout out
+**Headline:** Three signatures in, one stamp and one payout out
 
 **On the slide:**
 
-- The door signs a pass every 15 s, the attendee's phone signs the check-in, and our relayer pays the gas.
-- `ShowmarkRegistry` checks both signatures, the door key and the pass age against block time, then records presence once and mints a soulbound stamp.
+- Every 15 seconds the door signs a pass carrying a throwaway ticket key that exists only in the QR, the attendee's phone signs the check-in with its own pass key and with that ticket, and our relayer pays the gas.
+- `ShowmarkRegistry` checks all three signatures, the door key and the pass age against block time, then records presence once and mints a soulbound stamp.
 - `CampaignVault` settles each funded campaign in a separate transaction, so a broken campaign can never block a check-in.
 
-**Speaker notes:** "Two keys sign every check-in. The door key lives only in the door screen's browser and is authorized on-chain by the organizer for that one event. The attendee's pass key lives on their phone and never needs gas. The registry checks both, checks that the door pass is fresh against block time, and records presence at most once per person per event. Payment happens in the vault, in its own transaction right behind it, usually in the same 3.6 second block. We split them on purpose: a paused vault, an empty budget or a stale oracle can delay a payout, but it can never stop someone being checked in."
+**Speaker notes:** "Three keys sign every mode 1 check-in. The door key is authorized on chain by the organizer for one event. The ticket key is new every fifteen seconds and its private half never leaves the QR, so reading a door pass off the chain lets nobody in; that was the critical finding in our first audit round, and this is the fix. The pass key lives on the phone and never needs gas. Payment happens in the vault right behind the check-in, usually in the same block. We split them on purpose: an empty budget or a stale price can delay a payout, but it can never stop someone being checked in."
 
-**Visual:** The architecture diagram from `docs/ARCHITECTURE.md` redrawn in ink on paper: door, phone, relayer, registry, stamp, vault, wallet. Contract names in mono. The `checkInBatch` arrow in vermilion. A small ledger-green tick on `settleBatch`.
+**Visual:** The architecture diagram from `docs/ARCHITECTURE.md` redrawn in ink: door, phone, relayer, registry, stamp, vault, wallet. Contract names in mono, the `checkInBatch` arrow in vermilion, a small ledger-green tick on `settleBatch`.
 
 ---
 
@@ -82,21 +84,21 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **Headline:** Built on QIE where the product needs it
 
-**On the slide:** a table, one row per component.
+**On the slide:**
 
 | Component | What it does in Showmark |
 |---|---|
-| QIE Wallet | Sign in for organizers and sponsors, and where attendees withdraw |
-| QIE ID | Names on passports and an optional gate checked on-chain at settlement |
-| QIE and QUSDC | Escrow and payouts in native QIE or the QIE stablecoin |
-| Oracles | Dollar budgets paid in QIE at the settlement-time price, with a staleness check |
-| QIEDEX | Fund a campaign from any listed token `[[FILL: shipped or cut]]` |
-| Safe | Owns every contract and arbitrates organizer bonds |
-| Wallet MCP and our MCP | Agents can read verified reach next to wallet data `[[FILL: shipped or cut]]` |
+| QIE Wallet | Sign-in, linking a pass and withdrawing, found by its EIP-6963 id |
+| QIE ID | `.qie` names across the app, and an optional gate checked on chain at settlement |
+| QIE and QUSDC | Escrow and payouts, native QIE by default |
+| QIE/USDT oracle | Dollar budgets paid in QIE, with a 48 hour staleness limit that defers instead of mispricing |
+| QIEDEX | Fund a QUSDC campaign from QIE through the router |
+| Safe | Owns every contract, arbitrates bonds, and runs the sponsor console as a Safe App |
+| MCP | Agents read verified reach next to the QIE Wallet MCP |
 
-**Speaker notes:** "Every component is here because the product breaks without it. QIE ID is not a logo on the page: the vault reads the Zone contract at settlement and refuses to pay a gated campaign if the linked wallet holds no name. The oracle is read on-chain with a staleness limit we set from the feed's real history, so a stale price waits instead of mispricing. The Safe on safe.qie.digital owns every contract, so no single team member can pause the protocol."
+**Speaker notes:** "Every row is here because the product breaks without it. The QIE ID gate reads QIE's own name registry through a small adapter that can never revert a payout; we found in Phase 0 that a Zone balance is not a reliable signal, so we don't use it. The oracle limit is 48 hours because we measured the feed's real gaps, up to 50 hours. And the Safe on safe.qie.digital owns every contract, so no single team member can pause the protocol."
 
-**Visual:** The table set like an official form with ruled lines and mono component names. Each row has a tiny ink stamp icon. Rows that did not ship are removed, not greyed out.
+**Visual:** The table set like an official form with ruled lines and mono component names, a tiny ink stamp per row.
 
 ---
 
@@ -104,17 +106,15 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **Headline:** Real people, read straight from the chain
 
-**On the slide:** four large mono numbers, each with its label and a link.
+**On the slide:**
 
-- `[[FILL: verified attendees]]` verified attendees across `[[FILL: events]]` real events
-- `[[FILL: new QIE Wallet users]]` new QIE Wallet users (guests who linked a wallet: `[[FILL: conversion rate]]`)
-- `[[FILL: people with two or more events]]` people who came back for a second event
-- `[[FILL: Showmark transactions]]` mainnet transactions, `[[FILL: share]]` of the chain's daily transactions on `[[FILL: date]]`
-- Funding: `[[FILL: team-funded total]]` from our own pools, `[[FILL: external total]]` from `[[FILL: number]]` outside sponsors.
+- We have not run a public event yet, so we have no outside users or sponsors to show. These numbers are read live from QIE Mainnet and will say so too.
+- Verified attendees, events, new QIE Wallet users and transactions, from `/traction`, with team-funded pools labelled apart from outside sponsors.
+- What is ready: the Judges' desk, the organizer playbook in English and Hindi, and a calendar of our own events from 10 Dec.
 
-**Speaker notes:** "Every number on this slide is a query against QIE Mainnet that you can repeat yourself on our traction page. We label the pools we funded ourselves separately from outside sponsors, because judges read the chain and we would rather tell you first. [[FILL: one sentence on the most interesting real event so far, for example the largest room or the first outside sponsor]]"
+**Speaker notes:** "We'll be straight with you. We finished building this week, so the only check-ins on mainnet so far are the team's and yours at the Judges' desk, and the page you're looking at labels them that way. What we can show is that the whole loop works on the real chain, that it was tested to the point where every check-in that reached our relayer under load was recorded, and that the next ninety days are planned against the hackathon's milestone types. [[FILL: if any real event happens before the demo, one sentence on it with its numbers from /traction]]"
 
-**Visual:** The `/traction` headline numbers rendered live in Geist Mono at display size on paper, each with a stamp-blue "view on explorer" link. A thin rule separates "team-funded" from "external sponsors". If the live read fails, a static snapshot with its timestamp.
+**Visual:** The `/traction` headline numbers rendered live in Geist Mono, each with a stamp-blue "view on explorer" link, and a thin rule between "team-funded" and "external sponsors". Zeros are shown as zeros.
 
 ---
 
@@ -124,13 +124,13 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **On the slide:**
 
-- A protocol fee on each settled presence, set per campaign and capped at 5 percent in the contract. Launch fee: `[[FILL: fee in basis points]]`.
+- A 1 percent protocol fee on each settled presence, paid to the protocol Safe. The contract caps it at 5 percent and fixes it per campaign when the campaign is created.
 - Sponsors pay a cost per verified attendee instead of a flat fee for a guessed headcount.
 - First market: campus and city events we already run. Next: brand activations and store visits, where the same contract pays for a verified walk-in.
 
-**Speaker notes:** "Our revenue is a fee on settled sponsorship, so we only make money when a sponsor gets a real person. The cap is hard-coded at 5 percent and fixed per campaign when it is created, so we cannot raise it on a sponsor mid-campaign. We start where we have distribution, our own campus and city events, and the next step is retail: a store visit is the same primitive with a door at the shop entrance. [[FILL: any real sponsor conversation or letter of intent, only if it exists]]"
+**Speaker notes:** "Our revenue is a fee on settled sponsorship, one percent at launch, so we only make money when a sponsor gets a real person. Our own team-funded pools pay it too, so the revenue number on chain is honest. The fee can never be raised on a live campaign. We start where we have distribution, our own campus and city events, and the next step is retail: a store visit is the same primitive with a door at the shop entrance."
 
-**Visual:** A receipt drawn in ink, itemized in mono: "verified presence", "attendee share", "organizer share", "protocol fee", "refunded to sponsor". The fee line carries the vermilion mark.
+**Visual:** An ink receipt, itemized in mono: "verified presence", "attendee share", "organizer share", "protocol fee 1%", "refunded to sponsor". The fee line carries the vermilion mark.
 
 ---
 
@@ -140,13 +140,13 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **On the slide:**
 
-- Contracts are immutable and owned by a Safe, and pausing never blocks refunds or withdrawals.
-- Ten invariants with Foundry fuzz and invariant tests, plus an independent review: `[[FILL: findings count and status]]`.
-- Honest limits: mode 1 can be relayed by someone streaming the door screen, arbitration is centralized in v1, and a free QIE ID is a weak sybil filter on its own.
+- Contracts are original, immutable and owned by a Safe, and pausing never blocks refunds or withdrawals.
+- 238 tests with 100 percent line and branch coverage, invariant tests for all ten invariants, and four rounds of independent review ending in a go for mainnet.
+- Honest limits: anyone who can see the door screen can share it within the pass window, bond arbitration is our Safe in v1, and a free QIE ID is a weak sybil filter on its own.
 
-**Speaker notes:** "We wrote down ten invariants before writing the contracts, for example that a sponsor can always refund after the campaign plus three days even when we are paused, and every one has a test. A separate review agent that did not write the code tried to break them, and the results are in SECURITY.md. We are also upfront about the limits. The rotating code kills screenshots but not a live stream, so sponsors who care require the door to scan each person. Bond disputes are decided by our Safe for now. And free names are cheap, so the real sybil defense is presence itself, the organizer's bond and the sponsor choosing who to fund."
+**Speaker notes:** "We wrote down ten invariants before writing the contracts, for example that a sponsor can always refund three days after the campaign ends, even while we're paused, and each one is tested. A separate reviewer that did not write the code went four rounds and found one critical bug, door passes readable from the chain, plus four mediums; all are fixed and each exploit is kept as a regression test. Two lows are accepted and documented. And we name our limits: the rotating code stops screenshots and chain reading, not a live stream, so sponsors who care require mode 2."
 
-**Visual:** A two-column ledger page: "Enforced on-chain" on the left with ledger-green ticks, "Known limits" on the right in ink with a vermilion margin mark. Invariant numbers in mono.
+**Visual:** A two-column ledger page: "Enforced on chain" with ledger-green ticks, "Known limits" in ink with a vermilion margin mark. Finding ids (C-01, M-01, M-02, N-01, N2-01) in mono.
 
 ---
 
@@ -156,14 +156,14 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **On the slide:**
 
-- 10 Dec to 10 Mar: `[[FILL: number]]` events across `[[FILL: campuses and cities]]`, mapped to four milestone types in `docs/MILESTONES.md`.
-- Series and streaks for recurring meetups, so regulars are visible on-chain.
-- `IPresence` and the SDK, so any QIE contract can gate on real-world presence.
-- Next: store-visit pilots, a verified-identity tier through QIE Pass `[[FILL: only if sandbox keys arrived]]`, and handing arbitration to more than one party.
+- 10 Dec to 10 Mar: our own campus sessions, meetups and sponsored events, mapped to four milestone types in `docs/MILESTONES.md`, each with an on-chain metric.
+- Series and streaks for recurring meetups, so regulars show up on chain.
+- WalletConnect for linking QIE Wallet on phones, then store-visit pilots.
+- `IPresence`, the SDK and the MCP server, so other QIE apps can gate on real-world presence.
 
-**Speaker notes:** "The hackathon pays half the prize after three traction milestones in 90 days, and we planned for four. Each one has an on-chain metric and a tile on the traction page, so you can check our progress without asking us. [[FILL: name the two biggest events in the plan and their expected size]]"
+**Speaker notes:** "The hackathon pays half the prize after three traction milestones in ninety days, and we planned for four: new wallets, transactions, people who come back, and monthly active attendees. Each one is a number anyone can recompute from our contracts' events. [[FILL: name the first two events on the calendar and their expected size]]"
 
-**Visual:** A calendar page from a passport, three months in a row, with each planned event as a small ink stamp outline. Past events from the hackathon week are filled stamps. The 10 Dec start date carries the vermilion mark.
+**Visual:** A passport calendar page with three months in a row and each planned event as an ink stamp outline. The 10 Dec start date carries the vermilion mark.
 
 ---
 
@@ -171,27 +171,27 @@ Speaker notes are written to be spoken in about 30 seconds per slide, which leav
 
 **Headline:** The people who run the doors also wrote the code
 
-**On the slide:** one row per person, set like passport data pages.
+**On the slide:** one row per person, set like a passport data page.
 
 | Name | Owns | |
 |---|---|---|
-| `[[FILL: name]]` | `[[FILL: area, for example contracts]]` | `[[FILL: college, student yes or no]]` |
-| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college]]` |
-| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college]]` |
-| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college]]` |
+| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college, student yes or no]]` |
+| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college, student yes or no]]` |
+| `[[FILL: name]]` | `[[FILL: area]]` | `[[FILL: college, student yes or no]]` |
 
-- Built with AI assistance, which the hackathon encourages. Every area has a named human owner who reviewed and merged its code and can explain it today.
-- Repo: `[[FILL: repo URL]]`. App: `[[FILL: app URL]]`.
+- Built with AI assistance, which the hackathon encourages. Every area has a named owner who can explain it today.
+- Repo: https://github.com/Adwaitbytes/showmark. App: https://showmark.vercel.app.
 
-**Speaker notes:** "We are [[FILL: team name]]. Each of us owns one part of the system and can take any question on it right now. [[FILL: who answers contracts, who answers the relayer, who answers events and traction]]. Thank you. The Judges' desk is still open if you want a stamp."
+**Speaker notes:** "We are [[FILL: team name]]. Each of us owns one part and can take any question on it now. [[FILL: who answers contracts, who answers the relayer, who answers events]]. Thank you; the Judges' desk stays open through the tenth."
 
-**Visual:** Each team member as a passport data page with a small ink-line portrait or initials in a guilloche frame seeded by their wallet address, name in serif, role in Geist, wallet or `.qie` name in mono. No stock photos.
+**Visual:** Each person as a passport data page with initials in a guilloche frame seeded by their wallet address, name in serif, role in Geist, `.qie` name or address in mono.
 
 ---
 
-## Build notes for the live page
+## Changes needed on the live page
 
-- Slide 3 embeds `/door/[[FILL: Judges' desk event id]]` in an iframe or renders the door component directly. The door key must be authorized and valid through 5 Dec. Check the night before.
-- Slide 6 reads the same server query as `/traction` (`getTraction()` in `apps/web/src/server/queries.ts`) and falls back to the last snapshot with its timestamp.
-- Arrow keys and a clicker move between slides. Each slide must be readable at 1280 by 720 from three metres away.
-- Run the copy check from `docs/MASTER_BRIEF.md` section 8 on the final text.
+The lead owns `apps/web/src/app/(public)/deck/page.tsx`. To match this text:
+
+- Slide 4 headline still says "Two signatures in"; mode 1 now carries three (D-031).
+- Slide 6 should state plainly that there are no outside users yet.
+- The team slide waits for the roster.
