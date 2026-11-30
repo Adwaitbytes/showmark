@@ -2,7 +2,7 @@
 
 Updated 30 Nov 2026, 19:20 IST. Read this first to catch up in two minutes.
 
-**Deadline tonight: 23:59 CET = 04:29 IST, 1 Dec.** Not eligible yet: mainnet is not deployed because the Safe and mainnet QIE have not arrived. Everything else is ready or being finished now (demo video, final submission pack). A mainnet dry run passed on 30 Nov (about 0.03 QIE for the whole deployment).
+**Deadline tonight: 23:59 CET = 04:29 IST, 1 Dec.** Live on QIE Mainnet since 22:05 IST (contracts, Safe, Judges' desk, app). Remaining: the owner's Safe acceptance signature, the first real check-in, PresenceStamp verification (retrying), YouTube upload and the form.
 
 ## Where we are
 
