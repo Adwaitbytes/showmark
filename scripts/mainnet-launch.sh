@@ -22,8 +22,8 @@ cast call "$SAFE_ADDRESS" "getThreshold()(uint256)" --rpc-url $RPC
 deployer_wei=$(cast balance "$DEPLOYER_ADDRESS" --rpc-url $RPC)
 relayer_wei=$(cast balance "$RELAYER_ADDRESS" --rpc-url $RPC)
 echo "deployer $(cast from-wei "$deployer_wei") QIE, relayer $(cast from-wei "$relayer_wei") QIE"
-[ "$deployer_wei" -ge 5000000000000000000 ] || { echo "deployer needs at least 5 QIE" >&2; exit 1; }
-[ "$relayer_wei" -ge 5000000000000000000 ] || { echo "relayer needs at least 5 QIE" >&2; exit 1; }
+[ "$deployer_wei" -ge 3000000000000000000 ] || { echo "deployer needs at least 3 QIE (deploy about 0.03, Judges desk pool 2)" >&2; exit 1; }
+[ "$relayer_wei" -ge 1000000000000000000 ] || { echo "relayer needs at least 1 QIE (about 0.0001 per check-in)" >&2; exit 1; }
 (cd packages/contracts && forge test >/dev/null) && echo "forge test: pass"
 
 echo "== deploy"
