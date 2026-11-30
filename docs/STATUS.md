@@ -1,35 +1,36 @@
 # Status
 
-Updated 30 Nov 2026, 19:20 IST. Read this first to catch up in two minutes.
+Updated 30 Nov 2026, 23:20 IST. Read this first to catch up in two minutes.
 
-**Deadline tonight: 23:59 CET = 04:29 IST, 1 Dec.** Live on QIE Mainnet since 22:05 IST (contracts, Safe, Judges' desk, app). Remaining: the owner's Safe acceptance signature, the first real check-in, PresenceStamp verification (retrying), YouTube upload and the form.
+**Deadline tonight: 23:59 CET = 04:29 IST, 1 Dec.** Showmark is live on QIE Mainnet. The first real check-in and payout landed at 23:10 IST.
 
 ## Where we are
 
-Gate 2 (mainnet) slipped past 23 Nov: blocked on the Safe and mainnet QIE since 19 Nov. No real events have run, so there is no real traction. Everything runs on https://showmark.vercel.app against QIE testnet with the final audited contracts.
-
 | Area | State |
 |---|---|
-| Contracts | Final. Four audit rounds, verdict go for mainnet. 242 tests, 100% coverage, verified on testnet |
-| Mainnet | One command (`scripts/mainnet-launch.sh`) once the Safe and funds exist |
-| Attendee journey | Live on testnet: scan to stamp 7.4 s and 8.9 s measured in Chrome; later production runs measured 11 to 15 s with outliers, latency work in progress |
-| Judges' desk | Live on testnet at /judges with a server-held door key and a team-funded pool |
-| Organizer, sponsor, link and withdraw | Proven live on testnet with real transactions (EVIDENCE.md, wallet journeys). Organizer withdraw bug found and being fixed |
-| QA | Independent sweep: 1 blocker, 7 major, 19 minor found; all fixed or explained (QA_REPORT.md) |
-| Docs | README, ARCHITECTURE, SECURITY (with audit table), SDK, DECISIONS, EVIDENCE, launch kit drafts |
+| Contracts | Live on QIE Mainnet (chain 1990) since 22:05 IST, all six source-verified. Four audit rounds, verdict go for mainnet. 242 tests, 100% coverage |
+| Ownership | Registry, stamp, vault and bond: `pendingOwner` is the protocol Safe `0x0807…1FdE`; the deployer stays owner until the Safe signs `docs/safe/accept-ownership-1990.json` |
+| Judges' desk | Live on mainnet at /judges (event 1). Campaign 2 pays 0.001 QIE per check-in from a 0.2 QIE team-funded pool (about 200 people). Campaign 1 (0.05 QIE) closed; refundable after 3 days |
+| Real check-ins on mainnet | 1, by a team member's phone (EVIDENCE.md) |
+| App | https://showmark.vercel.app reads mainnet |
+| Demo video | v5, 2:52, with the mainnet launch scene. Uploading to YouTube |
+| Submission form | Steps 1 and 2 filled in Chrome, waiting on the YouTube link |
+| Admin analytics | Password-protected `/admin` dashboard being built (first-party, no cookies, no raw IPs) |
 
 ## Blocked, and on whom
 
-- Mainnet deployment: needs mainnet QIE on the deployer and relayer, and the protocol Safe (Yathu, NEEDS items 4 and 5).
-- Real events and traction: event calendar and any outside sponsor (Yathu, NEEDS items 10 and 11).
-- Wallet journeys on a phone: someone with QIE Wallet on a phone to test linking and withdrawing (Yathu, NEEDS item 9).
+- Safe acceptance: Yathu signs the batch in safe.qie.digital Transaction Builder. His wallet `0xb497…bc12` has 0 QIE for gas.
+- Real events and outside sponsors: after the deadline (milestone plan from 10 Dec).
 
-## Wallets
+## Wallets (mainnet)
 
-| Role | Address | Key |
+| Role | Address | Balance at 23:19 IST |
 |---|---|---|
-| Deployer | 0xA8C849C243BA940102d2deB99971e4c713411926 | `.env.local` only |
-| Relayer | 0xAaca310b66413Ebbf240b59dFE75Fb873d903660 | `.env.local` only |
+| Deployer | 0xA8C849C243BA940102d2deB99971e4c713411926 | 1.784 QIE |
+| Relayer | 0xAaca310b66413Ebbf240b59dFE75Fb873d903660 | 0.9996 QIE |
+| Protocol Safe | 0x0807AEdb08DC7c7A998CC7828E161859b7931FdE | fee recipient |
+
+Keys live in `.env.local` only.
 
 ## Links
 
@@ -39,6 +40,6 @@ Gate 2 (mainnet) slipped past 23 Nov: blocked on the Safe and mainnet QIE since 
 
 ## Next
 
-1. Fix organizer withdraw, stale link state, and cut scan-to-stamp latency below 10 s on production (in progress).
-2. Mainnet launch the moment the Safe and funds exist, then the Safe accepts ownership.
-3. Refresh the launch kit (deck, demo script, judge Q&A, SUBMISSION.md) with mainnet addresses and real numbers.
+1. Finish the YouTube upload, put the link in the form and SUBMISSION.md, submit after Yathu's yes.
+2. Ship the admin dashboard once its tests and build pass.
+3. Safe acceptance once Yathu's wallet has gas.
