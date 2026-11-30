@@ -49,11 +49,22 @@ Recording presence and moving money are separate transactions on separate contra
 
 All contracts are original, immutable (no proxies) and owned by the protocol Safe.
 
-### QIE Mainnet
+### QIE Mainnet (chain 1990)
 
-Deployment pending. Addresses will be listed here with explorer links.
+Deployed 30 Nov 2026 at block 12285534. Every contract is owned by the protocol Safe [0x0807AEdb08DC7c7A998CC7828E161859b7931FdE](https://mainnet.qie.digital/address/0x0807AEdb08DC7c7A998CC7828E161859b7931FdE) (ownership hand-over pending the owner's acceptance signature), which also receives the 1 percent protocol fee.
 
-### QIE Testnet (chain 1983), source-verified
+| Contract | Address |
+|---|---|
+| ShowmarkRegistry | [0x2046359d5EB76Db1588538D38A0F6451d2e16e37](https://mainnet.qie.digital/address/0x2046359d5EB76Db1588538D38A0F6451d2e16e37) |
+| PresenceStamp | [0xABfc5B3DDd92aCE863411c765475c07beA6C0CAC](https://mainnet.qie.digital/address/0xABfc5B3DDd92aCE863411c765475c07beA6C0CAC) |
+| CampaignVault | [0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86](https://mainnet.qie.digital/address/0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86) |
+| OrganizerBond | [0x21208fc9c78aE9a7e4395aA4913a2009346A2D87](https://mainnet.qie.digital/address/0x21208fc9c78aE9a7e4395aA4913a2009346A2D87) |
+| PresenceLens | [0xDE847ce127531CAe2DFCC91ed320677E8336dFe8](https://mainnet.qie.digital/address/0xDE847ce127531CAe2DFCC91ed320677E8336dFe8) |
+| QieIdCheck | [0xa7d998B8fE69A98617E535608A7016Ffc47dF86c](https://mainnet.qie.digital/address/0xa7d998B8fE69A98617E535608A7016Ffc47dF86c) |
+
+The Judges' desk is mainnet event 1 with a team-funded pool (campaign 1): https://showmark.vercel.app/judges
+
+### QIE Testnet (chain 1983), used for testing before launch
 
 | Contract | Address |
 |---|---|
