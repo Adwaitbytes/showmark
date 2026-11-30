@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "chainId": "1990",
+  "createdAt": 1796056147000,
+  "meta": {
+    "name": "Showmark: accept ownership",
+    "description": "Accept ownership of the four Showmark contracts",
+    "createdFromSafeAddress": "0x0807AEdb08DC7c7A998CC7828E161859b7931FdE"
+  },
+  "transactions": [
+    {
+      "to": "0x2046359d5EB76Db1588538D38A0F6451d2e16e37",
+      "value": "0",
+      "data": "0x79ba5097",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0xABfc5B3DDd92aCE863411c765475c07beA6C0CAC",
+      "value": "0",
+      "data": "0x79ba5097",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0x770CbdEE09D350B24eC0dae1fd7c8a157d795E86",
+      "value": "0",
+      "data": "0x79ba5097",
+      "contractMethod": null,
+      "contractInputsValues": null
+    },
+    {
+      "to": "0x21208fc9c78aE9a7e4395aA4913a2009346A2D87",
+      "value": "0",
+      "data": "0x79ba5097",
+      "contractMethod": null,
+      "contractInputsValues": null
+    }
+  ]
+}
