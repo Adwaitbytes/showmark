@@ -14,7 +14,7 @@ Updated 30 Nov 2026, 23:20 IST. Read this first to catch up in two minutes.
 | Real check-ins on mainnet | 1, by a team member's phone (EVIDENCE.md) |
 | App | https://showmark.vercel.app reads mainnet |
 | Demo video | v5 on YouTube (Unlisted): https://www.youtube.com/watch?v=xfh9AH8fy9g |
-| Submission form | All steps filled in Chrome, wallet verified; Adwait reviews and submits |
+| Submission | Submitted by Adwait on 1 Dec, about 00:25 IST, before the 04:29 IST deadline |
 | Admin analytics | Live at /admin, password protected (first-party, no cookies, no raw IPs) |
 
 ## Blocked, and on whom
@@ -39,6 +39,6 @@ Keys live in `.env.local` only.
 
 ## Next
 
-1. Adwait submits the form before 04:29 IST.
-2. After that, no production changes except one refresh of numbers and links before 20:00 IST on 1 Dec.
+1. No production changes, except one refresh of numbers and links before 20:00 IST on 1 Dec.
+2. Live demo 1 to 5 Dec; milestone plan from 10 Dec.
 
