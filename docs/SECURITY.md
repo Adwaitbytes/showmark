@@ -69,7 +69,7 @@ The contracts were reviewed by a separate agent that did not write them, in four
 | L-04 | Low | A pause that outlasts the grace period voids unsettled payouts | Documented: the Safe must unpause before grace ends |
 | L-05 | Low | Offline mode 2 attendance was dated by submission | Fixed: dated by the attestation |
 | L-06 | Low | `renounceOwnership` could strand challenged bonds | Fixed: disabled on every contract |
-| N3-01, N3-02 | Low | Claim snapshot timing and the release race at grace end | Being fixed: live claim refresh and a 7 day review period |
+| N3-01, N3-02 | Low | Claim snapshot timing and the release race at grace end | Fixed (fourth re-review): `refreshClaim` raises a claim to live exposure, and release waits a 7 day review period |
 | N-03 | Info | Ticket key in the URL path reached server logs | Fixed: moved to the URL fragment |
 | I-01 | Info | The mainnet price feed is QIE/USDT, not QIE/USD | Documented; "USD" amounts are USDT |
 | I-02 | Info | QUSDC's issuer role can burn QUSDC held by any address, including the vault | Documented trust assumption for QUSDC campaigns |
