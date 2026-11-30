@@ -1,200 +1,200 @@
 # Judge Q&A
 
-The 40 hardest questions we expect in demo week, with the answer we give and where the proof lives. First draft, 19 Nov 2026, written from the interfaces before the contracts are deployed. Before the drill, each owner opens every pointer in their section and fixes any answer that no longer matches the code.
+The 40 hardest questions we expect in demo week, with the answer we give and where the proof lives. Refreshed on 30 Nov 2026 against the final audited contracts (`packages/contracts/README.md`, `packages/contracts/docs/AUDIT.md`), `docs/SECURITY.md`, `docs/DECISIONS.md` and `docs/EVIDENCE.md`.
 
 How to use this:
 
 - Answer in your own words. These are the facts to hit, not lines to recite.
-- Lead with the honest limit when there is one. Judges trust a team that names its own weak spots.
+- Lead with the honest limit when there is one.
 - If you do not know, say so and say where you would look. Never guess a number.
-- Contract and server paths follow the layout in `docs/INTERFACES.md` section 0. `[[FILL: confirm every pointer below resolves to a real file and function after Gate 3]]`
+- `[[FILL AFTER MAINNET: ...]]` is filled from `packages/contracts/deployments/1990.json`. `[[FILL: ...]]` needs a person.
 
 ## Contracts
 
-**1. Walk me through exactly what happens on-chain when someone checks in.**
-The relayer calls `checkInBatch` on `ShowmarkRegistry` with two signatures per item: the attendee's pass key over `CheckIn(eventId, attendee)` and the door key over `DoorPass(eventId, issuedAt)` or `DoorAttest(eventId, attendee, attestedAt)`. The registry verifies both against its EIP-712 domain, checks that the door key was authorized by that event's organizer and is still valid, checks freshness against `block.timestamp`, the event window and capacity, then records presence once, updates the streak and mints a soulbound stamp whose token id is the event id. Each item returns a status code instead of reverting, so one bad check-in never sinks the batch.
-Proof: `packages/contracts/src/ShowmarkRegistry.sol` (`checkInBatch`), `docs/INTERFACES.md` 2.3, `docs/ARCHITECTURE.md` "Check-in, step by step".
+**1. Walk me through exactly what happens on chain when someone checks in.**
+In mode 1, every 15 seconds the door creates a throwaway ticket key, signs `DoorPass(eventId, issuedAt, ticket)` with its authorized door key, and puts the ticket's private key in the QR's URL fragment. The phone signs `CheckIn(eventId, attendee, 1)` with its pass key and `Ticket(eventId, attendee)` with the scanned ticket key, and the relayer submits all three signatures in `checkInBatch`. `ShowmarkRegistry` verifies them against its EIP-712 domain, checks the door key's authorization, the pass age against block time, the event window and capacity, then records presence once, updates the streak and mints a soulbound stamp whose token id is the event id. Each item returns a status code instead of reverting, so one bad check-in never sinks the batch.
+Proof: `packages/contracts/README.md` "How a check-in is proven", `packages/contracts/src/ShowmarkRegistry.sol`, EVIDENCE.md journey 2.
 
 **2. Why are check-in and payment two transactions? One would be cheaper.**
-So that no money problem can ever stop a person being checked in, which is invariant 2. The registry never calls the vault, so a paused vault, an empty budget or a stale oracle can delay a payout but never a presence. The cost is a second transaction, which the relayer sends straight after the first with the next nonce, so both usually land in the same block of about 3.6 seconds.
-Proof: `docs/DECISIONS.md` D-004, invariant test 2 in `packages/contracts/test/invariant/`.
+So that no money problem can ever stop a person being checked in (invariant 2). The registry never calls the vault, so an empty budget, a paused vault or a stale oracle can delay a payout but never a presence. The relayer sends `settleBatch` straight after the check-in with the next nonce, and a cron every two minutes retries any settlement that can now pay, such as a check-in made before its event was approved.
+Proof: D-004, D-025, invariant 2 in `packages/contracts/test/invariant/Invariants.t.sol`, the retried payout in EVIDENCE.md (Settled 0x6a7837d3).
 
 **3. What stops the same person being paid twice?**
-Presence is recorded at most once per event and attendee (invariant 1), and the vault marks each campaign, event and attendee as settled before crediting anything, so a repeat returns `AlreadySettled`. Pass-to-wallet links are one-to-one in both directions, so one wallet cannot collect a QIE-ID-gated campaign again through a second pass. One human with several passes is a sybil question, answered in 14 to 16.
-Proof: `CampaignVault.settle` and `isSettled` in `packages/contracts/src/CampaignVault.sol`, invariant test 1.
+Presence is recorded at most once per event and attendee (invariant 1), and the vault marks each campaign, event and attendee as settled before crediting anything, so a repeat returns `AlreadySettled`. Pass-to-wallet links are one-to-one and permanent, so one wallet cannot collect a QIE-ID-gated campaign again through a second pass. One human with several passes is a sybil question, answered in 14 to 16.
+Proof: `CampaignVault.settle`, invariant 1, D-006.
 
 **4. How do you know the vault is solvent?**
-For every token the vault tracks `totalLiabilities`, the sum of campaign balances plus everything owed to people, and an invariant test asserts that the contract's balance never drops below it across random sequences of deposits, settlements, refunds and withdrawals. Deposits are credited by the actual balance change rather than the requested amount, so a fee-on-transfer token cannot over-credit a campaign, and a mock fee-on-transfer token tests exactly that. Payouts are credited as claimable balances and only leave through `withdraw`.
-Proof: `CampaignVault.totalLiabilities`, `packages/contracts/test/invariant/`, `packages/contracts/test/mocks/FeeOnTransferToken.sol`.
+For every token the vault tracks `totalLiabilities`, campaign balances plus everything owed to people, and the handler-based invariant suite asserts the vault's balance never drops below it across 256 runs of 128 random calls, with no handler reverts, including under fail-on-revert. ERC-20 deposits are credited by the actual balance change, so a fee-on-transfer token cannot over-credit a campaign. Payouts are credited as claimable balances and only leave through `withdraw`. One trust assumption sits outside our code: QUSDC's issuer can burn QUSDC held by any address, including the vault (audit I-02).
+Proof: EVIDENCE.md "Tests", `packages/contracts/test/invariant/`, contracts README "Trust assumptions".
 
 **5. Can your team take the sponsors' money?**
-No. The contracts are immutable with no proxy, and the owner (a Safe on safe.qie.digital) can only pause new activity, set the fee within a hard 5 percent cap for new campaigns, change the stamp metadata URL and resolve bond challenges by slashing bonded organizer stake. None of those touch campaign balances, and refund and withdraw keep working while paused. The relayer key can only submit calls that pass the same on-chain checks as anyone else's.
-Proof: `docs/SECURITY.md` "Trust and centralization", invariants 4, 7 and 9. Safe address: `[[FILL: protocol Safe address with explorer link]]`.
+No. The contracts are immutable with no proxy and `renounceOwnership` is disabled. The owner, the protocol Safe, can pause new activity, set the fee within a hard 5 percent cap for new campaigns, change the fee recipient and the stamp metadata URL, and resolve bond challenges by slashing bonded stake. None of that touches campaign balances or claimable balances, and refund and withdraw keep working while paused. The deploy script refuses mainnet without a Safe.
+Proof: SECURITY.md "Trust and centralization", audit I-03 and L-06, invariants 4, 7 and 9. Safe: `[[FILL AFTER MAINNET: Safe address with explorer link]]`.
 
 **6. How does dollar pricing work, and what happens when the oracle goes stale?**
-A campaign can price each presence in USD and pay it in native QIE at the oracle price at settlement time. The vault reads `latestRoundData`, and if the answer is not positive or is older than `maxOracleAge`, settlement returns `PriceStale` and is retried later instead of paying a wrong amount (invariant 10). The QIE feed updates on deviation and we measured a gap of about 23 hours, so a USD-priced campaign can wait most of a day for a fresh price, which is why sponsors who want instant payouts price in tokens instead. The age limit is a constructor argument chosen from that measured history.
-Proof: `docs/DECISIONS.md` D-003, `CampaignVault.quote`, chain facts in `CLAUDE.md`. Deployed limit: `[[FILL: maxOracleAge in seconds]]`.
+A campaign can price each presence in dollars and pay it in native QIE at the oracle price at settlement. The mainnet feed is QIE/USDT, so "dollars" are really USDT (audit I-01). A round older than 48 hours, non-positive, incomplete, dated in the future or malformed defers that item with `PriceStale` instead of paying a wrong amount, and a malformed answer can no longer revert a whole batch (audit L-02). We set 48 hours because the feed is pushed by one account with a measured p99 gap of 29.5 hours and a longest gap of 50 hours, and fixed token pricing is the default in the sponsor form.
+Proof: D-003, D-019, contracts README "How money moves".
 
 **7. Why no upgradeability? What if you find a bug after launch?**
-Sponsors trust us with escrow, and an upgradeable proxy would let whoever holds the admin key change the rules under them. If we find a bug, the Safe pauses new campaigns and check-ins, we deploy a fixed version, and existing sponsors still refund and attendees still withdraw from the old contracts, because those paths cannot be paused. The trade-off is that a fix means a migration rather than a patch, and we accept that.
-Proof: invariant 9, `docs/ARCHITECTURE.md` "Contracts".
+Sponsors trust us with escrow, and a proxy would let whoever holds the admin key change the rules under them. If we find a bug, the Safe pauses new campaigns and check-ins, we deploy a fixed version, and existing sponsors still refund and attendees still withdraw from the old contracts. One caveat we document: settlement deadlines keep running during a pause, so the Safe must unpause before a live campaign's grace period ends (audit L-04, accepted).
+Proof: invariant 9, SECURITY.md table, contracts README "Pause and the grace period".
 
 ## Security
 
 **8. Could a valid signature be replayed on another event, contract or chain?**
-Every signature is EIP-712 with the domain name "Showmark", version 1, the chain id and the registry as the verifying contract, so it is useless anywhere else. The event id is inside every struct, door passes expire against block time, door attestations must fall inside the event window, and wallet links carry a deadline. Replaying a check-in on the same event is rejected because presence already exists.
-Proof: `apps/web/src/lib/chain/eip712.ts`, `docs/INTERFACES.md` 2.2, invariant 6.
+Every signature is EIP-712 with domain "Showmark", version 1, the chain id and the registry as verifying contract. The event id is inside every struct, `CheckIn` also binds the proof mode so a mode 2 code cannot be replayed as a weaker mode 1 presence (audit M-01), ticket signatures bind the attendee, door passes expire against block time, and wallet links carry a deadline. Replaying a check-in on the same event is rejected because presence already exists.
+Proof: invariant 6, SECURITY.md finding M-01, `apps/web/src/lib/chain/eip712.ts`.
 
 **9. What happens if your relayer key leaks?**
-The relayer key holds gas money only, has no owner powers and cannot forge the attendee or door signatures that every check-in needs. A thief could spend the gas tank on calls the contracts reject, or relay real signed check-ins that we would have relayed anyway. We would rotate the key in the environment and move what is left; nothing on-chain trusts the relayer's address.
-Proof: `docs/SECURITY.md` "Off-chain risks", `apps/web/src/server/relayer/`.
+It holds gas money only, has no owner powers, and cannot forge the attendee, door or ticket signatures every check-in needs. A thief could spend the gas tank or relay real signed check-ins we would have relayed anyway. We would rotate the key in the environment and move what is left, because nothing on chain trusts the relayer's address. Unlinked accounts can only withdraw for themselves, so the relayer cannot push anyone's rewards anywhere (D-029).
+Proof: SECURITY.md "Off-chain risks", `apps/web/src/server/relayer/`.
 
 **10. Can someone burn your relayer's gas with junk requests?**
-The relayer only sends to the registry and the vault, simulates every call with `eth_call` first and drops anything that would fail, so junk costs nothing. It limits check-ins to 10 a minute per IP and 3 a minute per pass in Upstash, and logs a warning when the tank drops below 5 QIE. At 1 gwei a contract call costs around 0.0001 to 0.0002 QIE, so even abuse that gets through burns very little.
-Proof: `docs/INTERFACES.md` section 3 relayer rules, `apps/web/src/server/relayer/`.
+The relayer only sends to the registry and the vault, simulates every call first and drops anything that would fail, so junk costs nothing. It allows 3 check-ins a minute per pass and 120 a minute per IP, which is high because a venue's Wi-Fi puts a whole room behind one address (D-026). A mode 1 check-in uses about 115,000 gas and a first settlement about 217,000, so at about 1 gwei each costs a fraction of a thousandth of a QIE, and the relayer logs a warning when its tank runs low.
+Proof: D-026, gas figures in `packages/contracts/README.md` "Test".
 
 **11. How do you handle reentrancy on native QIE payouts?**
-Everyone is paid by pull: settlement only credits balances, and `withdraw` zeroes the balance before sending, behind a reentrancy guard. We use the storage-based guard because QIE Mainnet rejects `TSTORE` as an invalid opcode, so the transient-storage guard would break the contract, and we compile for shanghai for the same reason. An invariant test pays a malicious receiver that tries to re-enter and checks it cannot drain or double-claim.
-Proof: `docs/DECISIONS.md` D-002, invariant 8, `packages/contracts/foundry.toml`.
+Everyone is paid by pull: settlement only credits balances, and `withdraw` zeroes the balance before sending, behind a reentrancy guard. QIE Mainnet rejects Cancun opcodes, so we compile for shanghai, use the storage-based guard, and pinned OpenZeppelin to v5.1.0, the newest release with no `mcopy`, `tstore` or `tload` in anything we compile. An invariant test pays a malicious receiver that tries to re-enter and checks it cannot drain or double-claim.
+Proof: D-002, D-027, invariant 8.
 
 **12. What if an attendee loses their phone or clears their browser?**
-A pass never holds funds: rewards sit in the vault and, once the pass is linked, can only be withdrawn to the linked wallet, and linking moves the stamps to the wallet. So losing a linked pass only loses the ability to sign new check-ins with it. An unlinked guest who clears their browser does lose that pass and whatever it earned, which is why the app asks guests to link QIE Wallet after their first stamp, and wallet-first users can recreate their pass on a new phone from a wallet signature.
-Proof: `apps/web/src/lib/wallet/pass.ts` (`derivePassKey`), `docs/DECISIONS.md` D-006 and D-009. `[[FILL: confirm the app prompts guests to link after the first stamp]]`
+A pass never holds funds: rewards sit in the vault and, once the pass is linked, can only be withdrawn to the linked wallet, and linking moves the stamps to that wallet. An unlinked guest who clears their browser loses that pass and whatever it has not withdrawn, which is a real limit. Wallet-first users can recreate their pass on a new phone from a wallet signature. Linking from a phone needs WalletConnect, which is next on the roadmap; today linking works with the QIE Wallet browser extension.
+Proof: D-006, D-009, D-021, `apps/web/src/lib/wallet/pass.ts`.
 
 **13. Who audited your contracts?**
-Not a paid audit firm, and we will not pretend otherwise. The contracts have unit tests on every branch that moves funds or records presence, fuzz and invariant tests for all ten invariants, static analysis with `[[FILL: Slither or the tool used]]`, and an independent review by a separate agent that did not write them and tried to break them against our threat model. Its `[[FILL: number of findings]]` findings and the resolution of each are in the table at the bottom of SECURITY.md.
-Proof: `docs/SECURITY.md` "Independent review", `packages/contracts/README.md`, coverage report `[[FILL: link]]`.
+Not a paid audit firm, and we say so. A separate reviewer agent that did not write the contracts went four rounds against our invariants and threat model and wrote an exploit test for every finding: one critical (mode 1 door passes readable from calldata), four mediums and a set of lows. Every one is fixed or explicitly accepted (L-01 and L-04), every exploit is kept as a regression test, and the final verdict is go for mainnet. On top of that: 238 Foundry tests with 100 percent line, statement, branch and function coverage, and Slither results each with a written justification.
+Proof: `packages/contracts/docs/AUDIT.md`, `packages/contracts/docs/slither.md`, EVIDENCE.md "Tests".
 
 ## Sybil resistance
 
 **14. What stops one person making fifty passes and checking in fifty times?**
-Every check-in needs a door signature at a real place inside the event window, and each event has a capacity cap, so passes alone get you nothing. In mode 1, one person at the door with several phones or browser profiles could check in several passes, and the per-IP and per-pass rate limits only slow that down. In mode 2 staff scan each attendee's code, so fifty passes means fifty scans in front of a person, and sponsors can also cap payouts per event and in total.
-Proof: `docs/SECURITY.md` "Proof of presence, honestly", `maxPerEvent` and `maxTotal` in `docs/INTERFACES.md` 2.5.
+Every check-in needs the door's signature and a fresh ticket from a code shown at a real place inside the event window, and each event has a capacity cap, so passes alone get you nothing. In mode 1, one person at the door with several phones or browser profiles could check in several passes; the per-pass limit and the one-presence rule only slow that down. In mode 2 staff scan each attendee's code, so fifty passes means fifty scans in front of a person, and sponsors can cap payouts per event and in total.
+Proof: SECURITY.md "Proof of presence, honestly", `maxPerEvent` and `maxTotal`.
 
 **15. A QIE ID is free. Isn't that a useless sybil filter?**
-On its own it is weak, and our docs say so. It adds a small cost per identity and ties the payout to a named wallet, and because pass-to-wallet links are one-to-one, one QIE ID cannot collect a gated campaign through many passes. The real defense is presence itself, the organizer's bond and the sponsor choosing which events and organizers to fund. If QIE's partner API exposes KYC status or trust scores, a verified tier fits into the same gate.
-Proof: `docs/SECURITY.md` "Sybil resistance", `docs/DECISIONS.md` D-006 and D-007.
+On its own it is weak, and our docs say so. It ties the payout to a named wallet, and because pass-to-wallet links are one-to-one, one QIE ID cannot collect a gated campaign through many passes. We read names from QIE's free name registry, not Zone balances, because Phase 0 found Zone balances are not a reliable signal; that registry is an upgradeable proxy owned by one QIE account, which is a trust assumption we state. The real defense is presence itself, the organizer's bond and the sponsor's choice of which events to fund.
+Proof: D-018, contracts README "Trust assumptions", `packages/contracts/src/QieIdCheck.sol`.
 
 **16. The organizer controls the door. What stops them checking in their own passes?**
-This is the main attack, because the organizer also earns the organizer share. Sponsors either approve each event by hand or open a campaign only to organizers with a minimum bond, and a sponsor can challenge an organizer so the arbitrator slashes the bond to the sponsor. Arbitration is the protocol Safe in v1, which is centralized, and we say so plainly. The sponsor report also flags soft signals, such as check-in bursts no real queue could produce.
-Proof: `packages/contracts/src/OrganizerBond.sol`, `docs/INTERFACES.md` 2.6, `docs/SECURITY.md` "Self-dealing organizers".
+This is the main attack, because the organizer also earns the organizer share. Sponsors either approve each event by hand or open a native-QIE campaign to bonded organizers, and then the organizer's total payouts through the bond are capped by the bond and the organizer must opt in to each open campaign. A sponsor can file a challenge, a claim sized by what that campaign paid through the bond, and the protocol Safe decides whether to slash. Arbitration is centralized in v1 and we say so.
+Proof: audit M-02, N-01, N2-01, N3-01, N3-02, contracts README "Arbitration", `packages/contracts/src/OrganizerBond.sol`.
 
 **17. Paying attendees attracts farmers. Why pay them at all?**
-The attendee share is what turns a guest pass into a QIE Wallet user, because withdrawing is the moment they connect a wallet. Sponsors choose the split per campaign anywhere from zero to all of it, so a sponsor worried about farming can pay only the organizer and still get verified reach. Per-head amounts are small (our pools pay `[[FILL: per-presence amount and token]]`), which keeps the prize low compared with the effort of physically standing at a door.
-Proof: `attendeeShareBps` in `docs/INTERFACES.md` 2.5.
+The attendee share is what turns a guest pass into a QIE Wallet user, because withdrawing is the moment they connect a wallet. Sponsors choose the split per campaign from zero to all of it, so a sponsor worried about farming can pay only the organizer and still get verified reach. Per-head amounts stay small (the Judges' desk pays 0.05 QIE per check-in), which keeps the prize low compared with the effort of standing at a real door.
+Proof: `attendeeShareBps`, `scripts/judges-desk.mjs`.
 
 **18. How would a sponsor spot farming after the fact?**
-The sponsor report flags patterns that are cheap for us to compute and hard for a farmer to avoid: many passes from one IP, check-ins faster than a door queue can move, passes that never link a wallet, and check-ins at the very edge of the event window. These are labelled as soft signals everywhere, because they are hints and not proof. A sponsor who sees them can revoke the event for future payouts and challenge the organizer's bond.
-Proof: `docs/SECURITY.md` soft signals, sponsor report at `/api/campaigns/[id]/report`. `[[FILL: list the anomaly flags that actually shipped]]`
+The sponsor report flags three soft signals: a burst of 30 or more check-ins inside 60 seconds at one event, one organizer receiving 60 percent or more of payouts once there are at least 10, and attendees paid at two events within 30 minutes. They are labelled soft everywhere, because they are hints and not proof. A sponsor who sees them can revoke the event for future payouts and, for bonded campaigns, challenge the organizer.
+Proof: `apps/web/src/lib/sponsor/anomalies.ts` and its tests, sponsor report at `/sponsor/[campaignId]/report`.
 
-**19. Your Judges' desk QR is on a public screen. Isn't that farmable?**
-Yes, by design it is the one event anyone can reach from a screen, so a judge can try the flow from anywhere. It is paid from a small team-funded pool, capped at `[[FILL: capacity]]` check-ins, and `[[FILL: excluded from, or labelled separately on]]` the traction page so it never inflates our numbers. Treat it as a working demo of the flow, not as evidence of traction.
-Proof: Judges' desk event `[[FILL: event id with explorer link]]`, `/traction`.
+**19. Your Judges' desk code is on a public page. Isn't that farmable?**
+Yes, by design: it is the one event anyone can reach from a screen, so a judge can try it from anywhere, with a door key held on our server. It is capped at 500 check-ins, paid from a team-funded pool of `[[FILL AFTER MAINNET: Judges' desk pool size in QIE]]`, ends on 13 Dec, and the page says it is run by the team. Its payouts are labelled team-funded on `/traction`; its check-ins currently count in the attendee total like any other, so we call them out whenever we quote that number.
+Proof: D-040, `scripts/judges-desk.mjs`, https://showmark.vercel.app/judges.
 
 ## Proof modes
 
 **20. Mode 1 can be beaten by someone streaming the door screen. Why ship it?**
-Because it is the only mode that needs no staff, runs from a projector and moves a crowd of hundreds, which is what most community events look like. Freshness is enforced on-chain against block time, so screenshots, old photos and forwarded links die within the event's pass age, and what remains is a live accomplice in the room streaming to someone outside. Sponsors who care set `minProofMode` to 2, and the vault then refuses to pay mode 1 presences with `NotPresent`. We wrote this into SECURITY.md instead of hiding it.
-Proof: `docs/INTERFACES.md` 2.1, `docs/SECURITY.md` "Proof of presence, honestly".
+Because it is the only mode that needs no staff, runs from a projector and moves a crowd of hundreds. Since the C-01 fix, reading the chain or replaying an old pass admits nobody, so what remains is someone who can see the live code, in the room or through a stream or photo, sharing it within the pass window (two minutes by default). Sponsors who care set `minProofMode` to 2 and the vault refuses to pay mode 1 presences. We say this in SECURITY.md instead of hiding it.
+Proof: SECURITY.md "Proof of presence, honestly", audit C-01, D-031.
 
 **21. How does mode 2 work, and what if the venue has no internet?**
-The attendee shows a code from their pass (`SM2.{eventId}.{attendee}.{signature}`), staff scan it, and the door key signs `DoorAttest(eventId, attendee, attestedAt)`, which binds the proof to that one address. The door app queues attestations when offline and submits them in batches of up to 50 once it reconnects, any time until three days after the event ends. The contract accepts an attestation time from an hour before the start to an hour after the end, and never more than 30 seconds ahead of block time.
-Proof: `apps/web/src/lib/qr/payload.ts` (`encodeAttendeeCode`), `/api/relay/check-in/batch`, `docs/INTERFACES.md` 2.1.
+The attendee shows a code signed `CheckIn(eventId, attendee, 2)`, staff scan it at `/door/[eventId]/scan`, and the door key signs `DoorAttest(eventId, attendee, attestedAt)`, which binds the proof to that one address. Attestations queue offline and can be submitted until three days after the event ends, and the presence is dated by when it was attested, not when it was submitted (audit L-05). An expired door key can still sign attestations dated inside its old validity, so organizers revoke a key when a shift ends (audit L-01, accepted).
+Proof: contracts README "How a check-in is proven" and "Door key validity".
 
-**22. Why is the door QR a URL, and how long is a pass valid?**
-The QR is a plain link (`/c/{eventId}.{issuedAt}.{signature}`), so any phone camera opens it straight into the check-in page with no app. The door re-signs every 15 seconds, each event sets `maxPassAge` between 30 and 600 seconds, and the contract rejects a pass older than that against block time. The organizer picks it per event, trading strictness against slow mobile data in a crowded hall. We ship a default of `[[FILL: default maxPassAge]]` seconds because `[[FILL: reason from the load test or real events]]`.
-Proof: `apps/web/src/lib/qr/payload.ts` (`doorPassUrl`), `docs/INTERFACES.md` 2.1 and 2.3.
+**22. Why is the door code a URL, and how long is a pass valid?**
+The QR is a plain link, `/c/{eventId}.{issuedAt}.{doorSig}#{ticket key}`, so any phone camera opens it straight into the check-in page and checks in without a tap. The ticket key sits in the URL fragment, which browsers never send to a server, so it stays out of our logs (audit N-03, D-036). Each event sets `maxPassAge` between 30 and 600 seconds; the organizer form defaults to 120 seconds, long enough for slow mobile data in a crowded hall and short enough that a forwarded code dies quickly.
+Proof: `apps/web/src/lib/qr/payload.ts`, `apps/web/src/app/(organizer)/_lib/event-form.ts` (`DEFAULT_PASS_AGE`).
 
-**23. What if the door laptop's clock is wrong, or the chain is slow?**
-The contract allows a door time up to 30 seconds ahead of block time to absorb small clock drift and rejects anything further ahead. Freshness is measured against the block that includes the check-in, so slow confirmation eats into the pass age, but at about 3.6 seconds a block there is plenty of margin with a pass age of a minute or more. If the relayer is backed up, the signed check-in still counts as long as it is mined inside the pass age.
-Proof: `docs/INTERFACES.md` 2.1. The organizer playbook tells organizers to set the door laptop's clock to automatic.
+**23. What if the door's clock is wrong, or the chain is slow?**
+The contract tolerates a door time up to 30 seconds ahead of block time and rejects anything further. Freshness is measured against the block that includes the check-in; blocks come about every 3.6 seconds, and our relayer's median from request to transaction hash under load was 3.1 seconds, so a two-minute pass age leaves wide margin. The phone also watches the chain directly, so a lost relay response cannot leave someone stuck on a spinner after their presence is recorded.
+Proof: EVIDENCE.md load test run 2, commit 8e4ecf0.
 
 ## Business model
 
 **24. How do you make money?**
-A protocol fee on each settled presence, taken before the split, fixed when the campaign is created and capped at 5 percent in the contract. We launch at `[[FILL: fee in basis points]]` and the fee goes to `[[FILL: fee recipient, for example the protocol Safe]]`. We earn nothing on no-shows, so our revenue only grows when sponsors get real people.
-Proof: payout rules and `setFee` in `docs/INTERFACES.md` 2.5, invariant 7.
+A 1 percent protocol fee on each settled presence, taken before the split and paid to the protocol Safe. The contract caps it at 5 percent and snapshots it per campaign, so it can never rise on a live campaign. Our own team-funded pools pay it too, so the fee revenue on chain is honest, and we earn nothing on no-shows.
+Proof: D-042, invariant 7.
 
 **25. Why would a sponsor switch from a flat sponsorship fee?**
-Because they stop paying for people who did not come, and every line of their report is a transaction they can open themselves. Organizers who really fill rooms can prove it and ask for more next time, which a flat fee never lets them do. Switching is cheap: a sponsor funds a campaign from QIE Wallet, approves events, and pulls back unspent budget three days after the campaign ends.
-Proof: sponsor console under `/sponsor`, `refund` in `docs/INTERFACES.md` 2.5.
+Because they stop paying for people who did not come, and every line of their report is a transaction they can open. Organizers who really fill rooms can prove it and ask for more next time. Switching is cheap: a sponsor funds a campaign from QIE Wallet or a Safe, approves events, watches payouts land with explorer links, and pulls back unspent budget three days after the campaign ends.
+Proof: sponsor console at `/sponsor`, EVIDENCE.md wallet journey 3.
 
 **26. Why does this need a blockchain?**
-Three things a database cannot give a sponsor: the escrow is neutral, so neither side can change the deal after people show up; every presence and payout is a public receipt the sponsor can audit without trusting the organizer or us; and other contracts can read presence through `IPresence` to gate their own rewards. QIE makes it practical, because a check-in costs a fraction of a cent in gas and confirms in a few seconds.
-Proof: `packages/contracts/src/interfaces/IPresence.sol`, `docs/INTERFACES.md` 2.7.
+Three things a database cannot give a sponsor: neutral escrow that neither side can change after people show up, a public receipt for every presence and payout that the sponsor can audit without trusting the organizer or us, and presence that other contracts can read through `IPresence` to gate their own rewards. QIE makes it practical, because a check-in costs a tiny fraction of a QIE and confirms in seconds.
+Proof: `packages/contracts/src/interfaces/IPresence.sol`, `packages/contracts/src/examples/PresenceGatedMint.sol`.
 
 **27. Most attendees don't care about crypto. How do you get them through?**
-They do not need to. The first check-in creates a guest pass on the phone with no wallet, no install and no gas, and the stamp lands in seconds. Crypto only appears when they want to withdraw a reward, and at that point they connect QIE Wallet once. The traction page reports how many guests take that step, so you can see whether the funnel works.
-Proof: `docs/DECISIONS.md` D-006, conversion rate on `/traction`.
+They don't need to. Opening the door link creates a guest pass on the phone and checks in, with no wallet, no install and no gas, and the stamp lands in about 8 seconds. Crypto only appears when they want to withdraw, and then they link QIE Wallet once. `/traction` reports how many guests take that step.
+Proof: EVIDENCE.md journeys 2 and 3 (7.4 and 8.9 seconds), `/traction` conversion rate.
 
 **28. Who pays you first, and how do you grow beyond your own events?**
-Our first campaigns are funded by our own team and labelled that way, and `[[FILL: outside sponsors so far, named only if they agreed]]`. We grow along the distribution we already have, the campus sessions, city meetups and sponsored events on our calendar through March, where the organizer is us or someone we know. The next market is brand activations and store visits, where a door at a shop entrance turns the same contract into pay per walk-in.
+Nobody outside the team has paid yet; our first pools are team-funded and labelled that way. We grow along distribution we already have, the campus sessions, meetups and sponsored events we run from 10 Dec, where the organizer is us or someone we know, and outside sponsors are the first thing we ask those events for. The next market is brand activations and store visits, where a door at a shop entrance turns the same contract into pay per walk-in.
 Proof: `docs/MILESTONES.md`.
 
 ## Traction
 
-**29. How many real users do you have, and how can I check?**
-As of `[[FILL: date]]`, `[[FILL: verified attendees]]` distinct passes have verified presence across `[[FILL: events]]` events, and `[[FILL: linked wallets]]` of them linked a QIE Wallet. Every number on `/traction` is computed from contract events and links to the transactions on mainnet.qie.digital, so you can recount from the explorer without trusting our database.
-Proof: `/traction`, `apps/web/src/server/indexer/`, `docs/INTERFACES.md` section 6.
+**29. How many real users do you have?**
+None outside the team yet, and we will not pretend otherwise. We finished the product this week; every check-in so far is the team's own testing or a judge at the Judges' desk. What we can show is the full loop working on chain, a load test, and a plan to bring our own events onto it from 10 Dec. Everything on `/traction` is computed from contract events and labels team-funded pools, so you can check this yourself.
+Proof: https://showmark.vercel.app/traction, `apps/web/src/server/queries.ts` (`getTraction`).
 
 **30. How much of the money is yours?**
-`[[FILL: team-funded total]]` came from pools we funded ourselves and `[[FILL: external total]]` from `[[FILL: number]]` outside sponsors. The traction page shows the two separately, based on whether the sponsor address is one of our published team addresses, and we label it ourselves because you can read the chain anyway.
-Proof: `team_funded` and `TEAM_ADDRESSES` in `docs/INTERFACES.md` section 4. Team addresses: `[[FILL: list with explorer links]]`.
+All of it, today. The Judges' desk pool and every campaign so far were funded by the team, and `/traction` marks them team-funded because their sponsor address is one of our published team addresses. The day an outside sponsor funds a pool, it appears in the separate external column.
+Proof: `team_funded` in the database schema, `TEAM_ADDRESSES`.
 
-**31. Why is your transaction count lower than your check-in count?**
-The relayer batches every check-in waiting at the same moment into one `checkInBatch` call and settles them with one `settleBatch`, so a busy door produces fewer transactions than presences. That keeps gas low and the queue moving, and it means our transaction count understates activity. We report both numbers side by side.
-Proof: relayer rules in `docs/INTERFACES.md` section 3.
+**31. Why might your transaction count be lower than your check-in count?**
+The relayer batches every check-in waiting at the same moment into one `checkInBatch` and settles them with one `settleBatch`. In our testnet load test the relayer averaged 2.05 check-ins per transaction, so a busy door produces fewer transactions than presences. We report both.
+Proof: EVIDENCE.md load test run 2.
 
 **32. Did you script any check-ins or use bot wallets?**
-No. Every mainnet check-in came from a real person at a real event, load tests ran on testnet only, and we never checked in passes we control at events we did not attend. Team members did check in at our internal event and at events they really attended, and those count like anyone else's. The rule is written into our project instructions, because judges read the chain and breaking it would cost us everything.
-Proof: `CLAUDE.md` rule 4, testnet load test `[[FILL: link to the load test report and its testnet transactions]]`.
+Not on mainnet. Load tests ran on testnet only: 500 fresh passes, of which 359 reached our server from a slow home connection and all 359 were recorded on chain. On mainnet, team members check in only at events they really attend, and the Judges' desk is labelled as ours. The rule is in our project instructions because judges read the chain.
+Proof: `CLAUDE.md` rule 4, `docs/qa/loadtest-2.txt`, EVIDENCE.md section 6.
 
 ## QIE integration
 
 **33. Why QIE instead of a bigger chain?**
-The primitive would work on any EVM chain, but QIE has the pieces it needs in one place: a wallet with names, a stablecoin, price oracles, a DEX and a Safe, plus gas cheap enough that paying per person makes sense. A contract call costs around 0.0001 to 0.0002 QIE and blocks come every 3.6 seconds or so, which is what makes scan to stamp in under ten seconds possible. Our community is also here, so every attendee we bring is a new QIE Wallet user on a chain where that shows up.
-Proof: chain facts in `CLAUDE.md` and `docs/MASTER_BRIEF.md` section 2.
+The primitive would work on any EVM chain, but QIE has the pieces in one place: a wallet with names, a stablecoin, a price feed, a DEX and a Safe, plus gas cheap enough to pay per person. Between 5 and 18 Nov the whole chain had only 16 to 56 active sending accounts a day, so every attendee we bring is a visible share of real activity. Our functions run in Mumbai next to QIE's RPC, and our community is here.
+Proof: `docs/PHASE0.md` section 11, D-044.
 
 **34. QIE Wallet has some odd behaviour. How did you handle it?**
-We discover it through EIP-6963 by its `me.qiewallet` identifier and fall back to `window.qie`, and we never trust `window.ethereum` or `isMetaMask`, which QIE Wallet also reports as true. Chain ids are compared as numbers, an empty `accountsChanged` counts as a disconnect because there is no disconnect event, and the page reloads on `chainChanged`. These quirks, plus a 170 kB budget on the check-in route, are why we use viem directly instead of wagmi.
-Proof: `apps/web/src/lib/wallet/eip6963.ts` (`discoverWallets`), `apps/web/src/lib/wallet/wallet-store.ts` (`connect`, `ensureChain`), `docs/DECISIONS.md` D-008.
+We discover it through EIP-6963 by `me.qiewallet`, fall back to `window.qie`, and never trust `window.ethereum` or `isMetaMask`, which QIE Wallet also reports as true. Chain ids are compared as numbers, an empty `accountsChanged` counts as a disconnect because there is no disconnect event, and the page reloads on `chainChanged`. These quirks and our script budget on the check-in route are why we use viem directly instead of wagmi.
+Proof: `apps/web/src/lib/wallet/eip6963.ts`, `apps/web/src/lib/wallet/wallet-store.ts`, D-008.
 
 **35. Which integrations actually matter, and which are logos?**
-QIE Wallet, QIE ID, QIE, QUSDC, the oracle and the Safe are load-bearing: the vault reads the Zone contract and the oracle on-chain at settlement, escrow is held in QIE or QUSDC, and the Safe owns every contract. QIEDEX funding is `[[FILL: shipped or cut]]` and the MCP server is `[[FILL: shipped or cut]]`, and anything that did not ship is off the slides and out of the README. The integrations table in the submission names the file for each one.
-Proof: integrations table in `docs/SUBMISSION.md`.
+All of them do a job. The vault reads QIE's name registry and the QIE/USDT feed on chain at settlement, escrow is held in native QIE or QUSDC, the Safe owns every contract and runs the sponsor console as a Safe App, QIEDEX funds a QUSDC campaign from QIE with price impact shown, every contract is verified on the explorer, and the MCP server is live at `/api/mcp`. What we did not integrate, QIE Pass and the ISO 20022 gateway, we say plainly: no partner keys and no public API.
+Proof: integrations table in the README and `docs/SUBMISSION.md`.
 
 ## Originality
 
-**36. How is this different from POAP or any other attendance badge?**
-A badge is a souvenir: it is usually claimed through a link or code that can travel well beyond the room, and it moves no money. Showmark makes the check-in itself the settlement trigger, so the door signs it, freshness is enforced on-chain, the sponsor's escrow pays per person and unspent budget goes back. Our stamps are soulbound too, but they are the receipt, not the product.
-Proof: `docs/ARCHITECTURE.md`.
+**36. How is this different from POAP, or the closest thing on QIE?**
+A badge is a souvenir: it is usually claimed through a link or code that can travel well beyond the room, and it moves no money. Showmark makes the check-in itself the settlement trigger, with the door's signature, freshness on chain, per-person escrow payouts and refunds. The closest QIE project, Northeside's HostRewards, pays online league hosts from operator-posted Merkle roots; we pay for physical presence, per check-in, and pay the attendee too.
+Proof: D-022, `docs/PHASE0.md` section 10.
 
 **37. Quest platforms already pay people for actions. Why is this different?**
-Quest platforms reward online actions like following an account, making a swap or joining a server, which bots and farms are built to complete at scale. Showmark rewards an action that is expensive to fake, being physically in a room at a set time, with the proof signed by a door key and checked by the chain. The payer also works differently: a sponsor's escrow pays per verified person and refunds the rest, instead of a fixed prize pool for whoever finishes the tasks.
-Proof: `docs/SECURITY.md`, `docs/ARCHITECTURE.md` "Proof modes".
+Quest platforms reward online actions that bots are built to complete at scale. Showmark rewards something expensive to fake, being physically at a door at a set time, with proof signed by the door and checked by the chain. And the money is a sponsor's escrow paid per verified person with the rest refunded, not a fixed prize pool for whoever finishes the tasks.
+Proof: `docs/ARCHITECTURE.md` "Proof modes".
 
 **38. Is any of this reused from another project or hackathon?**
-No. The repository's first commit is from 19 Nov 2026, inside the hackathon's build window, every contract was written in it during the hackathon, and the history is incremental and never rewritten, so you can watch it being built. OpenZeppelin Contracts, viem and Next.js are dependencies, which the rules allow, and nothing is forked or copied from starter kits or our earlier work.
-Proof: `git log --reverse`, `CLAUDE.md` rules 1 and 2.
+No. The repository's first commit is from 19 Nov 2026, inside the build window, every contract was written in it, and the history is incremental and never rewritten. OpenZeppelin Contracts, viem and Next.js are dependencies, which the rules allow.
+Proof: `git log --reverse` on https://github.com/Adwaitbytes/showmark.
 
 ## The team and the code
 
 **39. How much of this did AI write, and can you explain it without it?**
-We built with AI coding agents, which the hackathon FAQ encourages, and the README says so. Each part of the system has a named owner on the team who reviewed and merged its code and drilled on these questions before demo week: `[[FILL: owner per area, for example contracts, relayer and indexer, attendee app, organizer and door, sponsor console, events and traction]]`. Ask any of us to open a file and walk you through it.
-Proof: `[[FILL: README section on how it was built]]`, `CLAUDE.md` section 11, pull request descriptions on GitHub.
+We built with AI coding agents, which the FAQ encourages, and the README says so. Every decision is logged with its reason in DECISIONS.md, every "it works" has proof in EVIDENCE.md, and each area has a named owner who drilled on these questions: `[[FILL: owner per area]]`. Ask any of us to open a file and walk you through it.
+Proof: README "How it was built", `docs/DECISIONS.md`.
 
 **40. What is the weakest part of Showmark today?**
-Trust in the organizer. Mode 1 can be relayed from inside the room, the organizer controls the door, and disputes go to our Safe, so a sponsor funding a stranger relies on the bond and on our arbitration. The v2 fixes are mode 2 as the default for paid campaigns, arbitration by more than one independent party, and a verified-identity tier if QIE's KYC or trust-score data becomes readable on-chain.
-Proof: `docs/SECURITY.md`, roadmap slide in `docs/DECK.md`.
+Two things. Traction: we have no outside users yet, and the next 90 days are about fixing that at our own events. Trust in the organizer: mode 1 can be relayed from inside the room, the organizer controls the door, and disputes go to our Safe. The fixes are mode 2 as the default for paid campaigns, arbitration by more than one party, WalletConnect for linking on phones, and a verified-identity tier if QIE's KYC data ever becomes readable on chain.
+Proof: SECURITY.md, `docs/MILESTONES.md`.
 
 ## Drill log
 
-Run one 20-minute drill per owner before 1 Dec. The owner answers their section cold, a teammate asks follow-ups, and any answer that needed the doc goes back on the list.
+One 20-minute drill per owner before the demo slot. The owner answers their section cold and a teammate asks follow-ups.
 
-| Area | Questions | Owner | Drilled on | Gaps found |
-|---|---|---|---|---|
-| Contracts | 1 to 7, 11 | `[[FILL: name]]` | `[[FILL: date]]` | |
-| Security and relayer | 8 to 10, 12, 13 | `[[FILL: name]]` | `[[FILL: date]]` | |
-| Sybil and proof modes | 14 to 23 | `[[FILL: name]]` | `[[FILL: date]]` | |
-| Business and traction | 24 to 32 | `[[FILL: name]]` | `[[FILL: date]]` | |
-| QIE, originality and team | 33 to 40 | `[[FILL: name]]` | `[[FILL: date]]` | |
+| Area | Questions | Owner | Drilled on |
+|---|---|---|---|
+| Contracts | 1 to 7, 11 | `[[FILL: name]]` | `[[FILL: date]]` |
+| Security and relayer | 8 to 10, 12, 13 | `[[FILL: name]]` | `[[FILL: date]]` |
+| Sybil and proof modes | 14 to 23 | `[[FILL: name]]` | `[[FILL: date]]` |
+| Business and traction | 24 to 32 | `[[FILL: name]]` | `[[FILL: date]]` |
+| QIE, originality and team | 33 to 40 | `[[FILL: name]]` | `[[FILL: date]]` |
