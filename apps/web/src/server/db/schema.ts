@@ -256,3 +256,4 @@ export const challenges = pgTable(
   },
   (t) => [index("challenges_open_idx").on(t.campaignId, t.organizer)],
 );
+export * from "./analytics-schema";

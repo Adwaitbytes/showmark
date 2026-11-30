@@ -22,6 +22,13 @@
       "when": 1795087042681,
       "tag": "0002_optins_challenges",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796061199208,
+      "tag": "0003_analytics",
+      "breakpoints": true
     }
   ]
 }
