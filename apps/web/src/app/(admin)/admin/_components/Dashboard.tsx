@@ -51,8 +51,8 @@ function rangeFromParams(params: Record<string, string | string[] | undefined>):
 
 /** The whole signed-in dashboard. Reads the cookie, so it always renders per request inside a Suspense boundary. */
 export async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireAdminPage();
   await connection();
+  await requireAdminPage();
   const key = rangeFromParams(await searchParams);
   const now = new Date();
   const range = resolveRange(key, now);
@@ -118,7 +118,7 @@ function Overview({ data, range }: { data: Overview; range: Range }) {
 
   return (
     <>
-      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-start">
         <LiveNow data={data} />
         <SectionBoundary title="The chain could not be read">
           <Suspense fallback={<PanelSkeleton label="Reading the chain" lines={7} />}>
@@ -137,7 +137,12 @@ function Overview({ data, range }: { data: Overview; range: Range }) {
           <Stat label="Sessions" value={count(current.sessions)} trend={trend(current.sessions, prev((h) => h.sessions))} />
           <Stat label="Pageviews" value={count(current.pageviews)} trend={trend(current.pageviews, prev((h) => h.pageviews))} />
           <Stat label="Engaged time per session" value={formatDuration(current.engagedPerSession)} trend={trend(current.engagedPerSession, prev((h) => h.engagedPerSession))} />
-          <Stat label="Bounce rate" value={formatPercent(current.bounceRate)} trend={trend(current.bounceRate, prev((h) => h.bounceRate), "share")} invert />
+          <Stat
+            label="Bounce rate"
+            value={formatPercent(current.bounceRate)}
+            trend={previous && previous.sessions > 0 ? trend(current.bounceRate, previous.bounceRate, "share") : trend(current.sessions, prev((h) => h.sessions))}
+            invert
+          />
           <Stat label="Returning visitors" value={count(current.returningVisitors)} trend={trend(current.returningVisitors, prev((h) => h.returningVisitors))} />
         </dl>
       </Panel>
@@ -293,13 +298,13 @@ function LiveNow({ data }: { data: Overview }) {
             <li key={s.id} className="border-b border-rule-soft last:border-b-0">
               <Link
                 href={`/admin/sessions/${encodeURIComponent(s.id)}`}
-                className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-2 hover:bg-paper-deep/60 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]"
+                className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2 hover:bg-paper-deep/60 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]"
               >
-                <span className="truncate font-mono text-xs text-ink">{s.path ?? "No page yet"}</span>
-                <span className="col-start-1 truncate text-sm text-ink-soft sm:col-start-auto">
+                <span className="col-start-1 row-start-1 truncate font-mono text-xs text-ink">{s.path ?? "No page yet"}</span>
+                <span className="col-span-2 col-start-1 row-start-2 truncate text-sm text-ink-soft sm:col-span-1 sm:col-start-2 sm:row-start-1">
                   {place(s.city, s.country)}, {s.device}, {s.browser}
                 </span>
-                <span className="row-start-1 text-right text-sm text-ink-soft tabular-nums sm:row-start-auto">
+                <span className="col-start-2 row-start-1 text-right text-sm text-ink-soft tabular-nums sm:col-start-3">
                   {formatDuration(s.lastSeenAt - s.startedAt)}
                 </span>
               </Link>

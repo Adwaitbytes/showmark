@@ -98,8 +98,8 @@ function Facts({ session }: { session: SessionSummary }) {
 }
 
 async function SessionView({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdminPage();
   await connection();
+  await requireAdminPage();
   const { id } = await params;
   const back = (
     <Button href="/admin" variant="quiet">
