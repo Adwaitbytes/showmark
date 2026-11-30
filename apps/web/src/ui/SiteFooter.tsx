@@ -30,6 +30,7 @@ const columns: { title: string; links: { href: string; label: string; external?:
       { href: "/docs/check-in", label: "How check-in works" },
       { href: "/docs/security", label: "Security model" },
       { href: "/docs/sdk", label: "SDK quickstart" },
+      { href: "/privacy", label: "Privacy" },
     ],
   },
 ];
