@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getAddress, isAddress, zeroAddress, type Address } from "viem";
+import { track } from "@/lib/analytics/track";
 import { registryAbi } from "@/lib/chain/abi";
 import { addresses } from "@/lib/chain/addresses";
 import { publicClient } from "@/lib/chain/clients";
@@ -32,6 +33,7 @@ function readLinked(storage: KeyValueStorage | null): LinkedRecord {
 /** Called once the link transaction is mined, so the next screen knows before the index does. */
 export function rememberLinkedWallet(pass: Address, wallet: Address, storage: KeyValueStorage | null = browserStorage()): void {
   writeJson(storage, LINKED_KEY, { ...readLinked(storage), [pass.toLowerCase()]: { wallet: getAddress(wallet), at: Date.now() } });
+  track("wallet_linked");
 }
 
 export function rememberedWallet(pass: Address, storage: KeyValueStorage | null = browserStorage()): Address | null {

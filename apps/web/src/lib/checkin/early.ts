@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics/track";
 import { postCheckIn, type ApiResult, type RelayAnswer } from "./api";
 import { classifyDoorCode, doorTokenFromPath } from "./door-fragment";
 import { saveToOutbox } from "./local-records";
@@ -29,11 +30,18 @@ export function startEarlyCheckIn(): void {
   const fragment = window.location.hash.slice(1);
   if (!token || !fragment) return;
   const code = classifyDoorCode(token, fragment);
-  if (code.status !== "ok") return;
+  if (code.status !== "ok") {
+    track("checkin_failed", { code: code.status === "missing-key" ? "missing_key" : "invalid_link" });
+    return;
+  }
+  track("checkin_started", { event: code.door.eventId.toString() });
 
   const signed: Promise<SignResult> = passAndSign(code.door).catch((): SignResult => ({ ok: false, reason: "sign" }));
   const post = signed.then((result) => {
-    if (!result.ok) return null;
+    if (!result.ok) {
+      track("checkin_failed", { event: code.door.eventId.toString(), code: result.reason === "storage" ? "storage" : "sign_failed" });
+      return null;
+    }
     // Saved before it leaves, so closing the tab mid-send still leaves something to resend.
     saveToOutbox({ request: result.request, eventName: null, savedAt: Date.now() });
     return postCheckIn(result.request, { keepalive: true });

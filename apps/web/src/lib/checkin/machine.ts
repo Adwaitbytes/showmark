@@ -1,4 +1,5 @@
 import type { Hex } from "viem";
+import { track } from "@/lib/analytics/track";
 import type { ApiResult, RelayAnswer, TxState } from "./api";
 import { classifyFailure, retryDelayMs, type CheckInProblem } from "./errors";
 import type { CheckInRequest } from "./sign";
@@ -69,6 +70,21 @@ export async function runCheckIn(
   emit: (phase: CheckInPhase) => void,
   signal: AbortSignal,
   options: CheckInOptions = DEFAULT_CHECK_IN_OPTIONS,
+): Promise<CheckInPhase | null> {
+  const final = await runToFinalPhase(request, deps, emit, signal, options);
+  // Analytics: the outcome, and for a stamp the time since the page opened (performance.now starts at navigation).
+  if (final?.kind === "stamped") track("checkin_succeeded", { event: request.eventId, via: final.txHash ? "relay" : "chain" }, Math.round(performance.now()));
+  else if (final?.kind === "already") track("checkin_succeeded", { event: request.eventId, already: true });
+  else if (final?.kind === "failed") track("checkin_failed", { event: request.eventId, code: final.problem.code, retryable: final.problem.retryable });
+  return final;
+}
+
+async function runToFinalPhase(
+  request: CheckInRequest,
+  deps: CheckInDeps,
+  emit: (phase: CheckInPhase) => void,
+  signal: AbortSignal,
+  options: CheckInOptions,
 ): Promise<CheckInPhase | null> {
   if (!deps.presence) return runThroughRelay(request, deps, emit, signal, options);
 

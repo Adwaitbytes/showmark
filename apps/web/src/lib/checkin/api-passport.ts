@@ -1,4 +1,5 @@
 import type { Address, Hex } from "viem";
+import { track } from "@/lib/analytics/track";
 import { apiRequest, getTxStatus, postJson, type ApiResult, type RequestOptions } from "./api";
 import { address, array, bool, digits, hex, nullable, num, object, oneOf, str, toParser } from "./guard";
 
@@ -40,8 +41,14 @@ export function postLinkWallet(body: LinkWalletBody, options?: RequestOptions): 
   return apiRequest("/api/relay/link-wallet", postJson(body), toParser(txSchema), { timeoutMs: 30_000, ...options });
 }
 
-export function postWithdraw(body: { token: Address; account: Address }, options?: RequestOptions): Promise<ApiResult<TxSubmitted>> {
-  return apiRequest("/api/relay/withdraw", postJson(body), toParser(txSchema), { timeoutMs: 30_000, ...options });
+/** Withdraw transactions sent from this page, so waitForTx can report the ones that succeed to analytics. */
+const withdrawals = new Set<Hex>();
+
+export async function postWithdraw(body: { token: Address; account: Address }, options?: RequestOptions): Promise<ApiResult<TxSubmitted>> {
+  track("withdraw_started", { token: body.token });
+  const result = await apiRequest("/api/relay/withdraw", postJson(body), toParser(txSchema), { timeoutMs: 30_000, ...options });
+  if (result.ok) withdrawals.add(result.data.txHash);
+  return result;
 }
 
 const eventListSchema = array(object({ id: str, startsAt: str, endsAt: str, metadata: object({ name: str, city: str }) }));
@@ -77,7 +84,10 @@ export async function waitForTx(hash: Hex, signal: AbortSignal, { pollMs = 800, 
   while (Date.now() < deadline) {
     const result = await getTxStatus(hash, { signal });
     if (signal.aborted) return "timeout";
-    if (result.ok && result.data.status !== "pending") return result.data.status;
+    if (result.ok && result.data.status !== "pending") {
+      if (result.data.status === "success" && withdrawals.delete(hash)) track("withdraw_succeeded");
+      return result.data.status;
+    }
     await new Promise((resolve) => setTimeout(resolve, pollMs));
   }
   return "timeout";
