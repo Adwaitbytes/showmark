@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif, Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from "next/font/google";
 import { ViewTransition } from "react";
+import { Analytics } from "@/lib/analytics/Analytics";
 import { SITE } from "@/lib/copy/site";
 import { THEME_STORAGE_KEY } from "@/ui/theme";
 import "./globals.css";
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <ViewTransition>{children}</ViewTransition>
+        <Analytics />
       </body>
     </html>
   );
