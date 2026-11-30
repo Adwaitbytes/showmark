@@ -150,3 +150,10 @@ Every request that reached the relayer was recorded on chain. The 141 that were 
 - All six contracts are source-verified on https://mainnet.qie.digital: ShowmarkRegistry, PresenceStamp, CampaignVault, OrganizerBond, PresenceLens, QieIdCheck. PresenceStamp (created inside the registry constructor) verified after the explorer indexed it following a direct transaction ([0x926f01a6…0362](https://mainnet.qie.digital/tx/0x926f01a681532fa23f5a072d33cb81cdcf3bf2d262f9b2ecfb0f42e17a0a0362)).
 - Judges' desk on mainnet: event 1 ([createEvent 0xa9062f3d…a7d8](https://mainnet.qie.digital/tx/0xa9062f3dbcde7e8958ebab8e737b7c32c6cffc374d61129d2c571c88c7aaa7d8)), server door key ([0x32cd87f8…d919](https://mainnet.qie.digital/tx/0x32cd87f8b181737b674748bc5da3e057e00950d4cbe116f580c09d067e1dd919)), team-funded campaign 1 with 2 QIE ([0xabcf673f…6b14](https://mainnet.qie.digital/tx/0xabcf673f2aa2bf2f688acd3c2e72b2275c9f2467d9e0cdddcf0a4637cc376b14)), approved ([0x4166d5a1…57c3](https://mainnet.qie.digital/tx/0x4166d5a12567a9f86923b0da0a61334280858fae4a51c91309c785b2454657c3)).
 - https://showmark.vercel.app reads chain 1990; `/api/judges-desk/pass` returns fresh mainnet door codes.
+
+### First real check-in on QIE Mainnet (30 Nov 2026, 23:10 IST)
+
+A team member scanned the mainnet Judges' desk (event 1) with their own phone. No wallet, no gas.
+
+- Presence recorded: [CheckedIn 0xa849a177…be31](https://mainnet.qie.digital/tx/0xa849a17715d83094587e96b529115fb4711dc6342f09beaea0e190944caabe31), block 12286745, attendee pass `0xbbc634a1f45351312dd5a0e1b3203ec27432685c`.
+- Escrow paid in the same block: [Settled 0x2fb2d987…f87c](https://mainnet.qie.digital/tx/0x2fb2d987a359832287fad7f8d9867a805cd661f5b40517d2ea283393fc14f87c). 0.05 QIE from the team-funded Judges' desk pool: 0.0396 QIE to the attendee, 0.0099 QIE to the organizer, 0.0005 QIE (1 percent) protocol fee to the Safe.
