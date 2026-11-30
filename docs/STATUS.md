@@ -1,10 +1,12 @@
 # Status
 
-Updated 19 Nov 2026, 18:25 IST. Read this first to catch up in two minutes.
+Updated 30 Nov 2026, 19:20 IST. Read this first to catch up in two minutes.
+
+**Deadline tonight: 23:59 CET = 04:29 IST, 1 Dec.** Not eligible yet: mainnet is not deployed because the Safe and mainnet QIE have not arrived. Everything else is ready or being finished now (demo video, final submission pack). A mainnet dry run passed on 30 Nov (about 0.03 QIE for the whole deployment).
 
 ## Where we are
 
-Gate 1 met, Gate 2 waiting only on mainnet funds and the Safe. Everything runs on https://showmark.vercel.app against QIE testnet with the final audited contracts.
+Gate 2 (mainnet) slipped past 23 Nov: blocked on the Safe and mainnet QIE since 19 Nov. No real events have run, so there is no real traction. Everything runs on https://showmark.vercel.app against QIE testnet with the final audited contracts.
 
 | Area | State |
 |---|---|
