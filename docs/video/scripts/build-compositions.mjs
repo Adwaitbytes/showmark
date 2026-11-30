@@ -365,6 +365,25 @@ add("security", 11,
     tl.to(["#security-eyebrow", "#security-head", ".stat", "#security-foot"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, ${dur - 0.4});`,
     }));
 
+add("mainnet", 12, [], (id, dur) =>
+  scene({
+    id, dur,
+    css: `#mainnet-b { opacity: 0; } #mainnet-tag { left: 1336px; top: 64px; }`,
+    body: `
+    ${frame({ id: "mainnet-a", url: "mainnet.qie.digital/address/0x2046…6e37", media: `<img src="assets/stills/mainnet-registry.png" alt=""><div class="ring" id="mainnet-a-ring" style="left:264px;top:344px;width:1120px;height:60px;"></div><div class="ring" id="mainnet-a-ring2" style="left:264px;top:416px;width:470px;height:40px;"></div>` })}
+    ${frame({ id: "mainnet-b", url: "showmark.vercel.app/judges", media: video("mainnet-desk", "mainnet-desk.mp4", 0, Math.min(dur, 12)) })}
+    <div class="tag" id="mainnet-tag">QIE Mainnet, chain 1990</div>`,
+    script: `
+    ${pushStart("#mainnet-a-push")}
+    tl.fromTo("#mainnet-a", { opacity: 0, scale: 1.02, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.fromTo("#mainnet-tag", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0.5);
+    tl.fromTo(["#mainnet-a-ring", "#mainnet-a-ring2"], { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out", stagger: 0.25 }, 1.0);
+    ${push("#mainnet-a-push", 1.3, { s: 1.04, x: 0, y: -8 }, 3.6)}
+    tl.to("#mainnet-a", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 6.4);
+    tl.fromTo("#mainnet-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power2.out" }, 6.55);
+    tl.to(["#mainnet-b", "#mainnet-tag"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, ${dur - 0.35});`,
+  }));
+
 add("plan", 11,
   [[3.0, 10.6, "Each milestone is counted from contract events anyone can check."]],
   (id, dur) =>
@@ -380,7 +399,7 @@ add("plan", 11,
       body: `
     <div class="eyebrow" id="plan-eyebrow">The next 90 days</div>
     <div class="serif" id="plan-head">10 Dec 2026 to 10 Mar 2027</div>
-    <div class="ms" style="top:380px;"><span class="ms-n">01</span><span class="ms-t">Mainnet and real events</span><span class="ms-d">Campus and city events on our calendar</span></div>
+    <div class="ms" style="top:380px;"><span class="ms-n">01</span><span class="ms-t">Real events on mainnet</span><span class="ms-d">Campus and city events on our calendar</span></div>
     <div class="ms" style="top:490px;"><span class="ms-n">02</span><span class="ms-t">Wallet growth</span><span class="ms-d">Guests who link QIE Wallet to withdraw</span></div>
     <div class="ms" style="top:600px;"><span class="ms-n">03</span><span class="ms-t">Recurring users</span><span class="ms-d">Event series with streaks for regulars</span></div>
     <div class="ms" style="top:710px;"><span class="ms-n">04</span><span class="ms-t">Volume and monthly use</span><span class="ms-d">Counted from contract events on /traction</span></div>`,

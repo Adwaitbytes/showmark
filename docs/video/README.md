@@ -1,6 +1,6 @@
 # Showmark demo video
 
-`showmark-demo.mp4`: 1920 x 1080, 30 fps H.264 with AAC 192 kbps audio, 2:39 (159.4 s). Gemini TTS voiceover (voice Sulafat, script in `voiceover.md`) mixed to -16 LUFS integrated with a true peak of -3.6 dBTP, a synthesized stamp thud as the stamp lands, and burned-in captions of the spoken words (`showmark-demo.srt` has the same cues for YouTube). Built with HyperFrames from real screen recordings of https://showmark.vercel.app and the QIE testnet explorer, captured with Playwright on 30 Nov 2026 around 19:00 IST. The video file is not committed; upload it to YouTube from a local render.
+`showmark-demo.mp4`: 1920 x 1080, 30 fps H.264 with AAC 192 kbps audio, 2:52 (172.5 s). Gemini TTS voiceover (voice Sulafat, script in `voiceover.md`) mixed to -16 LUFS integrated with a true peak of -1.9 dBTP, a synthesized stamp thud as the stamp lands, and burned-in captions of the spoken words (`showmark-demo.srt` has the same cues for YouTube). Built with HyperFrames from real screen recordings of https://showmark.vercel.app and the QIE testnet explorer, captured with Playwright on 30 Nov 2026 around 19:00 IST. The video file is not committed; upload it to YouTube from a local render.
 
 ## Shot list as built
 
@@ -17,8 +17,9 @@
 | 1:40 | traction | `/traction` holding on its own sentence: 799 test check-ins on QIE Testnet from our journey tests and a 500 pass load test, not users, with real events starting on mainnet | Recording of `/traction` |
 | 1:53 | integrations | The "Built on QIE" section of the landing page | Recording of `/` |
 | 2:08 | security | 242 tests (rerun 30 Nov), 100 percent line and branch coverage, four independent review rounds | Title card from README and SECURITY.md |
-| 2:19 | plan | The 90-day plan from MILESTONES.md | Title card |
-| 2:30 | end | Pitch, Judges' desk URL, app URL and repo URL | Title card |
+| 2:19 | mainnet | The verified ShowmarkRegistry on mainnet.qie.digital, then the mainnet Judges' desk (event 1, count 0), tagged "QIE Mainnet, chain 1990". Read-only page loads, no transactions | `scripts/record-mainnet.mjs` |
+| 2:32 | plan | The 90-day plan from MILESTONES.md | Title card |
+| 2:43 | end | Pitch, Judges' desk URL, app URL and repo URL | Title card |
 
 The check-in shown is real: testnet check-in [0xec4d8cd3…87b1](https://testnet.qie.digital/tx/0xec4d8cd34a44ea9a927c6986b721903b141f156aa15b03fc1e69a7e901c887b1), settled in [0x43d58c59…d1b3](https://testnet.qie.digital/tx/0x43d58c594e7cd2a54fa208e78d5bca3d1ae8bbd26c7928011e49c6e5f015d1b3) (0.006 QIE to the attendee, 0.004 QIE to the organizer, campaign 2).
 
@@ -32,6 +33,7 @@ From `docs/video`, with Node, ffmpeg and the Playwright install in `apps/web`:
 node scripts/record-checkin.mjs      # real testnet check-in: desk + phone recordings into rec/checkin
 node scripts/record-pages.mjs        # landing, sponsor, traction, integrations recordings into rec/pages
 node scripts/record-explorer.mjs     # explorer screenshots; update the two hashes first if you re-record the check-in
+node scripts/record-mainnet.mjs      # read-only mainnet explorer page and the mainnet Judges' desk
 node scripts/record-deck.mjs         # /deck slide screenshots into rec/probe (plus section offsets for the scroll targets)
 scripts/cut-clips.sh                 # trims rec/ into project/assets/clips and stills, and synthesizes the stamp thud
 node scripts/make-voice.mjs          # voice clips into project/assets/voice (needs GEMINI_API_KEYS in the repo's .env.local)

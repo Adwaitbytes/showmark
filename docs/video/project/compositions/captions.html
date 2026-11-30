@@ -9,7 +9,7 @@
     .cap span { display: inline-block; max-width: 1480px; font-family: "Geist", sans-serif; font-weight: 500; font-size: 42px; line-height: 1.3;
       letter-spacing: -0.008em; color: #141311; background: rgba(243,239,230,0.94); padding: 8px 24px; border-radius: 10px; }
   </style>
-  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-duration="159.4">
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-duration="172.5">
     <div class="cap" id="cap-0"><span>Today, a sponsor funds an event and gets back a number on a slide.</span></div>
     <div class="cap" id="cap-1"><span>Nobody can check it.</span></div>
     <div class="cap" id="cap-2"><span>So we built Showmark.</span></div>
@@ -40,8 +40,8 @@
     <div class="cap" id="cap-27"><span>and a throwaway key from the code.</span></div>
     <div class="cap" id="cap-28"><span>One stamp and one payout come out.</span></div>
     <div class="cap" id="cap-29"><span>Our traction page reads everything from the chain.</span></div>
-    <div class="cap" id="cap-30"><span>And to be clear, these are our own tests on testnet, not users.</span></div>
-    <div class="cap" id="cap-31"><span>Real events start on mainnet.</span></div>
+    <div class="cap" id="cap-30"><span>What you see here is our own testing on testnet,</span></div>
+    <div class="cap" id="cap-31"><span>before launch. Not users.</span></div>
     <div class="cap" id="cap-32"><span>We use QIE where the product needs it.</span></div>
     <div class="cap" id="cap-33"><span>QIE Wallet, QIE ID names, escrow in QIE or QUSDC,</span></div>
     <div class="cap" id="cap-34"><span>the price oracle, QIEDEX,</span></div>
@@ -49,15 +49,21 @@
     <div class="cap" id="cap-36"><span>242 tests, full line and branch coverage,</span></div>
     <div class="cap" id="cap-37"><span>and four independent review rounds.</span></div>
     <div class="cap" id="cap-38"><span>Every exploit they found is now a test.</span></div>
-    <div class="cap" id="cap-39"><span>Over the next 90 days, from 10 December,</span></div>
-    <div class="cap" id="cap-40"><span>we take it to mainnet and to real events,</span></div>
-    <div class="cap" id="cap-41"><span>and we count every milestone from the chain.</span></div>
-    <div class="cap" id="cap-42"><span>Try it yourself.</span></div>
-    <div class="cap" id="cap-43"><span>Open showmark.vercel.app/judges and check in from your own phone.</span></div>
+    <div class="cap" id="cap-39"><span>And this is the launch.</span></div>
+    <div class="cap" id="cap-40"><span>All six contracts are live on QIE Mainnet,</span></div>
+    <div class="cap" id="cap-41"><span>verified on the explorer,</span></div>
+    <div class="cap" id="cap-42"><span>with ownership passing to our Safe.</span></div>
+    <div class="cap" id="cap-43"><span>The Judges' desk is open on mainnet right now.</span></div>
+    <div class="cap" id="cap-44"><span>Showmark is now live on QIE Mainnet.</span></div>
+    <div class="cap" id="cap-45"><span>Over the next 90 days, from 10 December,</span></div>
+    <div class="cap" id="cap-46"><span>we take it to real events,</span></div>
+    <div class="cap" id="cap-47"><span>and we count every milestone from the chain.</span></div>
+    <div class="cap" id="cap-48"><span>Try it yourself.</span></div>
+    <div class="cap" id="cap-49"><span>Open showmark.vercel.app/judges and check in from your own phone.</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const CUES = [[6.3,10.51],[10.55,11.79],[15.3,16.69],[16.73,18.94],[18.98,23.16],[23.2,26.36],[28.3,30.21],[30.25,32.31],[32.35,34.85],[36.4,39.09],[39.13,41.56],[41.6,43.78],[44.05,45.89],[45.93,49.34],[49.38,52.24],[54.3,57.29],[57.33,59.14],[59.18,61.69],[61.73,63.13],[67.3,70.47],[70.51,73.75],[73.79,75.97],[79.3,82.51],[82.55,83.99],[84.03,87.07],[91.3,93.72],[93.76,95.24],[95.28,97.38],[97.42,99.53],[100.6,103.79],[103.83,107.85],[107.89,109.72],[113.6,117.2],[117.24,121.9],[121.94,124.29],[124.33,127.65],[128.7,131.5],[131.54,133.92],[133.96,136.62],[139.7,142.29],[142.33,144.98],[145.02,147.87],[150.9,152.08],[152.12,157.02]];
+    const CUES = [[6.3,10.51],[10.55,11.79],[15.3,16.69],[16.73,18.94],[18.98,23.16],[23.2,26.36],[28.3,30.21],[30.25,32.31],[32.35,34.85],[36.4,39.09],[39.13,41.56],[41.6,43.78],[44.05,45.89],[45.93,49.34],[49.38,52.24],[54.3,57.29],[57.33,59.14],[59.18,61.69],[61.73,63.13],[67.3,70.47],[70.51,73.75],[73.79,75.97],[79.3,82.51],[82.55,83.99],[84.03,87.07],[91.3,93.72],[93.76,95.24],[95.28,97.38],[97.42,99.53],[100.6,103.49],[103.53,106.31],[106.35,107.77],[113.6,117.2],[117.24,121.9],[121.94,124.29],[124.33,127.65],[128.7,131.5],[131.54,133.92],[133.96,136.62],[139.7,141.28],[141.32,144.24],[144.28,146],[146.04,148.47],[148.51,151.71],[152.8,155.14],[155.18,157.78],[157.82,159.49],[159.53,162.4],[164,165.18],[165.22,170.12]];
     CUES.forEach(([start, end], i) => {
       const el = "#cap-" + i;
       tl.set(el, { visibility: "visible" }, start);

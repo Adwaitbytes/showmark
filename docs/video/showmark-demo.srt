@@ -115,16 +115,16 @@ and a throwaway key from the code.
 One stamp and one payout come out.
 
 30
-00:01:40,600 --> 00:01:43,790
+00:01:40,600 --> 00:01:43,490
 Our traction page reads everything from the chain.
 
 31
-00:01:43,830 --> 00:01:47,850
-And to be clear, these are our own tests on testnet, not users.
+00:01:43,530 --> 00:01:46,310
+What you see here is our own testing on testnet,
 
 32
-00:01:47,890 --> 00:01:49,720
-Real events start on mainnet.
+00:01:46,350 --> 00:01:47,770
+before launch. Not users.
 
 33
 00:01:53,600 --> 00:01:57,200
@@ -155,21 +155,45 @@ and four independent review rounds.
 Every exploit they found is now a test.
 
 40
-00:02:19,700 --> 00:02:22,290
-Over the next 90 days, from 10 December,
+00:02:19,700 --> 00:02:21,280
+And this is the launch.
 
 41
-00:02:22,330 --> 00:02:24,980
-we take it to mainnet and to real events,
+00:02:21,320 --> 00:02:24,240
+All six contracts are live on QIE Mainnet,
 
 42
-00:02:25,020 --> 00:02:27,870
-and we count every milestone from the chain.
+00:02:24,280 --> 00:02:26,000
+verified on the explorer,
 
 43
-00:02:30,900 --> 00:02:32,080
-Try it yourself.
+00:02:26,040 --> 00:02:28,470
+with ownership passing to our Safe.
 
 44
-00:02:32,120 --> 00:02:37,020
+00:02:28,510 --> 00:02:31,710
+The Judges' desk is open on mainnet right now.
+
+45
+00:02:32,800 --> 00:02:35,140
+Showmark is now live on QIE Mainnet.
+
+46
+00:02:35,180 --> 00:02:37,780
+Over the next 90 days, from 10 December,
+
+47
+00:02:37,820 --> 00:02:39,490
+we take it to real events,
+
+48
+00:02:39,530 --> 00:02:42,400
+and we count every milestone from the chain.
+
+49
+00:02:44,000 --> 00:02:45,180
+Try it yourself.
+
+50
+00:02:45,220 --> 00:02:50,120
 Open showmark.vercel.app/judges and check in from your own phone.

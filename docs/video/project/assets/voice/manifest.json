@@ -30,7 +30,7 @@
     "duration": 8.269
   },
   "traction": {
-    "duration": 9.161
+    "duration": 7.212
   },
   "integrations": {
     "duration": 14.087
@@ -39,9 +39,12 @@
     "duration": 7.964
   },
   "plan": {
-    "duration": 8.213
+    "duration": 9.64
   },
   "end": {
     "duration": 6.158
+  },
+  "mainnet": {
+    "duration": 12.05
   }
 }

@@ -18,8 +18,9 @@ No style direction is sent: the model read a prefix aloud, so each line is sent 
 | sponsor | 0.3 | The sponsor sees every verified person. This one paid point zero zero six QIE to the attendee, and point zero zero four to the organizer. |
 | passport | 0.3 | Back on the phone, the stamp's already in their passport. It can't be sold or moved, and the reward waits there until they link QIE Wallet. |
 | diagram | 0.3 | Under the hood, three signatures go in: the door's, the phone's, and a throwaway key from the code. One stamp and one payout come out. |
-| traction | 0.3 | Our traction page reads everything from the chain. And to be clear, these are our own tests on testnet, not users. Real events start on mainnet. |
+| traction | 0.3 | Our traction page reads everything from the chain. What you see here is our own testing on testnet, before launch. Not users. |
 | integrations | 0.3 | We use QIE where the product needs it. QIE Wallet, QIE ID names, escrow in QIE or QUSDC, the price oracle, QIEDEX, and a Safe that owns the contracts. |
 | security | 0.3 | Two hundred forty-two tests, full line and branch coverage, and four independent review rounds. Every exploit they found is now a test. |
-| plan | 0.3 | Over the next ninety days, from December tenth, we take it to mainnet and to real events, and we count every milestone from the chain. |
+| plan | 0.3 | Showmark is now live on QIE Mainnet. Over the next ninety days, from December tenth, we take it to real events, and we count every milestone from the chain. |
+| mainnet | 0.3 | And this is the launch. All six contracts are live on QIE Mainnet, verified on the explorer, with ownership passing to our Safe. The Judges' desk is open on mainnet right now. |
 | end | 0.5 | Try it yourself. Open showmark dot vercel dot app slash judges, and check in from your own phone. |
