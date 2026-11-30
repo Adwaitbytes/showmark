@@ -126,3 +126,18 @@ Test wallet 0.300 to 0.085 QIE. Locked: campaigns 3 and 4 (0.05 QIE each, from r
 - Functions now run in bom1 (`x-vercel-id: bom1::bom1`), next to the Bengaluru QIE RPC and Mumbai Redis (D-044).
 - Fresh pass in a clean Playwright browser on https://showmark.vercel.app: 8.5 s from navigation to "You are checked in". The check-in POST left at 1.5 s, the relay answered in 2.3 s, and the transaction was confirmed at about 8.2 s.
 - The first request after the deploy hung in the browser for 15 s although the server broadcast the check-in in 2.5 s; the page recovered by retrying and showed the stamp. A chain-side presence check on the phone is being added so a lost response cannot cost more than a second or two.
+
+### 6. Relayer load test, run 2 (19 Nov 2026, 19:46 IST), testnet event 11
+
+Output: `docs/qa/loadtest-2.txt`. 500 check-ins from 500 fresh passes at 1 per second from the lead's machine.
+
+| Measure | Value | Source |
+|---|---|---|
+| Requests that reached the server | 359 distinct POSTs | Vercel function logs for the run window |
+| Check-ins recorded on chain | 359 | `recordedOnChain` from the registry |
+| Lost after reaching the server | 0 | 359 received, 359 recorded |
+| Server time to transaction hash | p50 3.1 s, p95 4.3 s, max 7.6 s | load test `hashMs` |
+| Check-ins per transaction | 2.05 | 173 transactions |
+| Client-side failures | 60 `ETIMEDOUT` connects, 86 timeouts at 30 s | never reached Vercel |
+
+Every request that reached the relayer was recorded on chain. The 141 that were not never arrived: from this machine a Redis ping takes 2.6 to 4.8 s and an RPC call about 2.7 s (D-045), so the client's own network dropped them. A clean 500-in-10-minutes figure needs a load generator on a better network; the server side shows no loss.

@@ -1,0 +1,42 @@
+(node:33975) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/adwaitkeshari/Desktop/qie/apps/web/scripts/loadtest.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/adwaitkeshari/Desktop/qie/apps/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Load test: 500 check-ins to event 11 on chain 1983 at 1/s
+50/500 sent
+100/500 sent
+150/500 sent
+200/500 sent
+250/500 sent
+300/500 sent
+350/500 sent
+400/500 sent
+450/500 sent
+500/500 sent
+{
+  "requests": 500,
+  "succeeded": 354,
+  "failed": 146,
+  "failures": {
+    "0 TimeoutError": 86,
+    "0 TypeError:ETIMEDOUT": 60
+  },
+  "latencyMs": {
+    "p50": 3287,
+    "p90": 30001,
+    "p95": 30001,
+    "p99": 30002,
+    "max": 30003
+  },
+  "hashMs": {
+    "p50": 3095,
+    "p95": 4312,
+    "max": 7562
+  },
+  "answeredQueued": 0,
+  "transactions": 173,
+  "checkInsPerTransaction": 2.05,
+  "wallSeconds": 529,
+  "recordedOnChain": 359,
+  "lost": 141
+}

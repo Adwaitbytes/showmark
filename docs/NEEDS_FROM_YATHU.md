@@ -1,5 +1,15 @@
 # Needs from Yathu
 
+## URGENT, 30 Nov: the deadline is 23:59 CET tonight (04:29 IST, 1 Dec)
+
+Testnet-only projects are disqualified. Mainnet needs only two things from you, about 15 minutes:
+
+1. **Safe**: create it on https://safe.qie.digital (QIE Mainnet, 2 or 3 owners, threshold 2) and paste the address in chat.
+2. **Mainnet QIE**: at least 10 QIE to the deployer `0xA8C849C243BA940102d2deB99971e4c713411926` and 5 QIE to the relayer `0xAaca310b66413Ebbf240b59dFE75Fb873d903660`.
+
+Then `scripts/mainnet-launch.sh` deploys, verifies and points the app at mainnet within the hour. After that: register, upload the demo video to YouTube, and paste `docs/SUBMISSION.md` into the form before 03:30 IST.
+
+
 Updated 19 Nov 2026, 17:35 IST. Done so far: GitHub (Adwaitbytes/showmark), Neon, Upstash, testnet QIE. Everything else is built and running on testnet at https://showmark.vercel.app. Secrets go only into `.env.local` at the repo root, never into chat or a web page.
 
 ## To go live on mainnet (about 10 minutes of your time)
