@@ -1,6 +1,8 @@
 # 90-day milestone plan
 
-From Thu 10 Dec 2026 to Wed 10 Mar 2027. First draft, 19 Nov 2026.
+From Thu 10 Dec 2026 to Wed 10 Mar 2027. Refreshed on 30 Nov 2026, the submission deadline.
+
+Where we start, honestly: Showmark was finished in the hackathon's last days and has had no public event yet. On 10 Dec the baseline will be the team's own check-ins and the judges' check-ins at the Judges' desk, nothing more. This plan is how we turn that into milestones, and every number in it will be read from the chain, never estimated.
 
 The hackathon pays the second half of any prize after three traction milestones within 90 days, chosen from six types: wallet growth, transaction volume, recurring users, merchants, active monthly usage and revenue. We plan for all six and commit to four (wallet growth, transaction volume, recurring users, active monthly usage), so that missing one still leaves three. Merchants and revenue are stretch goals that depend on outside sponsors saying yes.
 
@@ -10,7 +12,7 @@ Open question for the QIE team before 10 Dec: `[[FILL: what counts as meeting a 
 
 ## How to set the targets
 
-Targets come from the real calendar, not from ambition. For each milestone, take the events in the calendar below, multiply each event's expected headcount by the check-in rate we measured at the hackathon-week events (`[[FILL: measured check-in rate, verified attendees divided by people in the room, from 26 to 30 Nov]]`), and set the target at that sum. Write the baseline on 10 Dec from `/traction` before any new event runs.
+Targets come from the real calendar, not from ambition. For each milestone, take the events in the calendar below, multiply each event's expected headcount by a check-in rate, and set the target at that sum. There were no public events in hackathon week, so the rate is unmeasured: use `[[FILL: check-in rate measured at the first real event, verified attendees divided by people in the room]]` once the first event has run, and until then plan with half the expected headcount. Write the baseline on 10 Dec from `/traction`, and subtract the Judges' desk event, because `/traction` counts its check-ins in the attendee total like any other event.
 
 ## The six milestones
 
@@ -21,6 +23,7 @@ Targets come from the real calendar, not from ambition. For each milestone, take
 - Where `/traction` shows it: "New wallets first seen through Showmark" and "Passes linked to QIE Wallet", with the guest-to-wallet conversion rate.
 - Baseline on 10 Dec: `[[FILL: baseline from /traction on 10 Dec]]`. Target by 10 Mar: `[[FILL: target set from the calendar]]`.
 - What drives it: large one-off rooms where most people are new to QIE, so campus sessions, sponsored city events and partner communities' first events. Campaigns that pay the attendee a share give people a reason to connect a wallet and withdraw.
+- Risk: today a pass is linked with the QIE Wallet browser extension. Most attendees are on phones, and linking on a phone needs WalletConnect, which is not built yet (D-021). Shipping it before 10 Dec is the single biggest lever on this milestone.
 
 ### 2. Transaction volume (committed)
 
@@ -34,7 +37,7 @@ Targets come from the real calendar, not from ambition. For each milestone, take
 
 - What we count: people who checked in at two or more distinct events, and people with a streak of two or more inside a series.
 - On-chain proof: distinct attendees appearing in `CheckedIn` for at least two different event ids, and the `streak` field of `CheckedIn` (also readable through `streakOf` on `PresenceLens`).
-- Where `/traction` shows it: "People with two or more events". `[[FILL: confirm /traction also shows the longest current streak; if not, ask the owner of /traction to add it]]`
+- Where `/traction` shows it: "People with two or more events" (`repeatAttendees`). Streaks show on each passport; `/traction` has no streak tile yet, so add one before the first series runs.
 - Baseline on 10 Dec: `[[FILL: baseline from /traction on 10 Dec]]`. Target by 10 Mar: `[[FILL: target set from the calendar]]`.
 - What drives it: series. Weekly or fortnightly meetups created as a series on-chain, so each session has a series index and regulars build visible streaks on their passports.
 
@@ -42,7 +45,7 @@ Targets come from the real calendar, not from ambition. For each milestone, take
 
 - What we count: distinct people who checked in at least once in the trailing 30 days, and distinct organizers who ran at least one event in that window.
 - On-chain proof: distinct `attendee` values in `CheckedIn` events whose block time falls inside the last 30 days, and distinct `organizer` values in `EventCreated` for events with at least one check-in in that window.
-- Where `/traction` shows it: `[[FILL: confirm a 30-day active attendees and active organizers tile exists; the data is already in the presences table, so if the tile is missing, ask the owner of /traction to add it before 10 Dec]]`
+- Where `/traction` shows it: not yet. `/traction` has a daily chart of check-ins and settlements, which shows activity but not distinct people. A 30-day active attendees and organizers tile must be added before 10 Dec; the data is already in the presences table.
 - Baseline on 10 Dec: `[[FILL: baseline from /traction on 10 Dec]]`. Target for the 30 days ending 10 Mar: `[[FILL: target set from the calendar]]`.
 - What drives it: a steady calendar rather than one big spike. Series plus partner organizers keep every 30-day window busy.
 
@@ -57,10 +60,10 @@ Targets come from the real calendar, not from ambition. For each milestone, take
 ### 6. Revenue (stretch)
 
 - What we count: protocol fees earned on settled presences from external sponsors. Fees on our own team-funded pools are reported but not counted as revenue, because that would be paying ourselves.
-- On-chain proof: the sum of the `fee` field in `Settled` events, per token, for campaigns whose sponsor is external, paid to the fee recipient `[[FILL: fee recipient address]]` and valued at the oracle price on the day.
-- Where `/traction` shows it: `[[FILL: confirm a "Protocol revenue (external)" line exists under value settled; if not, ask the owner of /traction to add it]]`
+- On-chain proof: the sum of the `fee` field in `Settled` events, per token, for campaigns whose sponsor is external, paid to the protocol Safe `[[FILL AFTER MAINNET: Safe address, feeRecipient in deployments/1990.json]]` and valued at the oracle price on the day.
+- Where `/traction` shows it: not yet. `/traction` shows value settled per token, split into team-funded and external, but not the fee. A "Protocol revenue (external)" line must be added; the `fee` field is already indexed with every settlement.
 - Baseline on 10 Dec: `[[FILL: baseline from /traction on 10 Dec]]`. Target by 10 Mar: `[[FILL: target set from the calendar]]`.
-- What drives it: external sponsors only. The fee is set per campaign at `[[FILL: launch fee in basis points]]` and capped at 5 percent in the contract.
+- What drives it: external sponsors only. The fee is 1 percent (100 basis points) on mainnet (D-042), fixed per campaign when it is created and capped at 5 percent in the contract.
 
 ## Event types and what each one moves
 
@@ -81,7 +84,7 @@ Filled from the real calendar Yathu sends (`docs/NEEDS_FROM_YATHU.md` item 10). 
 
 ### Days 1 to 30 (10 Dec to 8 Jan)
 
-Goal: turn the hackathon-week attendees into regulars and start at least two series.
+Goal: run our first real events, get the first outside sponsor to fund a pool, and start at least two series.
 
 | Date | Event | Type | City | Expected people | Organizer | Sponsor or pool | Milestones |
 |---|---|---|---|---|---|---|---|
