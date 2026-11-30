@@ -14,8 +14,11 @@ ffmpeg -y -v error -ss 0 -t 17.5 -i "$P" -vf "$phone" "${enc[@]}" $A/clips/phone
 ffmpeg -y -v error -ss 16.5 -t 14 -i "$P" -vf "$phone" "${enc[@]}" $A/clips/phone-passport.mp4
 ffmpeg -y -v error -ss 4.0 -t 12.4 -i rec/pages/sponsor.webm "${enc[@]}" $A/clips/sponsor.mp4
 ffmpeg -y -v error -ss 3.0 -t 15 -i rec/pages/traction.webm "${enc[@]}" $A/clips/traction.mp4
-ffmpeg -y -v error -ss 1.8 -t 12.2 -i rec/pages/integrations.webm "${enc[@]}" $A/clips/integrations.mp4
+ffmpeg -y -v error -ss 1.8 -t 12.2 -i rec/pages/integrations.webm -vf "tpad=stop_mode=clone:stop_duration=6" "${enc[@]}" $A/clips/integrations.mp4
 cp rec/pages/checkintx.png $A/stills/explorer-checkin.png
 cp rec/pages/settletx.png $A/stills/explorer-settle.png
 cp rec/probe/deck1.png $A/stills/deck-problem.png
 cp rec/probe/deck4.png $A/stills/deck-diagram.png
+# The stamp thud: a pitched-down sine with a short noise click, synthesized here, no third-party audio.
+mkdir -p $A/sfx
+ffmpeg -y -v error -f lavfi -i "aevalsrc='0.9*sin(2*PI*(52+70*exp(-t*28))*t)*exp(-t*13)+0.35*(random(0)*2-1)*exp(-t*70)':s=48000:d=0.6" -af "lowpass=f=700,afade=t=out:st=0.45:d=0.15" $A/sfx/stamp.wav

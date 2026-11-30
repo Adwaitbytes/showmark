@@ -1,7 +1,8 @@
 // Writes the HyperFrames project (index.html, one scene per file in compositions/, and the captions track)
 // from the scene list below, so timing, copy and the shared brand styles live in one place.
 // Run: node scripts/build-compositions.mjs   (from docs/video)
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { VOICE_LINES } from "./voice-lines.mjs";
 
 const OUT = new URL("../project/", import.meta.url).pathname;
 mkdirSync(`${OUT}compositions`, { recursive: true });
@@ -94,8 +95,47 @@ function screenScene({ id, dur, url, src, clipDur }) {
 // ---------------------------------------------------------------- scenes
 // Each scene carries its own captions as [start, end, text] in scene seconds; the build turns them into one captions track.
 
+const VOICE = JSON.parse(readFileSync(`${OUT}assets/voice/manifest.json`, "utf8"));
+const linesFor = (scene) => VOICE_LINES.filter((l) => l.scene === scene).map((l) => ({ ...l, dur: VOICE[l.id].duration }));
+
+/** Splits a spoken line into caption cards at sentence ends, and at commas when a sentence runs long. */
+function captionCards(text) {
+  const sentences = text.split(/(?<=[.?:])\s+/).map((x) => x.trim()).filter(Boolean);
+  const cards = [];
+  for (const sentence of sentences) {
+    if (sentence.length <= 58) { cards.push(sentence); continue; }
+    let cur = "";
+    for (const part of sentence.split(/(?<=,)\s+/)) {
+      if (cur && (cur + " " + part).length > 58) { cards.push(cur); cur = part; } else cur = cur ? `${cur} ${part}` : part;
+    }
+    if (cur) cards.push(cur);
+  }
+  // Fold very short cards into their neighbour so nothing flashes by.
+  for (let i = cards.length - 1; i > 0; i--) if (cards[i].length < 14 && (cards[i - 1] + " " + cards[i]).length <= 64) { cards[i - 1] += " " + cards[i]; cards.splice(i, 1); }
+  if (cards.length > 1 && cards[0].length < 14) cards.splice(0, 2, `${cards[0]} ${cards[1]}`);
+  return cards;
+}
+
+/** Each scene lasts at least its picture's length, and long enough for its voice to finish with a short breath after. */
 const scenes = [];
-const add = (id, dur, caps, build) => { scenes.push({ id, dur, caps }); build(id, dur); };
+const add = (id, base, _caps, build) => {
+  const lines = linesFor(id);
+  const dur = Math.ceil(Math.max(base, ...lines.map((l) => l.at + l.dur + 0.7)) * 10) / 10;
+  const caps = [];
+  for (const l of lines) {
+    if (l.caption === false) continue;
+    const cards = captionCards(l.cap);
+    const total = cards.reduce((n, c) => n + c.length, 0);
+    let t = l.at;
+    for (const c of cards) {
+      const len = (l.dur * c.length) / total;
+      caps.push([+t.toFixed(2), +(t + len - 0.04).toFixed(2), c]);
+      t += len;
+    }
+  }
+  scenes.push({ id, dur, caps, lines });
+  build(id, dur);
+};
 
 /** A slow camera move on a frame's inner wrapper: push to a framing, hold, and optionally ease back out. */
 const push = (sel, at, to, len = 2.4) =>
@@ -137,7 +177,7 @@ add("pitch", 13,
   (id, dur) =>
     scene({
       id, dur,
-      body: frame({ id: "pitch-frame", url: "showmark.vercel.app", media: video("pitch-video", "landing.mp4", 0, 13) }),
+      body: frame({ id: "pitch-frame", url: "showmark.vercel.app", media: video("pitch-video", "landing.mp4", 0, Math.min(dur, 13)) }),
       script: `${frameInOut("#pitch-frame", dur)}
     ${pushStart("#pitch-frame-push")}
     ${push("#pitch-frame-push", 0.5, { s: 1.22, x: -60, y: -20 }, 3.2)}
@@ -228,7 +268,7 @@ add("sponsor", 12,
   (id, dur) =>
     scene({
       id, dur,
-      body: frame({ id: "sponsor-frame", url: "showmark.vercel.app/sponsor/2", media: video("sponsor-video", "sponsor.mp4", 0, 12.4) }),
+      body: frame({ id: "sponsor-frame", url: "showmark.vercel.app/sponsor/2", media: video("sponsor-video", "sponsor.mp4", 0, Math.min(dur, 12.4)) }),
       script: `${frameInOut("#sponsor-frame", dur)}
     ${pushStart("#sponsor-frame-push")}
     ${push("#sponsor-frame-push", 0.5, { s: 1.3, x: -300, y: -150 }, 2.6)}
@@ -252,7 +292,7 @@ add("passport", 12,
       <div class="serif" id="passport-head">Every place they <em class="accent">actually</em> showed up.</div>
       <div id="passport-sub">The pass lives on the phone. The reward waits until they link QIE Wallet.</div>
     </div>
-    <div class="phone" id="passport-phone"><div class="phone-screen">${video("passport-video", "phone-passport.mp4", 0, 14)}</div></div>`,
+    <div class="phone" id="passport-phone"><div class="phone-screen">${video("passport-video", "phone-passport.mp4", 0, Math.min(dur, 14))}</div></div>`,
       script: `
     tl.fromTo("#passport-phone", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 0.05);
     tl.fromTo("#passport-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
@@ -277,7 +317,7 @@ add("traction", 13,
   (id, dur) =>
     scene({
       id, dur,
-      body: `${frame({ id: "traction-frame", url: "showmark.vercel.app/traction", media: video("traction-video", "traction.mp4", 0, 15) })}
+      body: `${frame({ id: "traction-frame", url: "showmark.vercel.app/traction", media: video("traction-video", "traction.mp4", 0, Math.min(dur, 15)) })}
     <div class="tag" id="traction-tag" style="left:1420px;top:110px;">QIE testnet</div>`,
       script: `${frameInOut("#traction-frame", dur)}
     ${pushStart("#traction-frame-push")}
@@ -292,7 +332,7 @@ add("integrations", 12,
   (id, dur) =>
     scene({
       id, dur,
-      body: frame({ id: "integrations-frame", url: "showmark.vercel.app", media: video("integrations-video", "integrations.mp4", 0, 12.2) }),
+      body: frame({ id: "integrations-frame", url: "showmark.vercel.app", media: video("integrations-video", "integrations.mp4", 0, Math.min(dur, 12.2 + 6)) }),
       script: `${frameInOut("#integrations-frame", dur)}
     ${pushStart("#integrations-frame-push")}
     ${push("#integrations-frame-push", 1.4, { s: 1.4, x: -180, y: -120 }, 1.4)}`,
@@ -384,7 +424,7 @@ const CAPTIONS = [];
 let at = 0;
 for (const { dur, caps } of scenes) {
   for (const [s, e, text] of caps) CAPTIONS.push([+(at + s).toFixed(2), +(at + e).toFixed(2), text]);
-  at += dur;
+  at = +(at + dur).toFixed(2);
 }
 const TOTAL = at;
 
@@ -437,10 +477,21 @@ let t = 0;
 const hosts = scenes
   .map(({ id, dur }) => {
     const h = `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${t}" data-duration="${dur}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>`;
-    t += dur;
+    t = +(t + dur).toFixed(2);
     return h;
   })
   .join("\n");
+
+let voiceAt = 0;
+const voiceTags = scenes
+  .flatMap(({ dur, lines }) => {
+    const tags = lines.map((l) => `      <audio id="vo-${l.id}" class="clip" src="assets/voice/${l.id}.wav" data-start="${+(voiceAt + l.at).toFixed(2)}" data-duration="${l.dur}" data-track-index="3" data-volume="1"></audio>`);
+    voiceAt = +(voiceAt + dur).toFixed(2);
+    return tags;
+  })
+  .join("\n");
+const doorStart = +scenes.slice(0, scenes.findIndex((x) => x.id === "door")).reduce((n, x) => n + x.dur, 0).toFixed(2);
+const stampAt = +(doorStart + STAMP).toFixed(2);
 
 writeFileSync(
   `${OUT}index.html`,
@@ -461,6 +512,8 @@ writeFileSync(
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1920" data-height="1080">
       <div id="ground"></div>
 ${hosts}
+${voiceTags}
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/stamp.wav" data-start="${stampAt}" data-duration="0.6" data-track-index="4" data-volume="0.55"></audio>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${TOTAL}" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 10;"></div>
     </div>
     <script>

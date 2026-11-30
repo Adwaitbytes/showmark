@@ -34,7 +34,7 @@ async function speak(text) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": keys[keyIndex] },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: `${DIRECTION} ${text}` }] }],
+        contents: [{ parts: [{ text: DIRECTION ? `${DIRECTION} ${text}` : text }] }],
         generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
       }),
     });

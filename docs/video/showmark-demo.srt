@@ -1,119 +1,175 @@
 1
-00:00:06,300 --> 00:00:10,400
-Sponsors pay for a headcount on a slide.
+00:00:06,300 --> 00:00:10,510
+Today, a sponsor funds an event and gets back a number on a slide.
 
 2
-00:00:10,500 --> 00:00:14,700
-Nobody can check that those people came.
+00:00:10,550 --> 00:00:11,790
+Nobody can check it.
 
 3
-00:00:15,300 --> 00:00:19,200
-Showmark locks the budget in escrow on QIE.
+00:00:15,300 --> 00:00:16,690
+So we built Showmark.
 
 4
-00:00:19,300 --> 00:00:23,400
-It pays only when a person is verified at the door.
+00:00:16,730 --> 00:00:18,940
+The budget sits in escrow on QIE,
 
 5
-00:00:23,500 --> 00:00:27,700
-Whatever nobody earns goes back to the sponsor.
+00:00:18,980 --> 00:00:23,160
+and it only pays out when a real person checks in at the door.
 
 6
-00:00:28,300 --> 00:00:32,200
-The door screen: our Judges' desk.
+00:00:23,200 --> 00:00:26,360
+Whatever nobody earns goes back to the sponsor.
 
 7
-00:00:32,300 --> 00:00:36,500
-Its signed code changes every 15 seconds.
+00:00:28,300 --> 00:00:30,210
+Here's a real door screen.
 
 8
-00:00:36,700 --> 00:00:40,600
-A phone opens the door link, live on QIE testnet.
+00:00:30,250 --> 00:00:32,310
+We call it the Judges' desk.
 
 9
-00:00:40,700 --> 00:00:43,900
-No app. No wallet. No gas.
+00:00:32,350 --> 00:00:34,850
+Its code changes every 15 seconds.
 
 10
-00:00:44,000 --> 00:00:48,400
-Stamped in 7.3 seconds. The count goes up by one.
+00:00:36,400 --> 00:00:39,090
+Now a phone opens the door link.
 
 11
-00:00:48,500 --> 00:00:53,700
-Our relayer paid the network fee.
+00:00:39,130 --> 00:00:41,560
+This is live, on QIE testnet.
 
 12
-00:00:54,300 --> 00:00:58,600
-The check-in, on ShowmarkRegistry.
+00:00:41,600 --> 00:00:43,780
+No app, no wallet, no gas.
 
 13
-00:00:58,800 --> 00:01:02,900
-Same block: the payout, from CampaignVault.
+00:00:44,050 --> 00:00:45,890
+Stamped, in 7.3 seconds.
 
 14
-00:01:03,000 --> 00:01:06,700
-Anyone can open both and check.
+00:00:45,930 --> 00:00:49,340
+The count on the door just went from 1 to 2.
 
 15
-00:01:07,300 --> 00:01:11,000
-The sponsor sees every verified person.
+00:00:49,380 --> 00:00:52,240
+And our relayer paid the network fee.
 
 16
-00:01:11,100 --> 00:01:15,000
-0.006 QIE to the attendee, 0.004 QIE to the organizer.
+00:00:54,300 --> 00:00:57,290
+Here's that check-in on the public explorer.
 
 17
-00:01:15,100 --> 00:01:18,700
-Each payout links to its transaction.
+00:00:57,330 --> 00:00:59,140
+And in the very same block,
 
 18
-00:01:19,300 --> 00:01:23,000
-The new stamp is already in the passport.
+00:00:59,180 --> 00:01:01,690
+the payout from the sponsor's escrow.
 
 19
-00:01:23,100 --> 00:01:27,000
-Stamps are soulbound, so they cannot be sold.
+00:01:01,730 --> 00:01:03,130
+Anyone can open both.
 
 20
-00:01:27,100 --> 00:01:30,700
-Its 0.006 QIE reward is waiting there.
+00:01:07,300 --> 00:01:10,470
+The sponsor sees every verified person.
 
 21
-00:01:31,300 --> 00:01:35,000
-The door, the phone and the code's ticket key all sign.
+00:01:10,510 --> 00:01:13,750
+This one paid 0.006 QIE to the attendee,
 
 22
-00:01:35,100 --> 00:01:38,700
-One stamp and one payout out.
+00:01:13,790 --> 00:01:15,970
+and 0.004 to the organizer.
 
 23
-00:01:39,300 --> 00:01:45,400
-Every number on this page is read from the chain.
+00:01:19,300 --> 00:01:22,510
+Back on the phone, the stamp's already in their passport.
 
 24
-00:01:45,500 --> 00:01:48,600
-Team pools are labelled apart from outside sponsors.
+00:01:22,550 --> 00:01:23,990
+It can't be sold or moved,
 
 25
-00:01:48,700 --> 00:01:51,700
-Real events start after the mainnet launch.
+00:01:24,030 --> 00:01:27,070
+and the reward waits there until they link QIE Wallet.
 
 26
-00:01:52,300 --> 00:01:55,800
-Built on QIE where the product needs it.
+00:01:31,300 --> 00:01:33,720
+Under the hood, three signatures go in:
 
 27
-00:01:55,900 --> 00:01:59,800
-QIE Wallet, QIE ID names, QIE and QUSDC escrow.
+00:01:33,760 --> 00:01:35,240
+the door's, the phone's,
 
 28
-00:01:59,900 --> 00:02:03,700
-The QIE/USDT oracle, QIEDEX and a Safe.
+00:01:35,280 --> 00:01:37,380
+and a throwaway key from the code.
 
 29
-00:02:08,000 --> 00:02:14,600
-Every exploit the reviewer found is now a regression test.
+00:01:37,420 --> 00:01:39,530
+One stamp and one payout come out.
 
 30
-00:02:18,000 --> 00:02:25,600
-Each milestone is counted from contract events anyone can check.
+00:01:40,600 --> 00:01:43,790
+Our traction page reads everything from the chain.
+
+31
+00:01:43,830 --> 00:01:47,850
+And to be clear, these are our own tests on testnet, not users.
+
+32
+00:01:47,890 --> 00:01:49,720
+Real events start on mainnet.
+
+33
+00:01:53,600 --> 00:01:57,200
+We use QIE where the product needs it.
+
+34
+00:01:57,240 --> 00:02:01,900
+QIE Wallet, QIE ID names, escrow in QIE or QUSDC,
+
+35
+00:02:01,940 --> 00:02:04,290
+the price oracle, QIEDEX,
+
+36
+00:02:04,330 --> 00:02:07,650
+and a Safe that owns the contracts.
+
+37
+00:02:08,700 --> 00:02:11,500
+242 tests, full line and branch coverage,
+
+38
+00:02:11,540 --> 00:02:13,920
+and four independent review rounds.
+
+39
+00:02:13,960 --> 00:02:16,620
+Every exploit they found is now a test.
+
+40
+00:02:19,700 --> 00:02:22,290
+Over the next 90 days, from 10 December,
+
+41
+00:02:22,330 --> 00:02:24,980
+we take it to mainnet and to real events,
+
+42
+00:02:25,020 --> 00:02:27,870
+and we count every milestone from the chain.
+
+43
+00:02:30,900 --> 00:02:32,080
+Try it yourself.
+
+44
+00:02:32,120 --> 00:02:37,020
+Open showmark.vercel.app/judges and check in from your own phone.

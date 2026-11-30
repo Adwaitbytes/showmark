@@ -26,17 +26,17 @@
 .tag { position: absolute; font-family: "Geist Mono", monospace; font-size: 24px; color: #fff; background: #E4442B; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
 .ring { position: absolute; border: 3px solid #E4442B; border-radius: 10px; }
 </style>
-  <div id="root" data-composition-id="integrations" data-width="1920" data-height="1080" data-duration="12">
+  <div id="root" data-composition-id="integrations" data-width="1920" data-height="1080" data-duration="15.1">
     <div class="bf" id="integrations-frame" style="left:240px;top:50px;width:1440px;">
       <div class="bf-bar"><span class="bf-dots"><i></i><i></i><i></i></span><span class="bf-url">showmark.vercel.app</span></div>
-      <div class="bf-body" style="height:810px;"><div class="push" id="integrations-frame-push"><video id="integrations-video" class="clip" src="assets/clips/integrations.mp4" data-start="0" data-duration="12.2" data-track-index="1" muted playsinline></video></div></div>
+      <div class="bf-body" style="height:810px;"><div class="push" id="integrations-frame-push"><video id="integrations-video" class="clip" src="assets/clips/integrations.mp4" data-start="0" data-duration="15.1" data-track-index="1" muted playsinline></video></div></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     
     tl.fromTo("#integrations-frame", { opacity: 0, scale: 1.02, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.05);
-    tl.to("#integrations-frame", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 11.65);
+    tl.to("#integrations-frame", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 14.75);
     tl.set("#integrations-frame-push", { scale: 1, x: 0, y: 0 }, 0);
     tl.to("#integrations-frame-push", { scale: 1.4, x: -180, y: -120, duration: 1.4, ease: "power2.inOut" }, 1.4);
     window.__timelines["integrations"] = tl;

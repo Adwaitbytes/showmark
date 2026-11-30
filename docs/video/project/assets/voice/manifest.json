@@ -1,0 +1,47 @@
+{
+  "title": {
+    "duration": 4.088
+  },
+  "problem": {
+    "duration": 5.533
+  },
+  "pitch": {
+    "duration": 11.1
+  },
+  "door1": {
+    "duration": 6.593
+  },
+  "door2": {
+    "duration": 7.416
+  },
+  "door3": {
+    "duration": 8.23
+  },
+  "explorer": {
+    "duration": 8.874
+  },
+  "sponsor": {
+    "duration": 8.714
+  },
+  "passport": {
+    "duration": 7.807
+  },
+  "diagram": {
+    "duration": 8.269
+  },
+  "traction": {
+    "duration": 9.161
+  },
+  "integrations": {
+    "duration": 14.087
+  },
+  "security": {
+    "duration": 7.964
+  },
+  "plan": {
+    "duration": 8.213
+  },
+  "end": {
+    "duration": 6.158
+  }
+}
