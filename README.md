@@ -68,7 +68,7 @@ Showmark replaces the headcount with a receipt per person.
 | **Attendee** | Points the phone camera at the door. No app, no wallet, no gas | A soulbound stamp in their passport and a share of the payout |
 
 ```mermaid
-flowchart LR
+flowchart TB
   S["Sponsor<br/>locks a budget"] -->|"QIE or QUSDC"| V[("CampaignVault<br/>escrow on QIE")]
   D["Door screen<br/>QR re-signed every 15 s"] -->|"scan with any camera"| P["Attendee phone<br/>no wallet, no gas"]
   P -->|"three signatures"| R["Relayer<br/>pays the gas"]
@@ -219,7 +219,6 @@ Each campaign sets `minProofMode`, so the sponsor decides how strong the proof m
 
 ```mermaid
 stateDiagram-v2
-  direction LR
   [*] --> Funded: createCampaign escrows the deposit
   Funded --> Paying: sponsor approves events, or an opted-in bonded organizer
   Paying --> Paying: each verified presence settles once
@@ -257,7 +256,7 @@ pie showData
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Phone["Attendee phone"]
     Pass["Pass key<br/>signs check-ins"]
     QW["QIE Wallet<br/>link and withdraw"]
