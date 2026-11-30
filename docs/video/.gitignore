@@ -6,3 +6,4 @@ rec/
 project/.hyperframes/
 project/renders/
 project/node_modules/
+*.wav

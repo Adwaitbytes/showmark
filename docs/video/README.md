@@ -13,16 +13,18 @@
 | 0:54 | explorer | The check-in `0xec4d8c…87b1` on ShowmarkRegistry, then the payout `0x43d58c…d1b3` on CampaignVault, both in block 10065624, with the block and contract rows ringed | Screenshots of testnet.qie.digital |
 | 1:07 | sponsor | Campaign 2 "Judges' desk pool": verified people paid, settled, left in escrow, terms and payouts | Recording of `/sponsor/2` |
 | 1:19 | passport | The same phone's passport with the new stamp | Phone recording, continued |
-| 1:31 | diagram | "Two signatures in, one stamp and one payout out" | Screenshot of `/deck` slide 4 |
-| 1:39 | traction | `/traction` with a "QIE testnet" tag; captions say the numbers are testnet and mostly from the relayer load test | Recording of `/traction` |
+| 1:31 | diagram | "Three signatures in, one stamp and one payout out" | Screenshot of `/deck` slide 4 |
+| 1:39 | traction | `/traction` holding on its own sentence: 799 test check-ins on QIE Testnet from our journey tests and a 500 pass load test, not users, with real events starting on mainnet | Recording of `/traction` |
 | 1:52 | integrations | The "Built on QIE" section of the landing page | Recording of `/` |
-| 2:04 | security | 238 tests, 100 percent line and branch coverage, four independent review rounds | Title card from README and SECURITY.md |
+| 2:04 | security | 242 tests (rerun 30 Nov), 100 percent line and branch coverage, four independent review rounds | Title card from README and SECURITY.md |
 | 2:15 | plan | The 90-day plan from MILESTONES.md | Title card |
 | 2:26 | end | Pitch, Judges' desk URL, app URL and repo URL | Title card |
 
 The check-in shown is real: testnet check-in [0xec4d8cd3…87b1](https://testnet.qie.digital/tx/0xec4d8cd34a44ea9a927c6986b721903b141f156aa15b03fc1e69a7e901c887b1), settled in [0x43d58c59…d1b3](https://testnet.qie.digital/tx/0x43d58c594e7cd2a54fa208e78d5bca3d1ae8bbd26c7928011e49c6e5f015d1b3) (0.006 QIE to the attendee, 0.004 QIE to the organizer, campaign 2).
 
 Left out on purpose: every shot in `docs/DEMO_SCRIPT.md` that needs real event footage (S1, S2, S4a, S5a, S10), the explorer's Logs tab (it fails to load on testnet, so the details view is shown), and the QIE Wallet linking step (it needs a real wallet extension).
+
+A voiceover script is in `voiceover.md`; it is not yet in the video (see the status line there).
 
 ## Rebuild
 

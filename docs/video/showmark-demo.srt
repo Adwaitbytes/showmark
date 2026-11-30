@@ -80,23 +80,23 @@ Its 0.006 QIE reward is waiting there.
 
 21
 00:01:31,300 --> 00:01:35,000
-Two signatures in: the door's and the phone's.
+The door, the phone and the code's ticket key all sign.
 
 22
 00:01:35,100 --> 00:01:38,700
 One stamp and one payout out.
 
 23
-00:01:39,300 --> 00:01:43,000
-Traction, read straight from the chain.
+00:01:39,300 --> 00:01:45,400
+Every number on this page is read from the chain.
 
 24
-00:01:43,100 --> 00:01:47,600
-QIE testnet. Most of it is our relayer load test.
+00:01:45,500 --> 00:01:48,600
+Team pools are labelled apart from outside sponsors.
 
 25
-00:01:47,700 --> 00:01:51,700
-Real events start after mainnet launch.
+00:01:48,700 --> 00:01:51,700
+Real events start after the mainnet launch.
 
 26
 00:01:52,300 --> 00:01:55,800

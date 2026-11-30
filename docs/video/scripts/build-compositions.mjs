@@ -262,18 +262,18 @@ add("passport", 12,
     }));
 
 add("diagram", 8,
-  [[0.3, 4.0, "Two signatures in: the door's and the phone's."], [4.1, 7.7, "One stamp and one payout out."]],
+  [[0.3, 4.0, "The door, the phone and the code's ticket key all sign."], [4.1, 7.7, "One stamp and one payout out."]],
   (id, dur) =>
     scene({
       id, dur,
       body: frame({ id: "diagram-frame", url: "showmark.vercel.app/deck", media: `<img src="assets/stills/deck-diagram.png" alt="">` }),
       script: `${frameInOut("#diagram-frame", dur)}
     ${pushStart("#diagram-frame-push")}
-    ${push("#diagram-frame-push", 0.5, { s: 1.18, x: -40, y: -60 }, 6.8)}`,
+    ${push("#diagram-frame-push", 0.5, { s: 1.05, x: -10, y: -20 }, 6.8)}`,
     }));
 
 add("traction", 13,
-  [[0.3, 4.0, "Traction, read straight from the chain."], [4.1, 8.6, "QIE testnet. Most of it is our relayer load test."], [8.7, 12.7, "Real events start after mainnet launch."]],
+  [[0.3, 6.4, "Every number on this page is read from the chain."], [6.5, 9.6, "Team pools are labelled apart from outside sponsors."], [9.7, 12.7, "Real events start after the mainnet launch."]],
   (id, dur) =>
     scene({
       id, dur,
@@ -282,8 +282,8 @@ add("traction", 13,
       script: `${frameInOut("#traction-frame", dur)}
     ${pushStart("#traction-frame-push")}
     ${push("#traction-frame-push", 0.5, { s: 1.3, x: -260, y: -180 }, 2.8)}
-    ${push("#traction-frame-push", 4.0, { s: 1, x: 0, y: 0 }, 1.0)}
-    tl.fromTo("#traction-tag", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 4.2);
+    ${push("#traction-frame-push", 6.2, { s: 1, x: 0, y: 0 }, 1.0)}
+    tl.fromTo("#traction-tag", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 7.0);
     tl.to("#traction-tag", { opacity: 0, duration: 0.3 }, ${dur - 0.35});`,
     }));
 
@@ -313,9 +313,9 @@ add("security", 11,
       body: `
     <div class="eyebrow" id="security-eyebrow">Security</div>
     <div class="serif" id="security-head">Money only moves when the contracts agree.</div>
-    <div class="stat" id="stat-1" style="left:200px;"><div class="stat-n">238</div><div class="stat-l">Foundry tests, with fuzz and invariant suites</div></div>
+    <div class="stat" id="stat-1" style="left:200px;"><div class="stat-n">242</div><div class="stat-l">Foundry tests, with fuzz and invariant suites, rerun 30 Nov</div></div>
     <div class="stat" id="stat-2" style="left:730px;"><div class="stat-n">100<span class="accent">%</span></div><div class="stat-l">line and branch coverage of the contracts</div></div>
-    <div class="stat" id="stat-3" style="left:1260px;"><div class="stat-n">4</div><div class="stat-l">rounds of review by an agent that did not write them</div></div>
+    <div class="stat" id="stat-3" style="left:1260px;"><div class="stat-n">4</div><div class="stat-l">independent review rounds</div></div>
     <div class="eyebrow" id="security-foot">Audit report and Slither notes in the repo</div>`,
       script: `
     tl.fromTo("#security-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);

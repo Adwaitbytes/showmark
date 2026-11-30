@@ -13,7 +13,7 @@ ffmpeg -y -v error -ss 5.5 -t 26 -i "$D" "${enc[@]}" $A/clips/desk.mp4
 ffmpeg -y -v error -ss 0 -t 17.5 -i "$P" -vf "$phone" "${enc[@]}" $A/clips/phone-checkin.mp4
 ffmpeg -y -v error -ss 16.5 -t 14 -i "$P" -vf "$phone" "${enc[@]}" $A/clips/phone-passport.mp4
 ffmpeg -y -v error -ss 4.0 -t 12.4 -i rec/pages/sponsor.webm "${enc[@]}" $A/clips/sponsor.mp4
-ffmpeg -y -v error -ss 3.2 -t 15 -i rec/pages/traction.webm "${enc[@]}" $A/clips/traction.mp4
+ffmpeg -y -v error -ss 3.0 -t 15 -i rec/pages/traction.webm "${enc[@]}" $A/clips/traction.mp4
 ffmpeg -y -v error -ss 1.8 -t 12.2 -i rec/pages/integrations.webm "${enc[@]}" $A/clips/integrations.mp4
 cp rec/pages/checkintx.png $A/stills/explorer-checkin.png
 cp rec/pages/settletx.png $A/stills/explorer-settle.png
