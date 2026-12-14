@@ -6,7 +6,7 @@
   "crons": [
     {
       "path": "/api/cron/sync",
-      "schedule": "*/2 * * * *"
+      "schedule": "0 * * * *"
     }
   ],
   "regions": [

@@ -16,7 +16,7 @@ In mode 1, every 15 seconds the door creates a throwaway ticket key, signs `Door
 Proof: `packages/contracts/README.md` "How a check-in is proven", `packages/contracts/src/ShowmarkRegistry.sol`, EVIDENCE.md journey 2.
 
 **2. Why are check-in and payment two transactions? One would be cheaper.**
-So that no money problem can ever stop a person being checked in (invariant 2). The registry never calls the vault, so an empty budget, a paused vault or a stale oracle can delay a payout but never a presence. The relayer sends `settleBatch` straight after the check-in with the next nonce, and a cron every two minutes retries any settlement that can now pay, such as a check-in made before its event was approved.
+So that no money problem can ever stop a person being checked in (invariant 2). The registry never calls the vault, so an empty budget, a paused vault or a stale oracle can delay a payout but never a presence. The relayer sends `settleBatch` straight after the check-in with the next nonce, and an hourly cron retries any settlement that can now pay, such as a check-in made before its event was approved.
 Proof: D-004, D-025, invariant 2 in `packages/contracts/test/invariant/Invariants.t.sol`, the retried payout in EVIDENCE.md (Settled 0x6a7837d3).
 
 **3. What stops the same person being paid twice?**
