@@ -3,12 +3,6 @@
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
   "buildCommand": "cd ../.. && pnpm --filter \"web...\" build",
   "framework": "nextjs",
-  "crons": [
-    {
-      "path": "/api/cron/sync",
-      "schedule": "0 * * * *"
-    }
-  ],
   "regions": [
     "bom1"
   ]
